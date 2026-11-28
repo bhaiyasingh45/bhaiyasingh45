@@ -14,7 +14,12 @@
     <img src="https://img.shields.io/badge/Role-Data%20Scientist-8b5cf6?style=flat-square" alt="Role: Data Scientist" />
   </p>
   
-  <!-- Social Links -->
+  <!-- Personal Website and Social Links -->
+  <p>
+    <a href="https://bhaiyasingh.com" target="_blank">
+      <img src="https://img.shields.io/badge/Personal%20Website-bhaiyasingh.com-0f766e?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Personal Website: bhaiyasingh.com" />
+    </a>
+  </p>
   <p>
     <a href="https://linkedin.com/in/bhaiyasingh45" target="_blank">
       <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
@@ -78,7 +83,8 @@ I write extensively about **AI, LLMs, and cutting-edge technology**. Check out m
 
 </details>
 
-**📚 Read all my blogs:** [Blog Hub](https://bhaiyasingh45.github.io/My-Blogs/) | [Medium Profile](https://medium.com/@bhaiyasingh45/)
+**🌐 Visit my website:** [bhaiyasingh.com](https://bhaiyasingh.com)  
+**📚 Read my blogs:** [Blog Hub](https://bhaiyasingh45.github.io/My-Blogs/) | [Medium Profile](https://medium.com/@bhaiyasingh45/)
 
 
 <div align="center">
@@ -314,6 +320,9 @@ I write extensively about **AI, LLMs, and cutting-edge technology**. Check out m
 </div>
 
 <p align="center">
+  <a href="https://bhaiyasingh.com" target="_blank">
+    <img align="center" src="https://img.icons8.com/fluency/48/domain.png" alt="Personal website: bhaiyasingh.com" height="40" width="50" />
+  </a>
   <a href="https://linkedin.com/in/bhaiyasingh45" target="blank">
     <img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="bhaiyahnsingh45" height="40" width="50" />
   </a>
