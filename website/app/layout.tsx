@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     template: "%s | Bhaiya Singh",
   },
   description:
-    "Bhaiya Singh — AI Engineer exploring Generative AI, Agentic AI, machine learning, and practical software experiments.",
+    "Bhaiya Singh is an AI Engineer exploring Generative AI, Agentic AI, machine learning, and practical AI engineering.",
   openGraph: {
     title: "Bhaiya Singh | AI Engineer",
     description:
-      "Projects, writing, and experiments in AI engineering, Generative AI, and Agentic AI.",
+      "Explore Bhaiya Singh's AI projects, technical writing, experiments, and professional certifications.",
     url: siteUrl,
     siteName: "Bhaiya Singh",
     type: "website",
@@ -28,6 +28,7 @@ const navigation = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
+  { href: "/certifications", label: "Certifications" },
   { href: "/writing", label: "Writing" },
   { href: "/lab", label: "AI Lab" },
 ];
@@ -57,20 +58,21 @@ export default function RootLayout({
               target="_blank"
               rel="noreferrer"
             >
-              YouTube <span aria-hidden="true">↗</span>
+              Tech with Bhaiya <span aria-hidden="true">↗</span>
             </a>
           </header>
           <main>{children}</main>
           <footer className="site-footer">
-            <div>
+            <div className="footer-brand">
               <span className="footer-name">Bhaiya Singh</span>
-              <span className="footer-note">Building, learning, and sharing in public.</span>
+              <span className="footer-note">AI engineering · Projects · Writing · Experiments</span>
             </div>
             <div className="footer-links">
               <a href="https://github.com/bhaiyasingh45" target="_blank" rel="noreferrer">GitHub</a>
               <a href="https://www.linkedin.com/in/bhaiyasingh45/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://huggingface.co/bhaiyasingh45" target="_blank" rel="noreferrer">Hugging Face</a>
               <a href="https://www.youtube.com/channel/UCqNDrttqajD59JbHwVVmaUw" target="_blank" rel="noreferrer">YouTube</a>
-              <a href="https://medium.com/@bhaiyasingh45" target="_blank" rel="noreferrer">Medium</a>
+              <a href="mailto:bhaiyahns555@gmail.com">Email</a>
             </div>
             <span className="copyright">© {new Date().getFullYear()} Bhaiya Singh</span>
           </footer>
