@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
 import "./globals.css";
 
@@ -73,6 +74,7 @@ export default function RootLayout({
             </div>
             <span className="copyright">© {new Date().getFullYear()} Bhaiya Singh</span>
           </footer>
+          <Analytics />
         </div>
       </body>
     </html>
