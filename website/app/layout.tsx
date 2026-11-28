@@ -41,7 +41,7 @@ export default function RootLayout({
           <header className="site-header">
             <Link className="wordmark" href="/" aria-label="Bhaiya Singh home">
               <span className="wordmark-mark">BS</span>
-              <span>BHaiya Singh<span className="wordmark-dot">.</span></span>
+              <span>Bhaiya Singh<span className="wordmark-dot">.</span></span>
             </Link>
             <nav className="main-nav" aria-label="Main navigation">
               {navigation.map((item) => (
