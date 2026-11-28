@@ -3,20 +3,21 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "About" };
 
 const interests = [
-  "Generative AI and LLM applications",
-  "Agentic systems and multi-agent workflows",
+  "Generative AI and LLM-powered applications",
+  "Agentic systems, tool use, and multi-agent workflows",
   "Retrieval-augmented generation and knowledge systems",
-  "Machine learning and optimization",
+  "Machine learning, forecasting, and optimization",
   "Data platforms and applied AI engineering",
 ];
 
 export default function AboutPage() {
   return (
     <section className="section-wrap page-section">
-      <div className="eyebrow">A LITTLE ABOUT ME</div>
-      <h1 className="page-title">Curious by nature.<br /><span className="gradient-text">Engineer by practice.</span></h1>
-      <div className="prose-layout">
-        <div className="prose-main">
+      <div className="eyebrow">ABOUT ME</div>
+      <h1 className="page-title">Curious by nature. <span className="text-accent">Engineer by practice.</span></h1>
+      <div className="about-hero">
+        <img className="about-photo" src="https://avatars.githubusercontent.com/u/72096831?v=4" alt="Bhaiya Singh" />
+        <div>
           <p className="lead">
             I’m Bhaiya Singh, an AI engineer interested in turning emerging
             technologies into useful, real-world systems.
@@ -28,28 +29,23 @@ export default function AboutPage() {
             and the practical questions that make a system dependable.
           </p>
           <p>
-            This website is where I bring together projects, technical writing,
-            experiments, and videos. I’ll keep adding notes as I learn and build.
+            This website brings together my projects, technical writing,
+            experiments, certifications, and videos. I’ll keep adding notes as I
+            learn and build.
           </p>
-          <div className="eyebrow sub-eyebrow">WHAT I’M EXPLORING</div>
-          <ul className="interest-list">
-            {interests.map((interest) => <li key={interest}><span>↗</span>{interest}</li>)}
-          </ul>
         </div>
-        <aside className="about-aside">
-          <div className="aside-card">
-            <span className="aside-kicker">CURRENTLY</span>
-            <strong>Building, testing, and learning</strong>
-            <p>Sharing useful lessons and projects along the way.</p>
-          </div>
-          <div className="aside-card">
-            <span className="aside-kicker">ALSO ON</span>
-            <a href="https://github.com/bhaiyasingh45" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/bhaiyasingh45/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="https://huggingface.co/bhaiyasingh45" target="_blank" rel="noreferrer">Hugging Face ↗</a>
-            <a href="https://medium.com/@bhaiyasingh45" target="_blank" rel="noreferrer">Medium ↗</a>
-          </div>
-        </aside>
+      </div>
+      <div className="eyebrow section-subheading">AREAS I’M EXPLORING</div>
+      <div className="interest-grid">
+        {interests.map((interest, index) => (
+          <div className="interest-item" key={interest}><span>{String(index + 1).padStart(2, "0")}</span>{interest}</div>
+        ))}
+      </div>
+      <div className="about-links">
+        <a href="https://github.com/bhaiyasingh45" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/bhaiyasingh45/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://huggingface.co/bhaiyasingh45" target="_blank" rel="noreferrer">Hugging Face ↗</a>
+        <a href="https://medium.com/@bhaiyasingh45" target="_blank" rel="noreferrer">Medium ↗</a>
       </div>
     </section>
   );
