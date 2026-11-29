@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-29 (header and icons)
+### Changed
+- Header is now a full-width, sticky, frosted-glass bar; the "BS" badge is replaced by a small round profile photo; nav links get a hover underline.
+### Added
+- Inline SVG icons for GitHub, LinkedIn, Hugging Face and YouTube in the home social row, footer, header button, YouTube page and contact page; a YouTube link added to the home social row.
+
 ## 2026-11-29 (update)
 ### Changed
 - Email address removed from the site (footer, home, contact page, site links); visitors reach the owner via the contact form or LinkedIn. The footer links to /contact instead.
