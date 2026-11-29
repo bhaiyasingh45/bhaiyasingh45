@@ -13,7 +13,7 @@ export default function LabPage() {
   return (
     <section className="section-wrap page-section">
       <div className="eyebrow">THE EXPERIMENTAL CORNER</div>
-      <h1 className="page-title">Welcome to the <span className="gradient-text">AI Lab.</span></h1>
+      <h1 className="page-title">Welcome to the <span className="text-accent">AI Lab.</span></h1>
       <p className="page-intro">
         Not every experiment becomes a product. This is where I document prototypes,
         technical spikes, new tools, and ideas I want to understand by building.

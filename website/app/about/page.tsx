@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "About" };
@@ -16,10 +17,10 @@ export default function AboutPage() {
       <div className="eyebrow">ABOUT ME</div>
       <h1 className="page-title">Curious by nature. <span className="text-accent">Engineer by practice.</span></h1>
       <div className="about-hero">
-        <img className="about-photo" src="https://avatars.githubusercontent.com/u/72096831?v=4" alt="Bhaiya Singh" />
+        <Image className="about-photo" src="/bhaiya.png" alt="Bhaiya Singh" width={190} height={190} />
         <div>
           <p className="lead">
-            I’m Bhaiya Singh, an AI engineer interested in turning emerging
+            I’m Bhaiya Singh, a Lead AI Engineer at Nagarro in Dubai, interested in turning emerging
             technologies into useful, real-world systems.
           </p>
           <p>

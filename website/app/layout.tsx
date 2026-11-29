@@ -3,18 +3,18 @@ import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
 import "./globals.css";
 
-const siteUrl = "https://bhaiyasingh.com";
+const siteUrl = "https://www.bhaiyasingh.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Bhaiya Singh | AI Engineer",
+    default: "Bhaiya Singh | Lead AI Engineer @ Nagarro, Dubai",
     template: "%s | Bhaiya Singh",
   },
   description:
-    "Bhaiya Singh is an AI Engineer exploring Generative AI, Agentic AI, machine learning, and practical AI engineering.",
+    "Bhaiya Singh is a Lead AI Engineer at Nagarro in Dubai, exploring Generative AI, Agentic AI, machine learning, and practical AI engineering.",
   openGraph: {
-    title: "Bhaiya Singh | AI Engineer",
+    title: "Bhaiya Singh | Lead AI Engineer @ Nagarro, Dubai",
     description:
       "Explore Bhaiya Singh's AI projects, technical writing, experiments, and professional certifications.",
     url: siteUrl,
@@ -29,8 +29,10 @@ const navigation = [
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
   { href: "/certifications", label: "Certifications" },
-  { href: "/writing", label: "Writing" },
+  { href: "/youtube", label: "YouTube" },
+  { href: "/writing", label: "Blog" },
   { href: "/lab", label: "AI Lab" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function RootLayout({

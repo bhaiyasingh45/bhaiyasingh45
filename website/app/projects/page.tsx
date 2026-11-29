@@ -51,7 +51,7 @@ export default function ProjectsPage() {
   return (
     <section className="section-wrap page-section">
       <div className="eyebrow">OPEN SOURCE & PERSONAL WORK</div>
-      <h1 className="page-title">Projects &amp; <span className="gradient-text">builds.</span></h1>
+      <h1 className="page-title">Projects &amp; <span className="text-accent">builds.</span></h1>
       <p className="page-intro">
         A selection of repositories and explorations. Each project links to its
         source code; I’ll add deeper case studies and demos over time.

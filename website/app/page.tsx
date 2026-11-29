@@ -1,6 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
+import CertCard from "./components/CertCard";
+import MediaStrip from "./components/MediaStrip";
+import { certifications } from "./lib/certifications";
+import { getPosts, getVideos } from "./lib/feed";
+import { links } from "./lib/site";
 
-const profileImage = "https://avatars.githubusercontent.com/u/72096831?v=4";
+export const revalidate = 3600;
 
 const projects = [
   {
@@ -36,18 +42,14 @@ const focusAreas = [
   { number: "04", title: "Machine Learning", text: "Applied ML, optimization, forecasting, and data-driven solutions." },
 ];
 
-const credentials = [
-  { name: "Databricks Certified Generative AI Engineer Associate", issuer: "Databricks", href: "https://credentials.databricks.com/27e3f1fc-432c-4ffe-b0a6-46601051f4d8#acc.Vcuf8avp" },
-  { name: "Databricks Certified Machine Learning Associate", issuer: "Databricks", href: "https://credentials.databricks.com/2c63a8c6-229d-431b-8894-da349420c73d" },
-  { name: "Azure Data Scientist Associate · DP-100", issuer: "Microsoft", href: "https://www.credly.com/badges/c9f533e8-6c77-4876-b841-457fd7032bec/public_url" },
-];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [videos, posts] = await Promise.all([getVideos(links.youtubeChannelId), getPosts(links.mediumFeed)]);
   return (
     <>
       <section className="hero section-wrap">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="status-dot" /> AI ENGINEER · BUILDER · LIFELONG LEARNER</div>
+          <div className="eyebrow"><span className="status-dot" /> LEAD AI ENGINEER @ NAGARRO · DUBAI</div>
           <h1>Hi, I’m <span className="hero-name">Bhaiya Singh.</span></h1>
           <h2 className="hero-statement">I build practical <span>AI-powered systems.</span></h2>
           <p className="hero-intro">
@@ -56,7 +58,7 @@ export default function HomePage() {
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/projects">Explore my projects <span>↗</span></Link>
-            <Link className="button button-secondary" href="/about">More about me</Link>
+            <Link className="button button-secondary" href="/contact">Connect with me</Link>
           </div>
           <div className="social-row">
             <a href="https://github.com/bhaiyasingh45" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -66,13 +68,13 @@ export default function HomePage() {
         </div>
         <div className="hero-profile">
           <div className="profile-photo-frame">
-            <img className="profile-photo" src={profileImage} alt="Bhaiya Singh's GitHub profile photo" />
+            <Image className="profile-photo" src="/bhaiya.png" alt="Bhaiya Singh" width={320} height={320} priority />
           </div>
           <div className="profile-caption">
             <span className="profile-caption-mark">BS</span>
             <div>
               <strong>Bhaiya Singh</strong>
-              <span>AI Engineer · Building and sharing</span>
+              <span>Lead AI Engineer @ Nagarro · Dubai</span>
             </div>
           </div>
           <div className="profile-float profile-float-one">GEN AI</div>
@@ -134,37 +136,42 @@ export default function HomePage() {
           </div>
           <Link className="text-link" href="/certifications">View all credentials <span>↗</span></Link>
         </div>
-        <div className="credential-preview-grid">
-          {credentials.map((item) => (
-            <a className="credential-preview" href={item.href} target="_blank" rel="noreferrer" key={item.name}>
-              <span className="credential-icon">✓</span>
-              <span><strong>{item.name}</strong><small>{item.issuer}</small></span>
-              <span className="credential-arrow">↗</span>
-            </a>
-          ))}
+        <div className="cert-grid cert-grid-home">
+          {certifications.slice(0, 3).map((c) => <CertCard cert={c} key={c.name} />)}
         </div>
       </section>
 
-      <section className="section-wrap media-section">
-        <div className="media-panel media-panel-youtube">
-          <div className="media-kicker">WATCH & LEARN</div>
-          <h2>Tech with Bhaiya <span>&amp; Company</span></h2>
-          <p>Videos, walkthroughs, and hands-on experiments across AI and technology.</p>
-          <a className="button button-light" href="https://www.youtube.com/channel/UCqNDrttqajD59JbHwVVmaUw" target="_blank" rel="noreferrer">Visit YouTube channel ↗</a>
+      <section className="section-wrap section-block">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">WATCH & LEARN</div>
+            <h2>Latest on <span className="text-accent">YouTube.</span></h2>
+          </div>
+          <Link className="text-link" href="/youtube">All videos <span>↗</span></Link>
         </div>
-        <div className="media-panel media-panel-writing">
-          <div className="media-kicker">NOTES & EXPLAINERS</div>
-          <h2>Ideas worth <span>sharing.</span></h2>
-          <p>Technical articles and notes on AI engineering, LLMs, RAG, and emerging tools.</p>
-          <a className="button button-secondary" href="https://medium.com/@bhaiyasingh45" target="_blank" rel="noreferrer">Read on Medium ↗</a>
+        <MediaStrip items={videos.slice(0, 3)} cta="Watch" />
+      </section>
+
+      <section className="section-wrap section-block">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">NOTES & EXPLAINERS</div>
+            <h2>From the <span className="text-accent">blog.</span></h2>
+          </div>
+          <Link className="text-link" href="/writing">All posts <span>↗</span></Link>
         </div>
+        <MediaStrip items={posts.slice(0, 3)} cta="Read" />
       </section>
 
       <section className="section-wrap closing-cta">
         <div className="eyebrow">LET’S CONNECT</div>
         <h2>Have an interesting idea or project?</h2>
         <p>I’m always glad to connect with people building useful things with technology.</p>
-        <a className="button button-primary" href="https://www.linkedin.com/in/bhaiyasingh45/" target="_blank" rel="noreferrer">Connect on LinkedIn <span>↗</span></a>
+        <div className="hero-actions cta-actions">
+          <Link className="button button-primary" href="/contact">Send a message</Link>
+          <a className="button button-secondary" href="https://www.linkedin.com/in/bhaiyasingh45/" target="_blank" rel="noreferrer">Connect on LinkedIn <span>↗</span></a>
+          <a className="button button-secondary" href="mailto:bhaiyahns555@gmail.com">Email me</a>
+        </div>
       </section>
     </>
   );
