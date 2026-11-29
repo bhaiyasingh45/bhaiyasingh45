@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
+import Reveal from "./components/Reveal";
 import "./globals.css";
 
 const siteUrl = "https://www.bhaiyasingh.com";
@@ -41,6 +42,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <div className="bg-anim" aria-hidden="true"><span className="orb orb-1" /><span className="orb orb-2" /><span className="orb orb-3" /><span className="bg-grid" /></div>
         <div className="site-shell">
           <header className="site-header">
             <Link className="wordmark" href="/" aria-label="Bhaiya Singh home">
@@ -74,11 +76,12 @@ export default function RootLayout({
               <a href="https://www.linkedin.com/in/bhaiyasingh45/" target="_blank" rel="noreferrer">LinkedIn</a>
               <a href="https://huggingface.co/bhaiyasingh45" target="_blank" rel="noreferrer">Hugging Face</a>
               <a href="https://www.youtube.com/channel/UCqNDrttqajD59JbHwVVmaUw" target="_blank" rel="noreferrer">YouTube</a>
-              <a href="mailto:bhaiyahns555@gmail.com">Email</a>
+              <Link href="/contact">Contact</Link>
             </div>
             <span className="copyright">© {new Date().getFullYear()} Bhaiya Singh</span>
           </footer>
           <Analytics />
+          <Reveal />
         </div>
       </body>
     </html>

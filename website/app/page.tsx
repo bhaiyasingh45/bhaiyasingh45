@@ -49,7 +49,7 @@ export default async function HomePage() {
     <>
       <section className="hero section-wrap">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="status-dot" /> LEAD AI ENGINEER @ NAGARRO · DUBAI</div>
+          <div className="eyebrow eyebrow-role"><span className="status-dot" /> Lead AI Engineer @ Nagarro · Dubai</div>
           <h1>Hi, I’m <span className="hero-name">Bhaiya Singh.</span></h1>
           <h2 className="hero-statement">I build practical <span>AI-powered systems.</span></h2>
           <p className="hero-intro">
@@ -89,7 +89,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section-wrap section-block">
+      <section className="reveal section-wrap section-block">
         <div className="section-heading">
           <div>
             <div className="eyebrow">WHAT I WORK ON</div>
@@ -108,7 +108,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section-wrap section-block section-soft">
+      <section className="reveal section-wrap section-block section-soft">
         <div className="section-heading">
           <div>
             <div className="eyebrow">SELECTED WORK</div>
@@ -128,7 +128,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section-wrap section-block">
+      <section className="reveal section-wrap section-block">
         <div className="section-heading">
           <div>
             <div className="eyebrow">PROFESSIONAL LEARNING</div>
@@ -141,7 +141,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section-wrap section-block">
+      <section className="reveal section-wrap section-block">
         <div className="section-heading">
           <div>
             <div className="eyebrow">WATCH & LEARN</div>
@@ -152,7 +152,7 @@ export default async function HomePage() {
         <MediaStrip items={videos.slice(0, 3)} cta="Watch" />
       </section>
 
-      <section className="section-wrap section-block">
+      <section className="reveal section-wrap section-block">
         <div className="section-heading">
           <div>
             <div className="eyebrow">NOTES & EXPLAINERS</div>
@@ -163,14 +163,13 @@ export default async function HomePage() {
         <MediaStrip items={posts.slice(0, 3)} cta="Read" />
       </section>
 
-      <section className="section-wrap closing-cta">
+      <section className="reveal section-wrap closing-cta">
         <div className="eyebrow">LET’S CONNECT</div>
         <h2>Have an interesting idea or project?</h2>
         <p>I’m always glad to connect with people building useful things with technology.</p>
         <div className="hero-actions cta-actions">
           <Link className="button button-primary" href="/contact">Send a message</Link>
           <a className="button button-secondary" href="https://www.linkedin.com/in/bhaiyasingh45/" target="_blank" rel="noreferrer">Connect on LinkedIn <span>↗</span></a>
-          <a className="button button-secondary" href="mailto:bhaiyahns555@gmail.com">Email me</a>
         </div>
       </section>
     </>
