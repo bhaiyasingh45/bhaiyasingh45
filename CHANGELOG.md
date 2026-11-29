@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-29 (update)
+### Changed
+- Email address removed from the site (footer, home, contact page, site links); visitors reach the owner via the contact form or LinkedIn. The footer links to /contact instead.
+### Added
+- Animated background (drifting gradient orbs and moving grid), fade-up page entrances, scroll-reveal sections, floating hero profile, shimmering name, hover zoom on card images. All animation is disabled under `prefers-reduced-motion`.
+
 ## 2026-11-29
 ### Added
 - Image-rich card redesign: certification cards with badge images, YouTube video cards with thumbnails and category filter (`/youtube`), blog cards linking to posts (`/writing`).
