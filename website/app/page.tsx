@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { GitHubIcon, HuggingFaceIcon, LinkedInIcon, YouTubeIcon } from "./components/Icons";
 import CertCard from "./components/CertCard";
 import MediaStrip from "./components/MediaStrip";
 import { certifications } from "./lib/certifications";
@@ -61,9 +62,10 @@ export default async function HomePage() {
             <Link className="button button-secondary" href="/contact">Connect with me</Link>
           </div>
           <div className="social-row">
-            <a href="https://github.com/bhaiyasingh45" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/bhaiyasingh45/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="https://huggingface.co/bhaiyasingh45" target="_blank" rel="noreferrer">Hugging Face ↗</a>
+            <a href="https://github.com/bhaiyasingh45" target="_blank" rel="noreferrer"><GitHubIcon /> GitHub</a>
+            <a href="https://www.linkedin.com/in/bhaiyasingh45/" target="_blank" rel="noreferrer"><LinkedInIcon /> LinkedIn</a>
+            <a href="https://huggingface.co/bhaiyasingh45" target="_blank" rel="noreferrer"><HuggingFaceIcon /> Hugging Face</a>
+            <a href={links.youtube} target="_blank" rel="noreferrer"><YouTubeIcon /> YouTube</a>
           </div>
         </div>
         <div className="hero-profile">
