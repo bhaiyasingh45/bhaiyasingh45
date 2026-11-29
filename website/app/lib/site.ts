@@ -7,5 +7,4 @@ export const links = {
   huggingface: "https://huggingface.co/bhaiyasingh45",
   medium: "https://medium.com/@bhaiyasingh45",
   mediumFeed: "https://medium.com/feed/@bhaiyasingh45",
-  email: "bhaiyahns555@gmail.com",
 };
