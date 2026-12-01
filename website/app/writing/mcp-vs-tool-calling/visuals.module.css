@@ -1,0 +1,94 @@
+.overview { margin: 36px 0 8px; }
+.overview h2 { margin: 0 0 20px; font-family: 'Manrope', sans-serif; font-size: 25px; letter-spacing: -.7px; }
+.comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.comparison figure { margin: 0; padding: 22px 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.comparison h3 { margin: 0; color: var(--accent-dark); font-size: 20px; }
+.comparison figure:nth-child(2) h3 { color: #08636d; }
+.comparison figure > p { margin: 7px 0 18px; color: var(--body); font-size: 14px; }
+.miniDiagram { display: flex; flex-direction: column; justify-content: flex-end; min-height: 295px; }
+.miniHost { padding: 14px 10px; border: 1px dashed #9bb5e8; border-radius: 10px; background: #f1f5ff; }
+.miniHost > strong { display: block; margin-bottom: 12px; font-size: 13px; }
+.miniAgents, .miniSystems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.miniAgents span, .miniSystems span, .miniApps > span { padding: 12px 5px; border: 1px solid #b7c8e9; border-radius: 7px; background: #fff; text-align: center; font-size: 13px; font-weight: 700; }
+.miniAgents small, .miniApps small, .miniTool small { display: block; margin-top: 3px; color: var(--body); font-size: 12px; font-weight: 400; }
+.miniTool { padding: 12px; border: 1px solid #aec0e6; border-radius: 7px; color: var(--ink); background: #fff; text-align: center; font-size: 13px; font-weight: 700; }
+.sharedTool { border: 2px solid #08717c; background: #edf8f7; }
+.miniSystems span { background: #f1f3f8; font-weight: 600; }
+.miniApps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.downArrow { text-align: center; font-size: 23px; color: #597ba8; line-height: 35px; }
+.mergingArrows { display: flex; justify-content: center; color: #597ba8; font-size: 25px; line-height: 40px; }
+.mergingArrows > span { width: 35%; }
+.comparison figcaption, .topology figcaption { margin-top: 12px; color: var(--body); font-size: 13px; }
+.qualification { max-width: 880px; margin: 18px 0 0; color: var(--body); font-size: 13px; line-height: 1.8; }
+.hostBoundary { fill: #f1f5ff; stroke: #b5c8f1; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.groupLabel { fill: var(--ink); font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 800; }
+.mapLabel { fill: var(--body); font-size: 14px; }
+.edgeLabel { fill: var(--body); font-size: 12px; }
+.node rect { fill: #fff; stroke: #bdcbe0; stroke-width: 1.5; }
+.nodeLabel { fill: #172033; font-size: 14px; font-weight: 700; }
+.nodeDetail { fill: #46536a; font-size: 12px; }
+.agent rect { fill: #e8efff; stroke: #a3bbed; }
+.host rect { fill: #f6f8fc; }
+.tool rect { fill: #edf8f7; stroke: #a7d2cf; }
+.system rect { fill: #f1f3f8; }
+.activeNode rect { stroke: #087f8c; stroke-width: 2.5; }
+.map { padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.taskButtons { display: flex; flex-wrap: wrap; gap: 10px; }
+.taskButtons button { padding: 10px 16px; border: 1px solid #b9c8de; border-radius: 8px; color: var(--body); background: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.taskButtons button[aria-pressed='true'] { background: #08717c; color: #fff; border-color: #08717c; }
+.topology { margin: 24px 0; }
+.topology svg { width: 100%; height: auto; font-family: 'DM Sans', sans-serif; }
+.desktopMap { display: block; }
+.mobileMap { display: none; }
+.route { fill: none; stroke: #c6d2e1; stroke-width: 2; }
+.reuseLink { fill: none; stroke: #8294a8; stroke-width: 2; stroke-dasharray: 6 5; }
+.highlight { stroke: #08717c; stroke-width: 3; }
+.legendLine, .legendDashed { display: inline-block; width: 22px; vertical-align: middle; margin-right: 5px; border-top: 3px solid #08717c; }
+.legendDashed { border-top: 2px dashed #8294a8; margin-left: 14px; }
+.routeDetail { border-left: 3px solid #08717c; padding: 18px 22px; background: #edf8f7; color: var(--body); }
+.routeDetail > strong { color: #08636d; font-size: 18px; }
+.routeDetail p { margin: 10px 0; font-size: 14px; }
+.routeDetail p:last-child { margin-bottom: 0; }
+.portability { margin: 26px 0; padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.providers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.providers > div, .portabilityRoutes > div { position: relative; padding: 18px 12px; border: 1px solid #b8c9ec; border-radius: 8px; background: #f1f5ff; text-align: center; }
+.providers strong, .providers span, .portabilityRoutes strong, .portabilityRoutes span { display: block; }
+.providers span, .portabilityRoutes span { margin-top: 5px; color: var(--body); font-size: 13px; }
+.providers > div::after, .portabilityRoutes > div::after { content: '↓'; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); color: #597ba8; font-size: 23px; line-height: 32px; }
+.adapterLayer { position: relative; margin: 32px 0; padding: 18px; background: #e8efff; border: 1px solid #a3bbed; border-radius: 8px; text-align: center; }
+.adapterLayer span { display: block; font-weight: 700; }
+.adapterLayer small { display: block; color: var(--body); margin-top: 5px; }
+.adapterLayer::after { content: '↓'; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); color: #597ba8; font-size: 23px; line-height: 32px; }
+.portabilityRoutes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.portabilityRoutes > div { background: #fff; }
+.sharedCapability { display: flex; flex-direction: column; align-items: center; gap: 7px; margin-top: 32px; padding: 22px; border: 2px solid #08717c; border-radius: 8px; background: #edf8f7; text-align: center; }
+.sharedCapability > span { color: var(--body); font-size: 13px; }
+.portability figcaption { max-width: 800px; margin: 20px 0 0; color: var(--body); font-size: 14px; }
+@media (max-width: 760px) {
+  .comparison { grid-template-columns: 1fr; }
+  .comparison figure { padding: 20px 12px; }
+  .comparison h3, .comparison figure > p, .comparison figcaption { margin-left: 8px; margin-right: 8px; }
+  .map { padding: 18px 10px; }
+  .taskButtons, .map > .qualification { margin-left: 8px; margin-right: 8px; }
+  .taskButtons button { flex: 1 1 auto; padding: 10px; font-size: 13px; }
+  .desktopMap { display: none; }
+  .mobileMap { display: block; }
+  .mobileMap .nodeLabel { font-size: 17px; }
+  .mobileMap .nodeDetail { font-size: 14px; }
+  .topology figcaption { padding: 0 8px; }
+  .routeDetail { margin: 0 8px; padding: 16px; }
+  .portability { padding: 20px 14px; }
+  .providers { gap: 6px; }
+  .providers > div { padding: 14px 5px; font-size: 12px; }
+  .providers span { font-size: 11px; }
+  .portabilityRoutes { gap: 10px; }
+  .portabilityRoutes strong { font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .mobileMap .nodeLabel { font-size: 19px; transform: translateY(7px); }
+  .mobileMap .nodeDetail { display: none; }
+  .mobileMap .groupLabel { font-size: 19px; }
+}
+@media print {
+  .map, .comparison figure, .portability { break-inside: avoid; box-shadow: none; }
+}
