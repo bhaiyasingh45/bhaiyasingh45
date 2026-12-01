@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-01 (enterprise MCP visuals)
+### Added
+- Prominent direct-tools/MCP comparison and a selectable system map connecting three agents, host-side MCP clients, domain MCP servers and ERP/CRM/ticketing APIs, including reuse by an independent application.
+- Separate desktop/mobile map layouts, SVG accessibility descriptions, selected-route explanations and a provider portability diagram.
+- Model-switching discussion with official OpenAI, Claude and Gemini references: provider adapters can vary while the business function stays shared; MCP does not erase model-specific requirements.
+- Updated article navigation, modification metadata, authoring guidance, implementation plan and ADR 0005.
+
+## 2026-11-29 (native MCP guide)
+### Added
+- Native article at `/writing/mcp-vs-tool-calling`: direct tools versus MCP for enterprise agent applications, with a route explorer, request trace, invoice workflow, comparison table, decision helper and official references.
+- Local article registry, vector thumbnail, canonical and social metadata, and automatic article inclusion in the sitemap.
+- Authoring guidance in the READMEs and AGENTS.md, implementation plan and ADR 0004.
+### Changed
+- Home and blog listings combine native articles with Medium RSS posts, newest first; native articles stay listed if the feed is unavailable.
+- Local media cards open in the current tab; external media retain their existing new-tab behavior.
+
 ## 2026-11-29 (header and icons)
 ### Changed
 - Header is now a full-width, sticky, frosted-glass bar; the "BS" badge is replaced by a small round profile photo; nav links get a hover underline.
