@@ -22,7 +22,9 @@ export default function MediaGrid({ items, cta }: { items: FeedItem[]; cta: stri
       </div>
       <div className="media-grid">
         {shown.map((item) => (
-          <a className="media-card" key={item.url} href={item.url} target="_blank" rel="noreferrer">
+          <a className="media-card" key={item.url} href={item.url}
+            target={item.url.startsWith("/") ? undefined : "_blank"}
+            rel={item.url.startsWith("/") ? undefined : "noreferrer"}>
             <div className="media-thumb">
               {item.image ? (
                 <Image src={item.image} alt="" fill sizes="(max-width: 760px) 100vw, 360px" />
@@ -34,7 +36,7 @@ export default function MediaGrid({ items, cta }: { items: FeedItem[]; cta: stri
               <span className="media-tag">{item.category}</span>
               <h3>{item.title}</h3>
               <p>{item.summary}</p>
-              <span className="media-meta">{formatDate(item.date)} · {cta} ↗</span>
+              <span className="media-meta">{formatDate(item.date)} · {cta} {item.url.startsWith("/") ? "→" : "↗"}</span>
             </div>
           </a>
         ))}

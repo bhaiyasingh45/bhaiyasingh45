@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { localArticles } from "./lib/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.bhaiyasingh.com";
-  const routes = ["", "/about", "/projects", "/certifications", "/youtube", "/writing", "/lab", "/contact"];
+  const routes = ["", "/about", "/projects", "/certifications", "/youtube", "/writing", "/lab", "/contact", ...localArticles.map((article) => article.url)];
   return routes.map((route) => ({
     url: baseUrl + route,
     lastModified: new Date(),

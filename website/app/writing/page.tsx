@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import MediaGrid from "../components/MediaGrid";
 import { getPosts } from "../lib/feed";
 import { links } from "../lib/site";
+import { withLocalArticles } from "../lib/articles";
 
 export const metadata: Metadata = { title: "Blog", description: "Articles on AI engineering, LLMs, agents and RAG." };
 export const revalidate = 3600;
 
 export default async function WritingPage() {
-  const posts = await getPosts(links.mediumFeed);
+  const posts = withLocalArticles(await getPosts(links.mediumFeed));
   return (
     <section className="section-wrap page-section">
       <div className="eyebrow">NOTES, IDEAS & EXPLAINERS</div>

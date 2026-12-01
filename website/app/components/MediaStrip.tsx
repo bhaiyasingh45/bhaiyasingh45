@@ -7,14 +7,16 @@ export default function MediaStrip({ items, cta }: { items: FeedItem[]; cta: str
   return (
     <div className="media-grid">
       {items.map((item) => (
-        <a className="media-card" key={item.url} href={item.url} target="_blank" rel="noreferrer">
+        <a className="media-card" key={item.url} href={item.url}
+          target={item.url.startsWith("/") ? undefined : "_blank"}
+          rel={item.url.startsWith("/") ? undefined : "noreferrer"}>
           <div className="media-thumb">
             {item.image ? <Image src={item.image} alt="" fill sizes="(max-width: 760px) 100vw, 360px" /> : <span className="media-thumb-fallback">{item.category}</span>}
           </div>
           <div className="media-body">
             <span className="media-tag">{item.category}</span>
             <h3>{item.title}</h3>
-            <span className="media-meta">{formatDate(item.date)} · {cta} ↗</span>
+            <span className="media-meta">{formatDate(item.date)} · {cta} {item.url.startsWith("/") ? "→" : "↗"}</span>
           </div>
         </a>
       ))}

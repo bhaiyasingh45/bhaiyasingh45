@@ -6,6 +6,7 @@ import MediaStrip from "./components/MediaStrip";
 import { certifications } from "./lib/certifications";
 import { getPosts, getVideos } from "./lib/feed";
 import { links } from "./lib/site";
+import { withLocalArticles } from "./lib/articles";
 
 export const revalidate = 3600;
 
@@ -162,7 +163,7 @@ export default async function HomePage() {
           </div>
           <Link className="text-link" href="/writing">All posts <span>↗</span></Link>
         </div>
-        <MediaStrip items={posts.slice(0, 3)} cta="Read" />
+        <MediaStrip items={withLocalArticles(posts).slice(0, 3)} cta="Read" />
       </section>
 
       <section className="reveal section-wrap closing-cta">
