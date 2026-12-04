@@ -65,6 +65,7 @@
 I write extensively about **AI, LLMs, and cutting-edge technology**. Check out my work:
 
 #### 🌐 Self-Hosted Blogs
+- **[The Six Pillars of AI Engineering](https://www.bhaiyasingh.com/writing/six-pillars-of-ai-engineering)** — A beginner-friendly native guide to prompt, context, memory, harness, graph and inference engineering, with ten original diagrams, a running travel-assistant example and a wider desktop reading layout.
 - **[MCP or direct tool calling? A visual guide for enterprise AI](https://www.bhaiyasingh.com/writing/mcp-vs-tool-calling)** — Native article in `website/app/writing/mcp-vs-tool-calling/` with an opening architecture comparison, interactive multi-agent/system map, provider portability diagram, enterprise invoice example and decision guide. Covers provider coupling without implying that every model needs its own business function. Registered in `website/app/lib/articles.ts` for the home, blog and sitemap alongside Medium RSS posts. See [website/README.md](website/README.md) for authoring and validation.
 - **[🔧 Tech Restructuring — How AI is Rebuilding Industries](https://bhaiyasingh45.github.io/My-Blogs/)** - Exploring how AI transforms industries
 - **[🍌 Nano Banana Pro: Google's Revolutionary Image Generation Model](https://bhaiyasingh45.github.io/My-Blogs/)** - Deep dive into Google's latest AI innovation

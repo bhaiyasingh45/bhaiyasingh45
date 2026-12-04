@@ -18,6 +18,8 @@ The native article `/writing/mcp-vs-tool-calling` compares direct tools with MCP
 
 `SystemVisuals.tsx` and `visuals.module.css` implement these vectors and their text equivalents. The enterprise map has distinct desktop and mobile layouts; task selection highlights a complete route and describes the returning result. Server groupings are illustrative, not a required one-to-one mapping. Review both layouts when changing node positions.
 
+The native article `/writing/six-pillars-of-ai-engineering` adapts the supplied Six Pillars HTML into a server-rendered guide to prompt, context, memory, harness, graph and inference engineering. It preserves ten inline SVG diagrams, the illustrative TripMate example, tables, roadmap and glossary. Diagrams have text descriptions and keyboard-focusable horizontal scrolling to keep labels legible on phones; tables also scroll inside the article. The scoped CSS preserves the draft’s six-colour palette without changing the site theme. The article shares the site’s 1160px desktop width and 28px minimum side gutters, with compact spacing on phones. Reading time is static, and article metadata, JSON-LD, a local SVG thumbnail and the shared registry support discovery without article-specific JavaScript. This is an editorial learning framework, not a mandatory architecture or a measured performance claim. The source publication date is 3 December 2026, revised 5 December. See ADR 0007 and `../docs/plans/2026-12-05-six-pillars-blog.md` for content decisions and validation.
+
 ## Local development
 
 Requirements: Node.js 20.9 or newer.

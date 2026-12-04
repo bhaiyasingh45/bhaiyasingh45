@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-05 (six pillars article)
+### Added
+- Native `/writing/six-pillars-of-ai-engineering` article with ten accessible SVG diagrams, the illustrative TripMate example, tables, glossary, reading roadmap and checked references.
+- Author, canonical, social and BlogPosting metadata; local thumbnail and registry entry for the home, blog and sitemap.
+- Article-scoped styles with keyboard-accessible scrolling diagrams and tables, both README updates, implementation plan and ADR 0007.
+### Changed
+- Widened the Six Pillars article from 820px to the site’s 1160px desktop container to reduce empty side margins, retaining compact mobile gutters.
+- Adapted the supplied draft’s model-dependent prompting advice, qualified memory and performance claims, and removed one unverifiable reference.
+
+
 ## 2026-12-01 (enterprise MCP visuals)
 ### Added
 - Prominent direct-tools/MCP comparison and a selectable system map connecting three agents, host-side MCP clients, domain MCP servers and ERP/CRM/ticketing APIs, including reuse by an independent application.

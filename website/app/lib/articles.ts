@@ -2,6 +2,14 @@ import type { FeedItem } from "./feed";
 
 export const localArticles: FeedItem[] = [
   {
+    title: "The Six Pillars of AI Engineering: Prompt, Context, Memory, Harness, Graph & Inference",
+    url: "/writing/six-pillars-of-ai-engineering",
+    image: "/articles/six-pillars-of-ai-engineering.svg",
+    date: "2026-12-03",
+    category: "AI Engineering",
+    summary: "A beginner-friendly guide to six overlapping engineering disciplines, with ten diagrams and a travel assistant example from prompt to production.",
+  },
+  {
     title: "MCP or direct tool calling? A visual guide for enterprise AI",
     url: "/writing/mcp-vs-tool-calling",
     image: "/articles/mcp-vs-tool-calling.svg",
