@@ -1,0 +1,5 @@
+# Profile-photo favicon
+
+The user highlighted the generic globe in the browser tab and requested their photo there when opening the URL. Inspect the existing public portrait and add shared root icon metadata pointing to it for the browser and Apple touch icon. Reuse the square photo without changing its pixels or adding a generated asset/dependency. Update both READMEs, CHANGELOG and ADR 0015, then run lint/build and inspect generated head links on home and native articles. Preserve unrelated changes. Do not commit or push without fresh explicit authorization naming a branch.
+
+Validation complete: lint, production build and whitespace checks pass. Parsed generated HTML on Home, About, Projects and both native articles; each contains both icon and apple-touch-icon links to /bhaiya.png with image/png type. The existing photo was visually inspected and confirmed square (460×460); no pixels/assets/dependencies were changed. Browser-cache refresh after deployment remains a client-side consideration. No commit/push/deployment performed; unrelated ignore-rule and generated TypeScript configuration changes are preserved.

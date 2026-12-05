@@ -62,6 +62,8 @@
 
 ### 📝 Technical Blogs & Articles
 
+The website uses my existing profile photo as its browser-tab icon and Apple touch icon.
+
 The website's sticky navigation uses a solid white background so article text stays hidden behind the header while scrolling.
 
 Home content remains visible after client navigation or browser Back; scroll animation is progressive enhancement and never hides content by default (ADR 0014).

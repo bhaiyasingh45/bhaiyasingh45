@@ -10,6 +10,10 @@ const siteUrl = "https://www.bhaiyasingh.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: { url: "/bhaiya.png", type: "image/png" },
+    apple: { url: "/bhaiya.png", type: "image/png" },
+  },
   title: {
     default: "Bhaiya Singh | Lead AI Engineer @ Nagarro, Dubai",
     template: "%s | Bhaiya Singh",

@@ -14,6 +14,8 @@ The Redis adapter accepts Vercel's generated `KV_REST_API_URL` / `KV_REST_API_TO
 
 ## Pages
 
+Shared root metadata uses `/bhaiya.png` as the browser favicon and Apple touch icon, inherited across pages. It reuses the existing square profile photo without adding another image asset (ADR 0015). Browser tab icons may remain cached until the site is reopened/refreshed after deployment.
+
 The shared sticky header uses the opaque white `--surface` background, with no backdrop blur/transparency, so scrolled article text does not show through navigation on desktop or mobile (ADR 0013).
 
 `Reveal.tsx` reconnects observers on pathname changes and discovers streamed main-content sections. `.reveal` is visible by default; only actively observed offscreen nodes receive `reveal-pending`, which cleanup removes. This fixes Home sections remaining at opacity 0 after returning through client navigation or browser Back. Reduced-motion/no-observer/no-JavaScript content stays visible. See ADR 0014 and `npm run test:navigation` for the opt-in isolated-browser regression (same temporary Playwright/Chrome variables as engagement integration).

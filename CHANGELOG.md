@@ -1,5 +1,8 @@
 # Changelog
 
+## Profile-photo browser icon
+- Use the existing square profile photo as the site-wide browser-tab favicon and Apple touch icon through root metadata.
+
 ## Home navigation visibility
 - Fix Home sections remaining invisible after client navigation/back: reinitialize reveal observation per pathname, discover streamed content and clear pending animation state on cleanup.
 - Make content visible by default, preserving no-JavaScript/reduced-motion access. Browser reproduction measured opacity 0 on a section at viewport top 201px before the fix; add desktop/mobile navigation and header checks.
