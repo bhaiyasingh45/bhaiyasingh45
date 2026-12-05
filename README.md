@@ -351,3 +351,5 @@ I write extensively about **AI, LLMs, and cutting-edge technology**. Check out m
 <div align="center">
   <p>© 2026 All rights reserved <strong>Bhaiya & Company</strong></p>
 </div>
+
+Home and Projects share six verified source-backed repositories. Remove README-only placeholders from the website without deleting repositories. See ADR 0009.

@@ -1,51 +1,8 @@
 import type { Metadata } from "next";
+import { projects, projectUrl } from "../lib/projects";
 
 export const metadata: Metadata = { title: "Projects" };
 
-const projects = [
-  {
-    category: "GENERATIVE AI",
-    name: "Agentic RAG",
-    description: "An exploration of retrieval-augmented generation patterns and agentic workflows.",
-    repo: "Agentic-RAG",
-    tags: ["RAG", "Agents", "LLMs"],
-  },
-  {
-    category: "LLM APPLICATIONS",
-    name: "RAG Chatbot",
-    description: "A document-focused conversational assistant built around retrieval and grounded responses.",
-    repo: "RAG-Chatbot",
-    tags: ["Document AI", "Retrieval", "Chatbot"],
-  },
-  {
-    category: "KNOWLEDGE SYSTEMS",
-    name: "Knowledge Graph RAG",
-    description: "Experiments with graph-based context and retrieval for connected information.",
-    repo: "Knowledge-Graph-RAG",
-    tags: ["Knowledge Graphs", "RAG"],
-  },
-  {
-    category: "MODEL CONTEXT PROTOCOL",
-    name: "SQL MCP Server",
-    description: "An MCP server project exploring how tools can expose database capabilities to AI clients.",
-    repo: "SQL-MCP-Server",
-    tags: ["MCP", "SQL", "Tools"],
-  },
-  {
-    category: "AGENT FRAMEWORKS",
-    name: "LangGraph",
-    description: "Notes and experiments with graph-based orchestration for language-model applications.",
-    repo: "LangGraph",
-    tags: ["LangGraph", "Workflows"],
-  },
-  {
-    category: "LEARNING FROM FIRST PRINCIPLES",
-    name: "Reasoning Model From Scratch",
-    description: "A hands-on learning project exploring the building blocks behind reasoning models.",
-    repo: "Reasoning-Model-From-Scratch",
-    tags: ["Reasoning", "Deep Learning"],
-  },
-];
 
 export default function ProjectsPage() {
   return (
@@ -53,8 +10,8 @@ export default function ProjectsPage() {
       <div className="eyebrow">OPEN SOURCE & PERSONAL WORK</div>
       <h1 className="page-title">Projects &amp; <span className="text-accent">builds.</span></h1>
       <p className="page-intro">
-        A selection of repositories and explorations. Each project links to its
-        source code; I’ll add deeper case studies and demos over time.
+        Applications, demos, and learning projects with committed source code.
+        Explore the repositories for setup instructions and current limitations.
       </p>
       <div className="project-list">
         {projects.map((project, index) => (
@@ -66,7 +23,7 @@ export default function ProjectsPage() {
               <p>{project.description}</p>
               <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </div>
-            <a className="round-arrow" href={"https://github.com/bhaiyasingh45/" + project.repo} target="_blank" rel="noreferrer" aria-label={"Open " + project.name + " repository"}>↗</a>
+            <a className="round-arrow" href={projectUrl(project.repo)} target="_blank" rel="noreferrer" aria-label={"Open " + project.name + " repository"}>↗</a>
           </article>
         ))}
       </div>

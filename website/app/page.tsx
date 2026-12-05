@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { projects, projectUrl } from "./lib/projects";
 import Link from "next/link";
 import { GitHubIcon, HuggingFaceIcon, LinkedInIcon, YouTubeIcon } from "./components/Icons";
 import CertCard from "./components/CertCard";
@@ -10,32 +11,6 @@ import { withLocalArticles } from "./lib/articles";
 
 export const revalidate = 3600;
 
-const projects = [
-  {
-    label: "GENERATIVE AI",
-    name: "Agentic RAG",
-    description: "Experiments with retrieval-augmented generation, agentic workflows, and practical AI applications.",
-    href: "https://github.com/bhaiyasingh45/Agentic-RAG",
-  },
-  {
-    label: "DOCUMENT INTELLIGENCE",
-    name: "RAG Chatbot",
-    description: "A document-focused assistant exploring ingestion, retrieval, and grounded responses.",
-    href: "https://github.com/bhaiyasingh45/RAG-Chatbot",
-  },
-  {
-    label: "KNOWLEDGE SYSTEMS",
-    name: "Knowledge Graph RAG",
-    description: "Exploring graph-based context and retrieval for connected information.",
-    href: "https://github.com/bhaiyasingh45/Knowledge-Graph-RAG",
-  },
-  {
-    label: "AI TOOLING",
-    name: "SQL MCP Server",
-    description: "An MCP server experiment connecting AI clients with database tools.",
-    href: "https://github.com/bhaiyasingh45/SQL-MCP-Server",
-  },
-];
 
 const focusAreas = [
   { number: "01", title: "Generative AI", text: "LLM applications, prompt engineering, evaluation, and practical GenAI systems." },
@@ -120,12 +95,12 @@ export default async function HomePage() {
           <Link className="text-link" href="/projects">View all projects <span>↗</span></Link>
         </div>
         <div className="project-grid">
-          {projects.map((project, index) => (
+          {projects.slice(0, 4).map((project, index) => (
             <article className="project-card" key={project.name}>
-              <div className="project-card-top"><span>{String(index + 1).padStart(2, "0")}</span><span>{project.label}</span></div>
+              <div className="project-card-top"><span>{String(index + 1).padStart(2, "0")}</span><span>{project.category}</span></div>
               <h3>{project.name}</h3>
               <p>{project.description}</p>
-              <a href={project.href} target="_blank" rel="noreferrer" className="card-link">View on GitHub <span>↗</span></a>
+              <a href={projectUrl(project.repo)} target="_blank" rel="noreferrer" className="card-link">View on GitHub <span>↗</span></a>
             </article>
           ))}
         </div>

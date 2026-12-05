@@ -1,5 +1,8 @@
 # Changelog
 
+## Curate verified projects across portfolio pages
+- Home and Projects share six verified source-backed repositories. Remove README-only placeholders from the website without deleting repositories. See ADR 0009.
+
 ## 2026-12-05 (six pillars article)
 ### Added
 - Native `/writing/six-pillars-of-ai-engineering` article with ten accessible SVG diagrams, the illustrative TripMate example, tables, glossary, reading roadmap and checked references.

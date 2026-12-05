@@ -12,3 +12,5 @@ Follow the user's global working preferences, including updating README files an
 - Direct tools and MCP adapters should be described as alternative interfaces to reusable business capabilities. MCP does not replace existing enterprise APIs or provide workflow orchestration by itself.
 - The MCP guide's `SystemVisuals.tsx` contains its opening comparison, selectable enterprise topology and provider portability diagram; `visuals.module.css` provides separate desktop/mobile map layouts. Keep host/client boundaries and text equivalents when changing diagrams.
 - Distinguish model/provider API adapters from business functions. Direct tools can be provider-independent behind adapters; MCP standardizes client/server tool access and does not remove model capability differences.
+
+- Home and Projects share six verified source-backed repositories. Remove README-only placeholders from the website without deleting repositories. See ADR 0009.
