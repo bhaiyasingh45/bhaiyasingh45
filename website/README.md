@@ -8,10 +8,19 @@ Personal portfolio and publishing hub for Bhaiya Singh.
 - TypeScript
 - Plain CSS
 - Vercel deployment
+- Upstash Redis REST (shared reactions and engagement limits; no extra package)
+
+The Redis adapter accepts Vercel's generated `KV_REST_API_URL` / `KV_REST_API_TOKEN` directly. The original `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` pair is also supported and takes precedence when explicitly configured. Keep each pair complete; partial configuration fails closed. TCP URLs/read-only tokens are not used. See ADR 0011.
 
 ## Pages
 
 Home, About, Projects, Certifications (image cards), YouTube (thumbnails, category filter), Blog (`/writing`, native articles and Medium posts), AI Lab, Contact.
+
+Native articles include Helpful / Needs clarification reactions. `/engagement` is a token-protected, noindex owner reaction summary. The current release hides the floating message launcher, article questions and contact form at the user's request. Contact offers LinkedIn/GitHub/YouTube links, and POST `/api/contact` unconditionally returns 410 without reading submissions or calling an email provider. No email environment variables are needed. Form components and the existing Resend dependency remain dormant for possible future restoration; setting old email variables cannot reactivate delivery. See [setup and release checks](../docs/visitor-engagement-setup.md) and ADR 0012. Run `npm test` alongside lint/build for engagement changes.
+
+Home and Projects share `app/lib/projects.ts`: the first four of six verified application/demo/learning entries appear on home. The 5 December 2026 audit removed SQL MCP Server, Knowledge Graph RAG and Reasoning Model From Scratch listings because their committed trees contained only README.md. No repositories were deleted. See ADR 0009 for evidence; verify committed implementation files before adding projects.
+
+`npm run test:integration` exercises the built app against a disposable empty local Redis instance, including the actual Lua updates. Optional isolated Chrome checks use externally installed Playwright Core; see the setup guide for commands. Origin validation uses HTTP Host rather than assuming Next's internal URL hostname matches the browser, after a real HTTP test measured a legitimate POST returning 403 (ADR 0010). Unit tests also cover this regression.
 
 The native article `/writing/mcp-vs-tool-calling` compares direct tools with MCP for enterprise agent applications. It opens with an architecture comparison and includes a selectable map of three agents, MCP clients, domain servers and ERP/CRM/ticketing APIs, plus a second application reusing finance tools. It also shows provider adapters for OpenAI, Claude and Gemini converging on a shared business function, explaining where model coupling occurs and what MCP standardizes. The route explorer, invoice workflow, comparison table, decision helper and official references remain available. The interactive examples run entirely in the browser and do not call enterprise systems.
 
@@ -43,7 +52,7 @@ Do not replace existing DNS records until Vercel tells you which records to add 
 
 ## Environment variables
 
-Shared atomic article reactions use Redis REST, expiring browser preferences and shared limits. Configure KV_REST_API_URL / KV_REST_API_TOKEN (or a complete explicit UPSTASH pair) and ENGAGEMENT_ADMIN_TOKEN, a random secret of at least 32 characters. Validate Origin against HTTP Host after a real test measured legitimate writes returning 403. No email settings are needed. See ADRs 0008, 0010 and 0011.
+Use the integration-created `KV_REST_API_URL` / `KV_REST_API_TOKEN` and set `ENGAGEMENT_ADMIN_TOKEN` to a random secret of at least 32 characters in the intended Vercel environment. The explicit UPSTASH pair is also supported as described above. Do not configure Resend/email variables for this reactions-only release. See the setup guide for owner access and deployment checks.
 
 ## Content updates
 
@@ -56,11 +65,3 @@ Run `npm run lint` and `npm run build` before release. For interactive articles,
 The subsequent diagram and provider-portability work is recorded in `../docs/plans/2026-11-29-mcp-system-visuals.md` and ADR 0005. Local vector geometry review complements the required browser checks; it does not replace them.
 
 Update the page files under `app/`. Project links and profile links are currently maintained in the page source.
-
-Home and Projects share six verified source-backed repositories. Remove README-only placeholders from the website without deleting repositories. See ADR 0009.
-
-Website messaging is deferred. Contact uses external profile links. POST /api/contact returns 410 before parsing submissions or calling a provider, even with old email settings. Form code is dormant. See ADR 0012.
-
-Shared atomic article reactions use Redis REST, expiring browser preferences and shared limits. Configure KV_REST_API_URL / KV_REST_API_TOKEN (or a complete explicit UPSTASH pair) and ENGAGEMENT_ADMIN_TOKEN, a random secret of at least 32 characters. Validate Origin against HTTP Host after a real test measured legitimate writes returning 403. No email settings are needed. See ADRs 0008, 0010 and 0011.
-
-Registered native articles expose Helpful / Needs clarification while prose stays server rendered. /engagement is a protected noindex owner summary. Forms and the launcher remain hidden. Reader preferences last up to 180 days; totals are lifetime reactions rather than verified unique people.

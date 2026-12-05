@@ -62,6 +62,12 @@
 
 ### 📝 Technical Blogs & Articles
 
+Website engagement accepts Vercel's integration-managed `KV_REST_API_URL` / `KV_REST_API_TOKEN` directly, alongside the original explicit Upstash pair; no secret duplication is needed. See [setup](docs/visitor-engagement-setup.md) and ADR 0011.
+
+The website includes native-article reactions and a protected owner reaction summary. Questions and message forms are hidden for the current release, email delivery is disabled, and Contact offers external profile links. [Engagement setup](docs/visitor-engagement-setup.md) documents the Redis/owner-token configuration and pending hosted checks. Home and Projects use one [verified project catalogue](website/app/lib/projects.ts), with README-only placeholders removed from the listings; GitHub repositories are unchanged. See [website/README.md](website/README.md) for operation and validation.
+
+Engagement verification includes an opt-in real-Redis/isolated-browser check. It caught and fixed legitimate forms being rejected when Next's internal hostname differs from the HTTP Host; see [ADR 0010](docs/adr/0010-engagement-integration-verification.md).
+
 I write extensively about **AI, LLMs, and cutting-edge technology**. Check out my work:
 
 #### 🌐 Self-Hosted Blogs
@@ -351,11 +357,3 @@ I write extensively about **AI, LLMs, and cutting-edge technology**. Check out m
 <div align="center">
   <p>© 2026 All rights reserved <strong>Bhaiya & Company</strong></p>
 </div>
-
-Home and Projects share six verified source-backed repositories. Remove README-only placeholders from the website without deleting repositories. See ADR 0009.
-
-Website messaging is deferred. Contact uses external profile links. POST /api/contact returns 410 before parsing submissions or calling a provider, even with old email settings. Form code is dormant. See ADR 0012.
-
-Shared atomic article reactions use Redis REST, expiring browser preferences and shared limits. Configure KV_REST_API_URL / KV_REST_API_TOKEN (or a complete explicit UPSTASH pair) and ENGAGEMENT_ADMIN_TOKEN, a random secret of at least 32 characters. Validate Origin against HTTP Host after a real test measured legitimate writes returning 403. No email settings are needed. See ADRs 0008, 0010 and 0011.
-
-Registered native articles expose Helpful / Needs clarification while prose stays server rendered. /engagement is a protected noindex owner summary. Forms and the launcher remain hidden. Reader preferences last up to 180 days; totals are lifetime reactions rather than verified unique people.

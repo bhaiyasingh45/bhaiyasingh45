@@ -1,0 +1,202 @@
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import net from 'node:net';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { mkdir } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+// Opt-in integration check: requires a disposable empty Redis on loopback.
+// Never read runtime configuration files or use a real mail provider.
+// An HTTP bridge forwards the app's real REST commands and Lua to real Redis.
+const website = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const redisPort = Number(process.env.TEST_REDIS_PORT || 16379);
+const restToken = 'integration-only-not-a-secret';
+const ownerToken = 'integration-only-owner-token-not-a-secret';
+const pending = Symbol('pending');
+
+function parse(buffer, offset = 0) {
+  const end = buffer.indexOf('\r\n', offset);
+  if (end < 0) return pending;
+  const type = String.fromCharCode(buffer[offset]);
+  const line = buffer.toString('utf8', offset + 1, end);
+  let next = end + 2;
+  if (type === '+') return { value: line, next };
+  if (type === '-') throw new Error(`Local Redis error: ${line}`);
+  if (type === ':') return { value: Number(line), next };
+  const count = Number(line);
+  if (count === -1) return { value: null, next };
+  if (type === '$') {
+    if (buffer.length < next + count + 2) return pending;
+    return { value: buffer.toString('utf8', next, next + count), next: next + count + 2 };
+  }
+  if (type === '*') {
+    const value = [];
+    for (let i = 0; i < count; i++) {
+      const item = parse(buffer, next);
+      if (item === pending) return pending;
+      value.push(item.value);
+      next = item.next;
+    }
+    return { value, next };
+  }
+  throw new Error('Unexpected local Redis protocol response');
+}
+
+function command(parts) {
+  return new Promise((resolve, reject) => {
+    const socket = net.createConnection({ host: '127.0.0.1', port: redisPort });
+    let buffer = Buffer.alloc(0);
+    socket.setTimeout(5000, () => socket.destroy(new Error('Local Redis timed out')));
+    socket.on('error', reject);
+    socket.on('connect', () => socket.write(`*${parts.length}\r\n${parts.map((part) => {
+      const value = String(part);
+      return `$${Buffer.byteLength(value)}\r\n${value}\r\n`;
+    }).join('')}`));
+    socket.on('data', (chunk) => {
+      buffer = Buffer.concat([buffer, chunk]);
+      try {
+        const result = parse(buffer);
+        if (result !== pending) { socket.end(); resolve(result.value); }
+      } catch (error) { socket.destroy(); reject(error); }
+    });
+  });
+}
+
+async function listen(server) {
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  return server.address().port;
+}
+
+assert.equal(await command(['DBSIZE']), 0, 'Use a new disposable empty Redis instance; this test never deletes existing data.');
+const bridge = http.createServer(async (request, response) => {
+  response.setHeader('Content-Type', 'application/json');
+  if (request.headers.authorization !== `Bearer ${restToken}`) {
+    response.writeHead(401).end(JSON.stringify({ error: 'Test bridge access denied' }));
+    return;
+  }
+  try {
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    const parts = JSON.parse(Buffer.concat(chunks).toString());
+    assert.ok(['EVAL', 'HMGET', 'GET'].includes(parts[0]));
+    response.end(JSON.stringify({ result: await command(parts) }));
+  } catch { response.writeHead(500).end(JSON.stringify({ error: 'Local test bridge failed' })); }
+});
+const bridgePort = await listen(bridge);
+const portProbe = net.createServer();
+const appPort = await listen(portProbe);
+await new Promise((resolve) => portProbe.close(resolve));
+const base = `http://127.0.0.1:${appPort}`;
+const child = spawn(process.execPath, [path.join(website, 'node_modules/next/dist/bin/next'), 'start', '--hostname', '127.0.0.1', '--port', String(appPort)], {
+  cwd: website, stdio: ['ignore', 'pipe', 'pipe'],
+  env: { ...process.env, NODE_ENV: 'production', UPSTASH_REDIS_REST_URL: `http://127.0.0.1:${bridgePort}`, UPSTASH_REDIS_REST_TOKEN: restToken,
+    ENGAGEMENT_ADMIN_TOKEN: ownerToken, RESEND_API_KEY: '', CONTACT_TO_EMAIL: '', CONTACT_FROM_EMAIL: '', NEXT_TELEMETRY_DISABLED: '1' },
+});
+// Drain output without printing any app runtime configuration.
+child.stdout.resume();
+child.stderr.resume();
+const slug = 'mcp-vs-tool-calling';
+let browser;
+try {
+  let ready = false;
+  for (let i = 0; i < 100; i++) {
+    if (child.exitCode !== null) throw new Error('Local Next server exited before tests');
+    try { ready = (await fetch(`${base}/api/reactions?article=not-an-article`)).status === 404; } catch { /* still starting */ }
+    if (ready) break;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  assert.ok(ready, 'Local Next server did not start');
+  const read = async (cookie) => {
+    const response = await fetch(`${base}/api/reactions?article=${slug}`, { headers: cookie ? { cookie } : {} });
+    assert.equal(response.status, 200);
+    return { body: await response.json(), cookie: response.headers.get('set-cookie')?.split(';')[0] || cookie };
+  };
+  const vote = async (cookie, reaction) => {
+    const response = await fetch(`${base}/api/reactions`, { method: 'POST', headers: { origin: base, cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ article: slug, reaction }) });
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+  const first = await read();
+  assert.deepEqual(first.body, { counts: { helpful: 0, clarify: 0 }, selection: null });
+  assert.ok(first.cookie);
+  assert.deepEqual((await vote(first.cookie, 'helpful')).counts, { helpful: 1, clarify: 0 });
+  assert.deepEqual((await vote(first.cookie, 'helpful')).counts, { helpful: 1, clarify: 0 });
+  assert.deepEqual((await vote(first.cookie, 'clarify')).counts, { helpful: 0, clarify: 1 });
+  assert.deepEqual((await vote(first.cookie, null)).counts, { helpful: 0, clarify: 0 });
+  assert.deepEqual((await vote(first.cookie, null)).counts, { helpful: 0, clarify: 0 });
+  const concurrent = await Promise.all(Array.from({ length: 16 }, () => vote(first.cookie, 'helpful')));
+  for (const result of concurrent) assert.deepEqual(result.counts, { helpful: 1, clarify: 0 });
+  const second = await read();
+  assert.notEqual(second.cookie, first.cookie);
+  assert.deepEqual((await vote(second.cookie, 'helpful')).counts, { helpful: 2, clarify: 0 });
+  assert.deepEqual((await read(first.cookie)).body, { counts: { helpful: 2, clarify: 0 }, selection: 'helpful' });
+  const unauthenticated = await fetch(`${base}/api/engagement`);
+  assert.equal(unauthenticated.status, 401);
+  const summary = await fetch(`${base}/api/engagement`, { headers: { Authorization: `Bearer ${ownerToken}` } });
+  assert.equal(summary.status, 200);
+  const row = (await summary.json()).articles.find((article) => article.url === `/writing/${slug}`);
+  assert.equal(row.helpful, 2);
+  assert.equal(row.clarify, 0);
+  console.log('PASS: actual Redis Lua — retry, switch/remove, 16 concurrent duplicate writes, independent browsers, reload persistence and protected owner totals');
+
+  if (process.env.TEST_PLAYWRIGHT_MODULE) {
+    const { chromium } = await import(pathToFileURL(process.env.TEST_PLAYWRIGHT_MODULE).href);
+    browser = await chromium.launch({ headless: true, executablePath: process.env.TEST_CHROME_EXECUTABLE });
+    const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+    // Keep browser QA local and avoid analytics/feed/image network requests.
+    await context.route('**/*', (route) => route.request().url().startsWith(`${base}/`) ? route.continue() : route.abort());
+    const page = await context.newPage();
+    const pageErrors = [];
+    page.on('pageerror', (error) => pageErrors.push(error.message));
+    await page.goto(`${base}/writing/${slug}`);
+    const feedback = page.getByRole('region', { name: 'Was this useful?' });
+    const helpful = feedback.getByRole('button', { name: /Helpful/ });
+    await helpful.waitFor();
+    await helpful.click();
+    await page.getByRole('status').filter({ hasText: 'Thanks, your feedback is saved.' }).waitFor();
+    assert.equal(await helpful.getAttribute('aria-pressed'), 'true');
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('[aria-labelledby="reader-feedback-title"] button')?.getAttribute('aria-pressed') === 'true');
+    await feedback.getByRole('button', { name: /Needs clarification/ }).click();
+    await page.waitForFunction(() => document.querySelectorAll('[aria-labelledby="reader-feedback-title"] button')[1]?.getAttribute('aria-pressed') === 'true');
+    assert.equal(await page.getByRole('button', { name: 'Message Bhaiya' }).count(), 0);
+    assert.equal(await page.locator('form').count(), 0);
+    assert.equal(await feedback.locator('details').count(), 0);
+    await page.goto(`${base}/contact`);
+    assert.equal(await page.locator('form').count(), 0);
+    assert.equal(await page.getByRole('link', { name: /LinkedIn Connect with me/ }).count(), 1);
+    const disabledMessage = await fetch(`${base}/api/contact`, { method: 'POST' });
+    assert.equal(disabledMessage.status, 410);
+    await page.goto(`${base}/engagement`);
+    await page.getByLabel('Owner access token').fill(ownerToken);
+    await page.getByRole('button', { name: 'View feedback' }).click();
+    await page.getByRole('table', { name: 'Saved article reactions' }).waitFor();
+    assert.equal(await page.getByLabel('Owner access token').inputValue(), '');
+
+    const mobile = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+    await mobile.route('**/*', (route) => route.request().url().startsWith(`${base}/`) ? route.continue() : route.abort());
+    const phone = await mobile.newPage();
+    phone.on('pageerror', (error) => pageErrors.push(error.message));
+    await phone.goto(`${base}/writing/six-pillars-of-ai-engineering`);
+    await phone.getByRole('heading', { name: 'Was this useful?' }).scrollIntoViewIfNeeded();
+    assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Article must not overflow the mobile viewport');
+    assert.equal(await phone.getByRole('button', { name: 'Message Bhaiya' }).count(), 0);
+    assert.equal(await phone.locator('form').count(), 0);
+    await mkdir('/tmp/bhaiya-engagement-qa/screenshots', { recursive: true });
+    await phone.screenshot({ path: '/tmp/bhaiya-engagement-qa/screenshots/mobile-feedback.png', animations: 'disabled' });
+    await page.goto(`${base}/projects`);
+    assert.equal(await page.locator('.project-row').count(), 6);
+    await page.screenshot({ path: '/tmp/bhaiya-engagement-qa/screenshots/desktop-projects.png', fullPage: true, animations: 'disabled' });
+    assert.deepEqual(pageErrors, [], 'No browser runtime errors');
+    console.log('PASS: isolated Chrome — real reactions/reload, clarification voting, hidden message/question forms, disabled contact API, external contact links, owner access, six projects and 375px mobile layout');
+  }
+} finally {
+  await browser?.close();
+  child.kill('SIGTERM');
+  if (child.exitCode === null) await once(child, 'exit');
+  bridge.closeAllConnections();
+  await new Promise((resolve) => bridge.close(resolve));
+}

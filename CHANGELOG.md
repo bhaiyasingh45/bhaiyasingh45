@@ -1,16 +1,28 @@
 # Changelog
 
-## Add article reactions and owner feedback interface
-- Registered native articles expose Helpful / Needs clarification while prose stays server rendered. /engagement is a protected noindex owner summary. Forms and the launcher remain hidden. Reader preferences last up to 180 days; totals are lifetime reactions rather than verified unique people.
+## Reactions-only release (email deferred)
+- Hide floating messaging, article questions and the contact form at the user's request; retain reactions, owner totals and external contact links.
+- Disable POST `/api/contact` unconditionally with 410, including when old email settings exist. Remove email/inbox claims from the current UI and setup guide.
+- Replace obsolete mail-flow tests with a disabled-endpoint regression; update browser checks to verify absent forms and continued clarification voting. Record the reversal in ADR 0012.
 
-## Add persistent reactions and protected feedback API
-- Shared atomic article reactions use Redis REST, expiring browser preferences and shared limits. Configure KV_REST_API_URL / KV_REST_API_TOKEN (or a complete explicit UPSTASH pair) and ENGAGEMENT_ADMIN_TOKEN, a random secret of at least 32 characters. Validate Origin against HTTP Host after a real test measured legitimate writes returning 403. No email settings are needed. See ADRs 0008, 0010 and 0011.
+## Vercel Redis configuration compatibility
+- Accept integration-generated `KV_REST_API_URL` / `KV_REST_API_TOKEN` directly for reactions, owner totals and distributed limits, retaining explicit UPSTASH-pair precedence.
+- Reject incomplete configuration without mixing credentials or falling back to per-instance messaging limits. Added configuration regression coverage and ADR 0011; no secrets inspected or duplicated.
 
-## Disable website messaging and email delivery
-- Website messaging is deferred. Contact uses external profile links. POST /api/contact returns 410 before parsing submissions or calling a provider, even with old email settings. Form code is dormant. See ADR 0012.
-
-## Curate verified projects across portfolio pages
-- Home and Projects share six verified source-backed repositories. Remove README-only placeholders from the website without deleting repositories. See ADR 0009.
+## 2026-12-05 (visitor engagement and verified projects)
+### Follow-up verification
+- Added a Host-aware origin-validation regression after real HTTP testing measured a legitimate reaction request returning 403 instead of 200. Cross-origin requests remain rejected.
+- Added an opt-in integration runner using a real disposable Redis, the actual Lua scripts and built Next HTTP handlers, with optional isolated headless Chrome checks. Mail is disabled and existing Redis data is never deleted by the runner.
+- Unit coverage is now 15 tests; temporary Playwright Core tooling is kept outside the repository and its npm audit reported zero vulnerabilities. See ADR 0010 for test design and operational limits.
+### Added
+- Helpful / Needs clarification reactions on registered native articles, with atomic shared Redis counters, expiring browser preferences, honest unavailable states and private article questions.
+- Floating Message Bhaiya modal, optional reply email, message categories, canonical article context, and a token-protected noindex owner reaction summary.
+- Request/body/origin guards, expiring shared rate limits, bounded existing-contact fallback when Redis is unconfigured, and 14 route tests using simulated provider transports.
+- Setup/release guidance, saved plan, ADRs 0008–0009, and repository operating instructions. Production services and browser checks require separate verification.
+### Changed
+- Home and Projects share six verified source-backed listings, prioritizing implemented applications/demos and labelling learning/prototype work.
+- Removed SQL MCP Server, Knowledge Graph RAG and Reasoning Model From Scratch website listings after measuring README-only committed trees; no GitHub repositories deleted.
+- Contact forms retain drafts on failure and offer LinkedIn; name/email are optional and success follows provider acceptance.
 
 ## 2026-12-05 (six pillars article)
 ### Added
@@ -20,7 +32,6 @@
 ### Changed
 - Widened the Six Pillars article from 820px to the site’s 1160px desktop container to reduce empty side margins, retaining compact mobile gutters.
 - Adapted the supplied draft’s model-dependent prompting advice, qualified memory and performance claims, and removed one unverifiable reference.
-
 
 ## 2026-12-01 (enterprise MCP visuals)
 ### Added
