@@ -1,5 +1,8 @@
 # Changelog
 
+## Add article reactions and owner feedback interface
+- Registered native articles expose Helpful / Needs clarification while prose stays server rendered. /engagement is a protected noindex owner summary. Forms and the launcher remain hidden. Reader preferences last up to 180 days; totals are lifetime reactions rather than verified unique people.
+
 ## Add persistent reactions and protected feedback API
 - Shared atomic article reactions use Redis REST, expiring browser preferences and shared limits. Configure KV_REST_API_URL / KV_REST_API_TOKEN (or a complete explicit UPSTASH pair) and ENGAGEMENT_ADMIN_TOKEN, a random secret of at least 32 characters. Validate Origin against HTTP Host after a real test measured legitimate writes returning 403. No email settings are needed. See ADRs 0008, 0010 and 0011.
 
