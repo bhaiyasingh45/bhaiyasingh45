@@ -1,5 +1,8 @@
 # Changelog
 
+## Keep home sections visible after client navigation
+- Make Home sections visible by default and reconnect reveal observers on pathname changes. Only actively observed offscreen nodes receive pending animation; cleanup clears it and streamed sections are discovered. This fixes measured opacity 0 after Projects to Home. Preserve no-JavaScript, reduced-motion and missing-observer visibility. See ADR 0014.
+
 ## Make sticky navigation background opaque
 - Use a solid white surface for shared sticky navigation and remove backdrop filters so scrolled text stays covered on desktop/mobile. Preserve layout, border, shadow and stickiness. See ADR 0013.
 

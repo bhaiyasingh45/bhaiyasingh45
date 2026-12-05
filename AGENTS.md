@@ -27,3 +27,5 @@ Follow the user's global working preferences, including updating README files an
 - `npm run test:integration` requires a fresh disposable empty loopback Redis and a production build; never point it at production data. Optional headless Chrome tests use a fresh isolated profile and temporary audited Playwright Core, with mail configuration explicitly empty. This validates real Lua/browser paths without production delivery claims.
 
 - Use a solid white surface for shared sticky navigation and remove backdrop filters so scrolled text stays covered on desktop/mobile. Preserve layout, border, shadow and stickiness. See ADR 0013.
+
+- Make Home sections visible by default and reconnect reveal observers on pathname changes. Only actively observed offscreen nodes receive pending animation; cleanup clears it and streamed sections are discovered. This fixes measured opacity 0 after Projects to Home. Preserve no-JavaScript, reduced-motion and missing-observer visibility. See ADR 0014.

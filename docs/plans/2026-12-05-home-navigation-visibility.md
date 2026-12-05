@@ -1,0 +1,10 @@
+# Home navigation visibility
+
+The user reports blank Home sections after navigating away and returning, with refresh restoring them. The shared-layout Reveal component runs its observer setup only once, while route navigation replaces page nodes. CSS makes every .reveal section opacity 0 before any observer has claimed it.
+
+Reproduce with a built-server browser check, then make content visible by default and scope pending reveal animation to nodes actually observed by the current route. Reinitialize on pathname changes, discover streamed/new main-content nodes and remove pending state on cleanup. Preserve reduced-motion/no-observer/no-JavaScript access. Check client link navigation and browser Back at desktop/mobile widths, all six home sections, and the concurrent opaque sticky-header fix. Update both READMEs, AGENTS, CHANGELOG and ADR 0014; add a reusable browser regression runner without adding a project dependency. No commit/push authorization applies to these new fixes.
+
+Validation complete: the pre-fix browser reproduction failed with a Home section at top 201px and opacity 0 after Projects → Home. After the fix, lint, production build and whitespace checks pass. `npm run test:navigation` with temporary external Playwright/Chrome tooling passes at 1365px and 375px: client navigation return, scrolling all six Home sections and browser Back preserve visible content; scrolled header is opaque/sticky. No-JavaScript, reduced-motion and unavailable-IntersectionObserver contexts all keep Home content visible. External browser network requests are blocked, the person's profile is not accessed, no new dependency is installed and local test processes exit. No commit/push performed; unrelated pre-existing ignore/config changes remain untouched.
+
+## Commit authorization
+The user subsequently explicitly requested commit and push to `main`. Prepare separate header, navigation and browser-regression commits with affected README/changelog/ADR notes. Exclude unrelated ignore-rule/configuration changes and their documentation sections. Use imperative single-line messages, no trailers, and a normal push.
