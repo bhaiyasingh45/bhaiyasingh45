@@ -357,3 +357,5 @@ I write extensively about **AI, LLMs, and cutting-edge technology**. Check out m
 <div align="center">
   <p>© 2026 All rights reserved <strong>Bhaiya & Company</strong></p>
 </div>
+
+Use a solid white surface for shared sticky navigation and remove backdrop filters so scrolled text stays covered on desktop/mobile. Preserve layout, border, shadow and stickiness. See ADR 0013.

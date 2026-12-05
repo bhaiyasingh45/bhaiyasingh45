@@ -1,5 +1,8 @@
 # Changelog
 
+## Make sticky navigation background opaque
+- Use a solid white surface for shared sticky navigation and remove backdrop filters so scrolled text stays covered on desktop/mobile. Preserve layout, border, shadow and stickiness. See ADR 0013.
+
 ## Reactions-only release (email deferred)
 - Hide floating messaging, article questions and the contact form at the user's request; retain reactions, owner totals and external contact links.
 - Disable POST `/api/contact` unconditionally with 410, including when old email settings exist. Remove email/inbox claims from the current UI and setup guide.

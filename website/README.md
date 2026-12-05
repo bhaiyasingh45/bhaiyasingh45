@@ -65,3 +65,5 @@ Run `npm run lint` and `npm run build` before release. For interactive articles,
 The subsequent diagram and provider-portability work is recorded in `../docs/plans/2026-11-29-mcp-system-visuals.md` and ADR 0005. Local vector geometry review complements the required browser checks; it does not replace them.
 
 Update the page files under `app/`. Project links and profile links are currently maintained in the page source.
+
+Use a solid white surface for shared sticky navigation and remove backdrop filters so scrolled text stays covered on desktop/mobile. Preserve layout, border, shadow and stickiness. See ADR 0013.

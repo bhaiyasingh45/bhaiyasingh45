@@ -1,0 +1,5 @@
+# Opaque sticky header
+
+The user supplied a screenshot of article text visible behind the sticky navigation and explicitly requested an opaque background. Replace the shared header's 72% white background with the existing opaque --surface token and remove both backdrop filters. Retain layout, stickiness, border and shadow. Update both READMEs, AGENTS, CHANGELOG and ADR 0013, preserving pre-existing edits. Run lint/build and check the scrolled header at desktop/mobile widths with isolated browser tooling. Do not commit or push; the preceding authorization applied only to the completed batch.
+
+Validation complete: lint and production build pass. The isolated built-server navigation runner checks scrolled headers at 1365px and 375px: computed background is rgb(255, 255, 255), backdrop-filter is none, and sticky top remains 0. Desktop/mobile screenshots were visually reviewed at `/tmp/bhaiya-engagement-qa/screenshots/opaque-header-1365.png` and `opaque-header-375.png`; underlying article text is fully covered. No dependencies added, no credential files accessed, and no commit/push performed for this new fix. Test server/browser exited cleanly.
