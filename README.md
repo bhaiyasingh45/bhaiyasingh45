@@ -353,3 +353,5 @@ I write extensively about **AI, LLMs, and cutting-edge technology**. Check out m
 </div>
 
 Home and Projects share six verified source-backed repositories. Remove README-only placeholders from the website without deleting repositories. See ADR 0009.
+
+Website messaging is deferred. Contact uses external profile links. POST /api/contact returns 410 before parsing submissions or calling a provider, even with old email settings. Form code is dormant. See ADR 0012.

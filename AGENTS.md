@@ -14,3 +14,5 @@ Follow the user's global working preferences, including updating README files an
 - Distinguish model/provider API adapters from business functions. Direct tools can be provider-independent behind adapters; MCP standardizes client/server tool access and does not remove model capability differences.
 
 - Home and Projects share six verified source-backed repositories. Remove README-only placeholders from the website without deleting repositories. See ADR 0009.
+
+- Website messaging is deferred. Contact uses external profile links. POST /api/contact returns 410 before parsing submissions or calling a provider, even with old email settings. Form code is dormant. See ADR 0012.

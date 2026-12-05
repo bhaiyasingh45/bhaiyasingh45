@@ -1,5 +1,8 @@
 # Changelog
 
+## Disable website messaging and email delivery
+- Website messaging is deferred. Contact uses external profile links. POST /api/contact returns 410 before parsing submissions or calling a provider, even with old email settings. Form code is dormant. See ADR 0012.
+
 ## Curate verified projects across portfolio pages
 - Home and Projects share six verified source-backed repositories. Remove README-only placeholders from the website without deleting repositories. See ADR 0009.
 

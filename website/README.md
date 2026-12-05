@@ -8,7 +8,6 @@ Personal portfolio and publishing hub for Bhaiya Singh.
 - TypeScript
 - Plain CSS
 - Vercel deployment
-- Resend (contact form email)
 
 ## Pages
 
@@ -44,7 +43,7 @@ Do not replace existing DNS records until Vercel tells you which records to add 
 
 ## Environment variables
 
-See the example env file in this folder. Set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` (optional `CONTACT_FROM_EMAIL`) locally and in Vercel → Settings → Environment Variables. The contact form returns a 503 until they are set.
+Website messaging is disabled; no email configuration is needed.
 
 ## Content updates
 
@@ -59,3 +58,5 @@ The subsequent diagram and provider-portability work is recorded in `../docs/pla
 Update the page files under `app/`. Project links and profile links are currently maintained in the page source.
 
 Home and Projects share six verified source-backed repositories. Remove README-only placeholders from the website without deleting repositories. See ADR 0009.
+
+Website messaging is deferred. Contact uses external profile links. POST /api/contact returns 410 before parsing submissions or calling a provider, even with old email settings. Form code is dormant. See ADR 0012.
