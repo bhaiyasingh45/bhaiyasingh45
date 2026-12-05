@@ -62,6 +62,10 @@
 
 ### 📝 Technical Blogs & Articles
 
+The website's sticky navigation uses a solid white background so article text stays hidden behind the header while scrolling.
+
+Home content remains visible after client navigation or browser Back; scroll animation is progressive enhancement and never hides content by default (ADR 0014).
+
 Website engagement accepts Vercel's integration-managed `KV_REST_API_URL` / `KV_REST_API_TOKEN` directly, alongside the original explicit Upstash pair; no secret duplication is needed. See [setup](docs/visitor-engagement-setup.md) and ADR 0011.
 
 The website includes native-article reactions and a protected owner reaction summary. Questions and message forms are hidden for the current release, email delivery is disabled, and Contact offers external profile links. [Engagement setup](docs/visitor-engagement-setup.md) documents the Redis/owner-token configuration and pending hosted checks. Home and Projects use one [verified project catalogue](website/app/lib/projects.ts), with README-only placeholders removed from the listings; GitHub repositories are unchanged. See [website/README.md](website/README.md) for operation and validation.
@@ -357,7 +361,3 @@ I write extensively about **AI, LLMs, and cutting-edge technology**. Check out m
 <div align="center">
   <p>© 2026 All rights reserved <strong>Bhaiya & Company</strong></p>
 </div>
-
-Use a solid white surface for shared sticky navigation and remove backdrop filters so scrolled text stays covered on desktop/mobile. Preserve layout, border, shadow and stickiness. See ADR 0013.
-
-Make Home sections visible by default and reconnect reveal observers on pathname changes. Only actively observed offscreen nodes receive pending animation; cleanup clears it and streamed sections are discovered. This fixes measured opacity 0 after Projects to Home. Preserve no-JavaScript, reduced-motion and missing-observer visibility. See ADR 0014.

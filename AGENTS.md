@@ -4,6 +4,9 @@ Follow the user's global working preferences, including updating README files an
 
 ## Website content
 
+- Keep the shared sticky header background opaque (`var(--surface)`); the user rejected article text showing through the former translucent header. Do not restore backdrop transparency (ADR 0013).
+- Keep `.reveal` visible by default. Only observed offscreen nodes may get `reveal-pending`; reconnect on pathname changes, discover streamed content and clear pending state on cleanup. The prior mount-only observer left a Home section at opacity 0 at viewport top 201px after client navigation. Preserve no-JavaScript/reduced-motion visibility and the navigation regression (ADR 0014).
+
 - The Next.js website lives in `website/`; run its scripts from that directory.
 - Native articles use App Router pages under `website/app/writing/`. Register their FeedItem metadata in `website/app/lib/articles.ts` so the home, blog and sitemap can include them. Medium RSS remains supported.
 - Keep article prose and metadata server rendered. Use small client components for interactive explanations, accessible native controls, and CSS modules for article-specific styles.
@@ -25,7 +28,3 @@ Follow the user's global working preferences, including updating README files an
 - Run `npm test`, lint and build from `website/` for engagement changes. Record hosted Redis checks separately; no email setup or delivery checks apply to the current release. Historical message-flow evidence is superseded by ADR 0012.
 - Origin validation must use the actual incoming HTTP Host with the URL scheme, not assume Next's internal URL hostname is the public destination. The real HTTP integration run measured 403 for a legitimate POST before this fix; retain its regression test and reject unrelated/internal-host origins. Do not trust arbitrary forwarded-host headers (ADR 0010).
 - `npm run test:integration` requires a fresh disposable empty loopback Redis and a production build; never point it at production data. Optional headless Chrome tests use a fresh isolated profile and temporary audited Playwright Core, with mail configuration explicitly empty. This validates real Lua/browser paths without production delivery claims.
-
-- Use a solid white surface for shared sticky navigation and remove backdrop filters so scrolled text stays covered on desktop/mobile. Preserve layout, border, shadow and stickiness. See ADR 0013.
-
-- Make Home sections visible by default and reconnect reveal observers on pathname changes. Only actively observed offscreen nodes receive pending animation; cleanup clears it and streamed sections are discovered. This fixes measured opacity 0 after Projects to Home. Preserve no-JavaScript, reduced-motion and missing-observer visibility. See ADR 0014.

@@ -1,10 +1,11 @@
 # Changelog
 
-## Keep home sections visible after client navigation
-- Make Home sections visible by default and reconnect reveal observers on pathname changes. Only actively observed offscreen nodes receive pending animation; cleanup clears it and streamed sections are discovered. This fixes measured opacity 0 after Projects to Home. Preserve no-JavaScript, reduced-motion and missing-observer visibility. See ADR 0014.
+## Home navigation visibility
+- Fix Home sections remaining invisible after client navigation/back: reinitialize reveal observation per pathname, discover streamed content and clear pending animation state on cleanup.
+- Make content visible by default, preserving no-JavaScript/reduced-motion access. Browser reproduction measured opacity 0 on a section at viewport top 201px before the fix; add desktop/mobile navigation and header checks.
 
-## Make sticky navigation background opaque
-- Use a solid white surface for shared sticky navigation and remove backdrop filters so scrolled text stays covered on desktop/mobile. Preserve layout, border, shadow and stickiness. See ADR 0013.
+## Opaque sticky header
+- Replace the translucent header background with solid white and remove backdrop filters so scrolling article text cannot show through navigation. Sticky positioning, border and shadow are retained.
 
 ## Reactions-only release (email deferred)
 - Hide floating messaging, article questions and the contact form at the user's request; retain reactions, owner totals and external contact links.

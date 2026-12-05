@@ -14,6 +14,10 @@ The Redis adapter accepts Vercel's generated `KV_REST_API_URL` / `KV_REST_API_TO
 
 ## Pages
 
+The shared sticky header uses the opaque white `--surface` background, with no backdrop blur/transparency, so scrolled article text does not show through navigation on desktop or mobile (ADR 0013).
+
+`Reveal.tsx` reconnects observers on pathname changes and discovers streamed main-content sections. `.reveal` is visible by default; only actively observed offscreen nodes receive `reveal-pending`, which cleanup removes. This fixes Home sections remaining at opacity 0 after returning through client navigation or browser Back. Reduced-motion/no-observer/no-JavaScript content stays visible. See ADR 0014 and `npm run test:navigation` for the opt-in isolated-browser regression (same temporary Playwright/Chrome variables as engagement integration).
+
 Home, About, Projects, Certifications (image cards), YouTube (thumbnails, category filter), Blog (`/writing`, native articles and Medium posts), AI Lab, Contact.
 
 Native articles include Helpful / Needs clarification reactions. `/engagement` is a token-protected, noindex owner reaction summary. The current release hides the floating message launcher, article questions and contact form at the user's request. Contact offers LinkedIn/GitHub/YouTube links, and POST `/api/contact` unconditionally returns 410 without reading submissions or calling an email provider. No email environment variables are needed. Form components and the existing Resend dependency remain dormant for possible future restoration; setting old email variables cannot reactivate delivery. See [setup and release checks](../docs/visitor-engagement-setup.md) and ADR 0012. Run `npm test` alongside lint/build for engagement changes.
@@ -65,7 +69,3 @@ Run `npm run lint` and `npm run build` before release. For interactive articles,
 The subsequent diagram and provider-portability work is recorded in `../docs/plans/2026-11-29-mcp-system-visuals.md` and ADR 0005. Local vector geometry review complements the required browser checks; it does not replace them.
 
 Update the page files under `app/`. Project links and profile links are currently maintained in the page source.
-
-Use a solid white surface for shared sticky navigation and remove backdrop filters so scrolled text stays covered on desktop/mobile. Preserve layout, border, shadow and stickiness. See ADR 0013.
-
-Make Home sections visible by default and reconnect reveal observers on pathname changes. Only actively observed offscreen nodes receive pending animation; cleanup clears it and streamed sections are discovered. This fixes measured opacity 0 after Projects to Home. Preserve no-JavaScript, reduced-motion and missing-observer visibility. See ADR 0014.
