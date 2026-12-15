@@ -60,20 +60,6 @@
   <h2>💡 Featured Work & Thought Leadership</h2>
 </div>
 
-### 📝 Technical Blogs & Articles
-
-The website uses my existing profile photo as its browser-tab icon and Apple touch icon.
-
-The website's sticky navigation uses a solid white background so article text stays hidden behind the header while scrolling.
-
-Home content remains visible after client navigation or browser Back; scroll animation is progressive enhancement and never hides content by default (ADR 0014).
-
-Website engagement accepts Vercel's integration-managed `KV_REST_API_URL` / `KV_REST_API_TOKEN` directly, alongside the original explicit Upstash pair; no secret duplication is needed. See [setup](docs/visitor-engagement-setup.md) and ADR 0011.
-
-The website includes native-article reactions and a protected owner reaction summary. Questions and message forms are hidden for the current release, email delivery is disabled, and Contact offers external profile links. [Engagement setup](docs/visitor-engagement-setup.md) documents the Redis/owner-token configuration and pending hosted checks. Home and Projects use one [verified project catalogue](website/app/lib/projects.ts), with README-only placeholders removed from the listings; GitHub repositories are unchanged. See [website/README.md](website/README.md) for operation and validation.
-
-Engagement verification includes an opt-in real-Redis/isolated-browser check. It caught and fixed legitimate forms being rejected when Next's internal hostname differs from the HTTP Host; see [ADR 0010](docs/adr/0010-engagement-integration-verification.md).
-
 I write extensively about **AI, LLMs, and cutting-edge technology**. Check out my work:
 
 #### 🌐 Self-Hosted Blogs
