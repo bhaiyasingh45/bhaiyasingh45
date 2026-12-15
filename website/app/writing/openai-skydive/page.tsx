@@ -1,126 +1,161 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import ExposureExplorer from "./ExposureExplorer";
 import { exposures } from "./exposure";
+import WorkflowShowcase from "./WorkflowShowcase";
 import styles from "./article.module.css";
 
-const title = "OpenAI Skydive: what changes when AI can operate your computer?";
-const description = "Skydive’s features, access and limitations, plus an interactive look at startup exposure and how the industry should respond to real-time computer use.";
+const title = "OpenAI Skydive: from AI assistants to AI operators";
+const description = "A quick visual guide to Skydive: what it does, how it changes software interaction, startup exposure, opportunities and the limits behind the launch claims.";
 const url = "https://www.bhaiyasingh.com/writing/openai-skydive";
 const launch = "https://openai.com/index/meet-skydive/";
 const help = "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac";
 const safety = "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive";
-const video = "https://www.youtube.com/watch?v=PTuBIC_1tmc";
 const image = "/articles/skydive/official-launch.png";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: url },
-  openGraph: { title, description, url, type: "article", publishedTime: "2026-12-15T12:00:00+04:00", authors: ["Bhaiya Singh"], images: [{ url: image, width: 1600, height: 900, alt: "OpenAI’s official Skydive launch artwork" }] },
+  openGraph: { title, description, url, type: "article", publishedTime: "2026-12-15T12:00:00+04:00", modifiedTime: "2026-12-16T00:00:00+04:00", authors: ["Bhaiya Singh"], images: [{ url: image, width: 1600, height: 900, alt: "OpenAI’s official Skydive launch artwork" }] },
   twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 
+const features = [
+  ["screen", "See the screen", "Understand the visible app and its controls."],
+  ["voice", "Speak or type", "Give instructions and change direction as it works."],
+  ["cursor", "Take action", "Click, type and navigate across desktop apps."],
+  ["edit", "Edit and create", "Help with slides, documents and creative work."],
+  ["guide", "Show you how", "Point to controls with on-screen annotations."],
+  ["control", "Stay in control", "Review the work and stop the current task."],
+];
+const opportunities = [
+  ["Agent security", "Detect malicious instructions and unauthorized actions."],
+  ["Identity and permissions", "Limit which systems and actions an agent can access."],
+  ["Governance and observability", "Make execution traceable and reviewable."],
+  ["Vertical intelligence", "Bring specialist data and rules to industry workflows."],
+  ["Orchestration and APIs", "Coordinate systems and expose reliable business actions."],
+  ["Testing and evaluation", "Measure failures, recovery and accepted outcomes."],
+];
+
+function FeatureIcon({ kind }: { kind: string }) {
+  const paths: Record<string, React.ReactNode> = {
+    screen: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4M7 9h4M7 12h8" /></>,
+    voice: <><rect x="9" y="2" width="6" height="13" rx="3" /><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" /></>,
+    cursor: <><path d="m5 3 14 9-7 1-3 7-4-17ZM14 16l5 5" /></>,
+    edit: <><path d="M13 4H5v16h14v-8M12 12l1-4 6-6 3 3-6 6-4 1Z" /></>,
+    guide: <><path d="M4 4h16v13H9l-5 4V4ZM8 8h8M8 12h5" /></>,
+    control: <><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z" /><path d="m8 12 3 3 5-6" /></>,
+  };
+  return <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[kind]}</svg>;
+}
+
 export default function SkydiveArticle() {
   return <article className={styles.article}>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description, datePublished: "2026-12-15T12:00:00+04:00", dateModified: "2026-12-15T12:00:00+04:00", author: { "@type": "Person", name: "Bhaiya Singh", url: "https://www.bhaiyasingh.com/about" }, mainEntityOfPage: url, image: `https://www.bhaiyasingh.com${image}` }) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description, datePublished: "2026-12-15T12:00:00+04:00", dateModified: "2026-12-16T00:00:00+04:00", author: { "@type": "Person", name: "Bhaiya Singh", url: "https://www.bhaiyasingh.com/about" }, mainEntityOfPage: url, image: `https://www.bhaiyasingh.com${image}` }) }} />
     <Link className={styles.back} href="/writing">← All articles</Link>
-    <header className={styles.header}>
-      <h1>OpenAI Skydive: what changes when AI can operate your computer?</h1>
-      <p className={styles.lead}>The new interface brings AI closer to the work itself. For founders and enterprise teams, the question is where lasting value moves next.</p>
-      <div className={styles.byline}><span>By Bhaiya Singh</span><time dateTime="2026-12-15">15 December 2026</time><span>Launch analysis</span></div>
-    </header>
-    <figure className={styles.hero}>
-      <Image src={image} alt="OpenAI’s official artwork introducing Skydive in ChatGPT" width={1600} height={900} priority />
-      <figcaption>Official Skydive launch artwork. Image: OpenAI. <a href={launch}>View the original announcement</a>. This article is independent commentary.</figcaption>
-    </figure>
-    <div className={styles.prose}>
-      <p>Many AI products begin with a familiar bargain: describe a task, receive an answer, then do the actual work yourself. Computer-operating assistants change that relationship. The answer can become an edit, a navigation step or a finished action inside software you already use.</p>
-      <p>OpenAI <a href={launch}>introduced Skydive on 14 December 2026</a> as a computer-use interface in ChatGPT for macOS. Its launch is worth examining because it brings the assistant closer to the interface where work happens.</p>
-      <aside className={styles.callout}><p><strong>My view:</strong> the biggest pressure falls on products whose entire value is executing a thin layer of familiar interface steps. Stronger opportunities remain in domain expertise, reliable outcomes and the controls that make automation usable inside a business.</p></aside>
-      <p className={styles.note}>Based on public launch documentation checked on 15 December 2026. This is not a hands-on review. Product facts are linked to sources; business exposure and future scenarios are my analysis.</p>
-    </div>
-    <nav className={styles.contents} aria-label="Article contents">
-      <a href="#features">Features</a><a href="#access">Access and limits</a><a href="#performance">Performance claims</a><a href="#limitations">Limitations</a><a href="#startups">Startup exposure</a><a href="#industry">Industry response</a><a href="#future">Future impact</a><a href="#sources">Sources</a>
-    </nav>
-    <section className={styles.section} id="features">
-      <h2>What Skydive actually does</h2>
-      <p>OpenAI’s <a href={video}>official introduction</a> describes an assistant that accepts speech or text and operates your computer while you watch. Its core capabilities are:</p>
-      <ul>
-        <li><strong>Screen-aware action:</strong> observe the desktop, click, type and move through applications.</li>
-        <li><strong>Continuous collaboration:</strong> begin work during a spoken request, accept corrections and switch between voice and typing.</li>
-        <li><strong>Visual guidance:</strong> use drawings, annotations and text overlays to explain what is happening.</li>
-        <li><strong>User supervision:</strong> let you watch, redirect and stop its work.</li>
-      </ul>
-      <p>Consider a hypothetical slide-editing task: you ask for a different chart, inspect the result, then change your mind about the legend. The useful shift is a shorter loop between intention, execution and correction. The quality of that loop matters more than whether the first instruction sounds impressive.</p>
-      <figure className={styles.iconFigure}>
-        <Image src="/articles/skydive/official-dock-icon.webp" alt="OpenAI’s screenshot showing the Skydive application icon in the macOS Dock" width={1080} height={608} />
-        <figcaption>The Skydive icon as shown in OpenAI’s official Dock screenshot. Source: <a href={launch}>OpenAI</a>; reproduced for product identification.</figcaption>
+    <div className={styles.opening}>
+      <header className={styles.header}>
+        <h1>OpenAI Skydive: from AI assistants to AI operators</h1>
+        <p className={styles.lead}>Describe the work. Watch it happen. Guide the result.</p>
+        <p>A visual look at what changes when AI becomes an interaction layer across the software you already use.</p>
+        <div className={styles.byline}><span>Bhaiya Singh</span><time dateTime="2026-12-15">15 December 2026</time></div>
+      </header>
+      <figure className={styles.hero}>
+        <Image src={image} alt="OpenAI’s official Skydive launch artwork showing its blue application icon" width={1600} height={900} priority />
+        <figcaption>Official launch artwork: <a href={launch}>OpenAI</a>.</figcaption>
       </figure>
-      <p>For builders, the architecture matters too. The <a href={safety}>system-card appendix</a> identifies GPT-6.1 Terra as the model behind Skydive and describes a two-stage safety system: quick probes escalate flagged actions to a reasoning layer. Monitoring is synchronous, intended to intervene before an unsafe action proceeds. That design makes low-latency oversight part of the product rather than a report produced afterward.</p>
+    </div>
+    <aside className={styles.overview} aria-label="Product at a glance">
+      <p><strong>What it is</strong>A real-time computer-control interface in ChatGPT, introduced on <a href={launch}>14 December 2026</a>.</p>
+      <p><strong>How you use it</strong>Voice or text, with screen context and visible actions.</p>
+      <p><strong>Who gets it</strong>Eligible Pro and Business Premium users on Mac. <a href="#access">Check access</a>.</p>
+    </aside>
+    <nav className={styles.contents} aria-label="Article contents">
+      <a href="#comparison">What changes</a><a href="#workflows">Watch the workflows</a><a href="#features">Capabilities</a><a href="#performance">Speed</a><a href="#startups">Startup exposure</a><a href="#opportunities">Opportunities</a><a href="#limitations">Limits and access</a>
+    </nav>
+    <section className={styles.section} id="comparison">
+      <div className={styles.sectionHeading}><h2>The shift: from advice to action</h2><p>One illustrative request: “Turn this slide’s chart into a bar chart.”</p></div>
+      <div className={styles.comparison}>
+        <div className={styles.track}>
+          <h3>With a chat-only assistant</h3>
+          <ol><li><span>You ask</span></li><li><span>AI explains</span></li><li><span>You edit the slide</span></li></ol>
+          <p>The assistant provides instructions; you operate the application.</p>
+        </div>
+        <div className={`${styles.track} ${styles.operatorTrack}`}>
+          <h3>With Skydive</h3>
+          <ol><li><span>You ask</span></li><li><span>AI edits in the app</span></li><li><span>You review and guide</span></li></ol>
+          <p>The assistant acts through the interface while you supervise.</p>
+        </div>
+      </div>
+      <p className={styles.note}>Conceptual comparison, not a product benchmark. ChatGPT can also use other agent tools; Skydive’s distinction is its real-time desktop interaction. <a href={launch}>How it works</a>.</p>
     </section>
-    <section className={styles.section} id="access">
-      <h2>Who can use it, and what to check first</h2>
-      <p>The <a href={help}>Help Center</a> specifies macOS 26 or later. Pro 100, 200 and 500 are eligible outside the EEA, UK and Switzerland; Business Premium seats are eligible wherever ChatGPT is available. Plus and Business Standard are excluded. Windows support is planned, without a launch date in the announcement.</p>
-      <p>Update ChatGPT, select Skydive beside your profile, and follow the screen-viewing and app-control permission prompts. Microphone access is optional for typed requests. Permissions remain adjustable in macOS settings. <a href={help}>Setup instructions</a>.</p>
-      <p>Usage is shared with ChatGPT Work and Codex; background listening counts. Fastest model speed is a Pro 500 option and consumes allowance faster. Cursor action speed is a separate setting. <a href={help}>Usage and speed settings</a>.</p>
-      <p>Before adopting it, check eligibility on the intended machine and estimate the allowance left after your existing work. An assistant that is economical for occasional edits may have different economics when it listens throughout a working day.</p>
+    <section className={styles.section} id="workflows">
+      <div className={styles.sectionHeading}><h2>See what working with an operator could look like</h2><p>A cursor selects, edits and reaches a review point. Watch the examples, pause them or move one step at a time.</p></div>
+      <WorkflowShowcase />
+    </section>
+    <section className={styles.section} id="features">
+      <div className={styles.sectionHeading}><h2>What can it do?</h2><p>From screen context to action, with a shorter feedback loop.</p></div>
+      <div className={styles.features}>{features.map(([kind, name, detail]) => <div key={kind}><FeatureIcon kind={kind} /><h3>{name}</h3><p>{detail}</p></div>)}</div>
+      <p className={styles.note}>Capabilities described in <a href={launch}>OpenAI’s launch</a> and <a href={help}>usage guide</a>. Examples are illustrative; success depends on the task and application.</p>
     </section>
     <section className={styles.section} id="performance">
-      <h2>Read the speed claims at the right level</h2>
-      <p>OpenAI reports the following comparisons against existing ChatGPT computer use with GPT-6.1 Terra. These are vendor-reported results, not measurements from this article. <a href={launch}>Benchmark explanation</a>.</p>
-      <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Scrollable vendor performance comparison">
-        <table><caption>Two different measures of speed</caption><thead><tr><th scope="col">Measure</th><th scope="col">Reported result</th><th scope="col">Interpretation</th></tr></thead><tbody>
-          <tr><th scope="row">Action response</th><td>17× faster at Default; 26× at Fastest</td><td>Seeing new information and clicking in response.</td></tr>
-          <tr><th scope="row">OSWorld 2.1 tasks</th><td>Around 2 minutes versus 11, with similar accuracy</td><td>Task completion time, approximately 5.5× by division.</td></tr>
-        </tbody></table>
-      </div>
-      <p>A faster click loop does not imply an equally large gain in completed business work. Waiting for a report, checking a calculation and getting an approval can dominate the elapsed time. Measure a complete workflow with its corrections included before using a speed multiplier in a business case.</p>
-    </section>
-    <section className={styles.section} id="limitations">
-      <h2>Where the limitations matter</h2>
-      <p><strong>Application latency remains.</strong> OpenAI notes that loading pages, rendering previews and application rate limits constrain the experience. <a href={launch}>Published limitations</a>.</p>
-      <p><strong>Stopping needs a clear mental model.</strong> The Help Center says moving the mouse or typing can pause activity, but some actions may continue and the pointer may resume. Use Stop to end the task. <a href={help}>Takeover guidance</a>.</p>
-      <p><strong>Privacy needs the full explanation.</strong> OpenAI says it does not retain Skydive audio/video or train on Skydive data. Safety flags can retain text transcripts, screen summaries and action records; chats opened in ChatGPT or Codex follow those products’ training settings. <a href={help}>Data handling</a>; <a href={launch}>safety retention details</a>.</p>
-      <p><strong>Safety testing is evidence with boundaries.</strong> The <a href={safety}>appendix</a> notes that some alignment evaluations use low-stakes settings without system controls and may not predict real-world behavior. It also says deployment-simulation evaluation lacked sufficient traffic for this new product. Neither a demo nor an evaluation establishes universal reliability.</p>
-      <p><strong>My operational concern is error propagation.</strong> A mistaken edit can become input to the next step. For consequential work, verify the final state, keep recoverable versions and define which actions require review. A fast operator still needs a well-defined task and an accountable owner.</p>
-      <p><strong>Voice will not fit every environment.</strong> Shared offices, confidential work and personal preferences make typing important. Accessibility potential should be evaluated with the people who will use the product; it should not be assumed from a launch video.</p>
+      <div className={styles.sectionHeading}><h2>Faster actions. What about whole tasks?</h2><p>OpenAI’s reported OSWorld 2.1 task times, using GPT-6.1 Terra.</p></div>
+      <figure className={styles.benchmark}>
+        <div className={styles.barRow}><div><span>Previous ChatGPT computer use</span><strong>~11 min</strong></div><div className={styles.barTrack}><span className={styles.previousBar} /></div></div>
+        <div className={styles.barRow}><div><span>Skydive</span><strong>~2 min</strong></div><div className={styles.barTrack}><span className={styles.skydiveBar} /></div></div>
+        <figcaption>About 5× faster task completion, with similar accuracy in OpenAI’s evaluation. Bars show the reported 11:2 timing ratio. <a href={launch}>Source and methodology</a>.</figcaption>
+      </figure>
+      <details className={styles.speedDetail}><summary>Where do the 17× and 26× numbers fit?</summary><p>They measure action response—seeing new information and clicking—not complete task duration. OpenAI reports 17× at Default and 26× at Fastest against existing computer use with the same model on its Fast tier. These are vendor claims, not independent measurements.</p></details>
+      <p className={styles.takeaway}><strong>Read it this way:</strong> faster interaction can help, but approvals, corrections and slow apps still affect the time to a usable result.</p>
     </section>
     <section className={styles.section} id="startups">
-      <h2>Which startups face pressure?</h2>
-      <p>The useful unit of analysis is the part of the product customers pay for. Two companies in the same category can have very different exposure depending on their data, distribution, reliability and ownership of the final outcome.</p>
-      <ExposureExplorer />
-      <div className={styles.notes}>
-        <h3>Full category analysis</h3>
-        {exposures.map((item) => <details key={item.id}><summary>{item.name}</summary><p><strong>{item.pressure}.</strong> {item.why}</p><p><strong>Where to build value:</strong> {item.response}</p></details>)}
+      <div className={styles.sectionHeading}><h2>Which companies and products overlap?</h2><p>Computer-use agents click, type and navigate software for you. Some operate only in a browser. Here are real examples across the market.</p></div>
+      <p className={styles.assessment}>Illustrative examples, including established companies. Exposure labels are the author’s category-level opinion—not ratings of individual companies or predictions of failure. Product links are official sources.</p>
+      <div className={styles.marketTable}>
+        <table role="table">
+          <caption>Where Skydive’s capabilities overlap—and where these products differ</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Category / exposure</th><th scope="col" role="columnheader">Companies and products</th><th scope="col" role="columnheader">Potential impact and differences</th></tr></thead>
+          <tbody role="rowgroup">{exposures.map((item) => <tr key={item.id} role="row">
+            <th scope="row" role="rowheader"><span>{item.name}</span><span className={item.pressure === "Higher overlap" ? styles.higher : item.pressure === "More defensible" ? styles.defensible : styles.mixed}>{item.pressure}</span></th>
+            <td role="cell" data-label="Companies and products"><ul>{item.examples.map((example) => <li key={example.url}><a href={example.url}>{example.name}</a></li>)}</ul></td>
+            <td role="cell" data-label="Potential impact and differences">{item.impact}</td>
+          </tr>)}</tbody>
+        </table>
       </div>
-      <p>These are strategic scenarios, not claims that particular companies will disappear. Existing customers, procurement requirements and workflow depth can matter more than feature overlap. A startup should test how much of its paid value a general assistant can reproduce reliably, including the support effort when something fails.</p>
+      <p className={styles.takeaway}><strong>The test for a founder:</strong> if a general assistant can operate your interface, what unique result does your business still deliver?</p>
+    </section>
+    <section className={styles.section} id="opportunities">
+      <div className={styles.sectionHeading}><h2>Where new businesses can emerge</h2><p>My view: more agent activity creates demand for trust, domain intelligence and dependable execution.</p></div>
+      <div className={styles.opportunities}>{opportunities.map(([name, detail]) => <div key={name}><h3>{name}</h3><p>{detail}</p></div>)}</div>
+      <p className={styles.note}>Potential opportunities, not demand forecasts. Platform vendors may bundle some of these capabilities.</p>
     </section>
     <section className={styles.section} id="industry">
-      <h2>How the industry should respond</h2>
-      <p><strong>Founders:</strong> choose one customer job and compare your product with an assistant using the existing software. Include setup, correction and verification time. If your advantage disappears, move toward a business outcome you can own and measure.</p>
-      <p><strong>Software vendors:</strong> make important operations available as narrow, permissioned capabilities with predictable results. A desktop interface is useful for people and can be an execution path for agents; an API can provide more explicit semantics and validation where it exists. Pick the path based on the task and its failure modes.</p>
-      <p><strong>Enterprise teams:</strong> begin with a reversible workflow using approved data. Assign a process owner, define the successful final state, and compare total completion time, correction rate and cost per accepted result. Expand only when the evidence supports it.</p>
-      <p><strong>Engineering and security teams:</strong> evaluate screen-based workflows as access to real business systems. Apply existing identity, permission and change-management practices. Test confusing screens and unexpected content, and make recovery a requirement rather than an improvised response.</p>
-      <p><strong>People leading teams:</strong> include the users in the trial. Notice where the assistant removes drudgery and where supervision creates new work. Invest in judgment, process knowledge and verification skills alongside tool adoption.</p>
-      <aside className={styles.callout}><p>A practical pilot asks: “Can this workflow reach the right final state more consistently and at an acceptable total cost?” Record the answer with real tasks before expanding scope.</p></aside>
+      <div className={styles.sectionHeading}><h2>How the industry should respond</h2></div>
+      <div className={styles.responses}>
+        <p><strong>Founders</strong>Build around a distinctive customer outcome, data or domain advantage.</p>
+        <p><strong>Software vendors</strong>Expose permissioned capabilities that agents can use reliably.</p>
+        <p><strong>Enterprise teams</strong>Pilot one reversible workflow. Measure correction time, quality and total cost.</p>
+      </div>
+      <aside className={styles.future}><h3>The bigger question</h3><p>If users ask an operator instead of navigating an app, value may shift toward capabilities and outcomes. Interface ownership, SaaS pricing and software distribution could change. The pace depends on reliability, access and economics.</p></aside>
     </section>
-    <section className={styles.section} id="future">
-      <h2>What could change next?</h2>
-      <p><strong>Near term:</strong> I expect more competition around the interaction loop. Speed is valuable when it makes correction feel natural. Distribution inside an existing assistant can also make a separate generic utility harder to justify.</p>
-      <p><strong>If reliability improves:</strong> more routine interface work could become something users describe rather than perform step by step. Applications would still need to hold records, enforce rules and deliver specialist capabilities. The place where users express intent could change faster than the underlying systems.</p>
-      <p><strong>If governance and economics lag:</strong> adoption may remain concentrated in supervised, reversible tasks. A compelling demonstration does not settle the cost of monitoring a long session, recovering from a bad action or meeting an organisation’s approval requirements.</p>
-      <p>The signals I would watch are successful completion on repeatable real-world tasks, correction time, cost per accepted outcome, wider access and evidence of controllable behavior. Those signals tell us more than the number of apps shown in a demo.</p>
-      <p>Skydive makes a strategic question more immediate: when an assistant can operate the interface, what does your software uniquely contribute? The strongest answers will connect domain knowledge, trusted information and dependable execution to a result the customer values.</p>
+    <section className={styles.section} id="limitations">
+      <div className={styles.sectionHeading}><h2>What the launch does not settle</h2><p>A compelling interface still needs a dependable operating model.</p></div>
+      <ul className={styles.limits}>
+        <li><strong>App latency</strong>Pages, previews and rate limits can still slow the workflow. <a href={launch}>Limitations</a>.</li>
+        <li><strong>Reliability</strong>Review final results; the safety evaluations have stated boundaries. <a href={safety}>System card</a>.</li>
+        <li><strong>Cost and allowance</strong>Usage is shared with ChatGPT Work and Codex; background listening counts. <a href={help}>Usage guide</a>.</li>
+        <li><strong>Control</strong>Use Stop to end the task. Moving your mouse may only pause some activity. <a href={help}>Takeover guidance</a>.</li>
+        <li><strong>Privacy</strong>OpenAI says audio/video is not retained, but safety-flagged text and action records may be. <a href={launch}>Data handling</a>.</li>
+        <li><strong>Enterprise readiness</strong>My recommendation: validate permissions, recovery and approval rules before expanding scope.</li>
+      </ul>
     </section>
-    <section className={`${styles.section} ${styles.sources}`} id="sources">
-      <h2>Sources and image credits</h2>
-      <ol>
-        <li><a href={launch}>OpenAI: Meet Skydive</a>, 14 December 2026. Launch, benchmark comparisons, limitations and artwork.</li>
-        <li><a href={help}>OpenAI Help Center: Using Skydive on your Mac</a>. Requirements, setup, usage, takeover and data handling. Checked 15 December 2026.</li>
-        <li><a href={safety}>GPT-6.1 Terra system card: Skydive appendix</a>. Implementation, safeguards and evaluation caveats.</li>
-        <li><a href={video}>OpenAI: Meet Skydive in ChatGPT</a>. Official product introduction, 14 December 2026.</li>
-      </ol>
-      <p className={styles.note}>Launch artwork and Dock screenshot © OpenAI, reproduced with attribution for editorial identification and commentary. Product names and marks belong to their owners. Availability and limits can change; consult the linked documentation before subscribing. Startup exposure and forecasts are the author’s assessments.</p>
+    <section className={`${styles.section} ${styles.access}`} id="access">
+      <div><h2>Can you try it?</h2><p>macOS 26 or later. Eligible Pro plans outside the EEA, UK and Switzerland; Business Premium where ChatGPT is available. Plus and Business Standard are excluded. Windows is planned. <a href={help}>Check current eligibility</a>.</p></div>
+      <figure><Image src="/articles/skydive/official-dock-icon.webp" alt="OpenAI screenshot of the Skydive icon in the macOS Dock" width={1080} height={608} /><figcaption>Official Dock screenshot: <a href={launch}>OpenAI</a>.</figcaption></figure>
     </section>
+    <footer className={styles.sources} id="sources">
+      <h2>Sources and editorial notes</h2>
+      <div><a href={launch}>OpenAI announcement</a><a href={help}>Setup and usage guide</a><a href={safety}>Safety system card</a><a href="https://www.youtube.com/watch?v=PTuBIC_1tmc">Official product video</a></div>
+      <p>Launch documentation checked 15 December; company product pages checked 16 December 2026. Launch analysis, not a hands-on review. Business exposure and future scenarios are the author’s opinions. Official images © OpenAI, used for attributed editorial illustration. Independent commentary; no endorsement.</p>
+    </footer>
   </article>;
 }

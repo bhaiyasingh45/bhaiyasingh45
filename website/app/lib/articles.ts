@@ -2,12 +2,12 @@ import type { FeedItem } from "./feed";
 
 export const localArticles: FeedItem[] = [
   {
-    title: "OpenAI Skydive: what changes when AI can operate your computer?",
+    title: "OpenAI Skydive: from AI assistants to AI operators",
     url: "/writing/openai-skydive",
     image: "/articles/skydive/official-launch.png",
     date: "2026-12-15",
     category: "Agentic AI",
-    summary: "Features, access and limitations of OpenAI’s new computer-use interface, with an interactive startup exposure map and a practical industry response.",
+    summary: "A quick visual guide to capabilities, startup exposure, opportunities and limitations, with a workflow comparison and a clearly attributed speed chart.",
   },
   {
     title: "The Six Pillars of AI Engineering: Prompt, Context, Memory, Harness, Graph & Inference",

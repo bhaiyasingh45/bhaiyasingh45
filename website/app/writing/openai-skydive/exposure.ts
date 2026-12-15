@@ -1,7 +1,39 @@
+// Examples identify overlapping capabilities, not equivalent products or company risk ratings.
+// Official product pages checked 16 December 2026; keep links beside the examples.
 export const exposures = [
-  { id: "assistants", name: "General desktop assistants", pressure: "Most direct overlap", why: "A product sold mainly as ‘tell your computer what to do’ now competes with a capability distributed inside ChatGPT. Customers may compare the whole subscription against a separate assistant fee.", response: "Win on a defined audience, a supported environment, demonstrably better reliability, or a workflow the general assistant cannot finish. A different chat box alone is a weak reason to switch." },
-  { id: "automation", name: "Simple workflow automation", pressure: "Pressure on shallow workflows", why: "Moving information between familiar screens is easier to substitute than a managed process with exceptions, reconciliation and recovery. Small automation vendors may face a lower ceiling on what customers will pay for a few clicks.", response: "Own the complete business result: validations, durable execution, permissions, retries and evidence. Evaluate a desktop agent as one execution option alongside APIs rather than rebuilding around screen clicks alone." },
-  { id: "guidance", name: "Software guidance and onboarding", pressure: "The generic help layer is exposed", why: "An assistant that can point at controls and perform an edit competes with basic ‘where do I click?’ products. Exposure grows when the guidance contains little company-specific knowledge.", response: "Make training specific to the employee’s role and approved process. Measure successful learning, keep procedures current and prove that people can complete the work correctly afterward." },
-  { id: "vertical", name: "Vertical software and systems of record", pressure: "More resilience, changing distribution", why: "A desktop agent may become the way users reach an application. That can weaken a vendor’s ownership of the interface without replacing its records, domain rules or customer relationships.", response: "Expose narrow, permissioned business actions. Offer clear outcomes, audit trails and domain quality. Watch whether customers still value your product when an assistant operates the interface for them." },
-  { id: "infrastructure", name: "Governance and agent infrastructure", pressure: "Opportunity with platform risk", why: "More agents acting on real systems create demand for evaluation, policy enforcement and incident investigation. But platform vendors can bundle basic monitoring, so demand alone does not guarantee a durable company.", response: "Support multiple environments, integrate with existing identity and security controls, and demonstrate value beyond the platform’s built-in safeguards. Sell independently verifiable assurance." },
+  {
+    id: "assistants", name: "Computer-use and browser agents", pressure: "Higher overlap",
+    examples: [{ name: "Browser Use", url: "https://browser-use.com/" }, { name: "Skyvern", url: "https://www.skyvern.com/" }],
+    impact: "AI carries out interface tasks. These examples focus on browsers; Skydive operates the desktop.",
+  },
+  {
+    id: "automation", name: "RPA and desktop automation", pressure: "Higher overlap",
+    examples: [{ name: "UiPath", url: "https://www.uipath.com/" }, { name: "Automation Anywhere", url: "https://www.automationanywhere.com/" }],
+    impact: "Simple UI steps face pressure; enterprise orchestration, governance and recovery remain distinct strengths.",
+  },
+  {
+    id: "voice", name: "Voice productivity", pressure: "Partial overlap",
+    examples: [{ name: "Wispr Flow", url: "https://wisprflow.ai/" }, { name: "Superwhisper", url: "https://superwhisper.com/" }],
+    impact: "Overlap in voice input. These products specialize in dictation, rather than full computer control.",
+  },
+  {
+    id: "guidance", name: "Digital adoption and guidance", pressure: "Higher overlap",
+    examples: [{ name: "WalkMe", url: "https://www.walkme.com/" }, { name: "Whatfix", url: "https://whatfix.com/" }],
+    impact: "On-screen help overlaps. Managed onboarding, training content and adoption analytics go further.",
+  },
+  {
+    id: "workflows", name: "Workflow automation", pressure: "Mixed exposure",
+    examples: [{ name: "Zapier", url: "https://zapier.com/" }, { name: "Make", url: "https://www.make.com/" }],
+    impact: "Some simple tasks may shift to desktop agents; event-driven integrations and unattended workflows remain valuable.",
+  },
+  {
+    id: "productivity", name: "AI task and business assistants", pressure: "Mixed exposure",
+    examples: [{ name: "Lindy", url: "https://www.lindy.ai/" }, { name: "Relevance AI", url: "https://relevanceai.com/" }],
+    impact: "Task execution overlaps, but business-specific context, integrations and agent management differentiate these platforms.",
+  },
+  {
+    id: "vertical", name: "Vertical and domain-specific AI", pressure: "More defensible",
+    examples: [{ name: "Harvey (legal)", url: "https://www.harvey.ai/" }, { name: "Abridge (healthcare)", url: "https://www.abridge.com/" }],
+    impact: "Specialist knowledge and domain workflows are harder to substitute with general interface control alone.",
+  },
 ] as const;
