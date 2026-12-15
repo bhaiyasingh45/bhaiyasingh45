@@ -363,3 +363,7 @@ I write extensively about **AI, LLMs, and cutting-edge technology**. Check out m
 <div align="center">
   <p>© 2026 All rights reserved <strong>Bhaiya & Company</strong></p>
 </div>
+
+## Skydive launch coverage
+
+The native article `/writing/openai-skydive` covers OpenAI’s 14 December 2026 launch with primary-source links, features, eligibility, performance caveats, limitations and editorial industry analysis. It includes attributed official launch artwork and an official Dock icon screenshot, stored locally with provenance in `website/public/articles/skydive/README.md` (relative to the repository root). A small client component explores five startup categories; native disclosures preserve every category without JavaScript. Prose, canonical/social metadata and structured data are server rendered. The shared registry lists the article on home, writing and sitemap, with existing article reactions. No additional dependencies or automatic animation. See ADR 0016 and `docs/plans/2026-12-15-openai-skydive.md` at the repository root for decisions and validation.

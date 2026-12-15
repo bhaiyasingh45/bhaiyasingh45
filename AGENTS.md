@@ -28,3 +28,8 @@ Follow the user's global working preferences, including updating README files an
 - Run `npm test`, lint and build from `website/` for engagement changes. Record hosted Redis checks separately; no email setup or delivery checks apply to the current release. Historical message-flow evidence is superseded by ADR 0012.
 - Origin validation must use the actual incoming HTTP Host with the URL scheme, not assume Next's internal URL hostname is the public destination. The real HTTP integration run measured 403 for a legitimate POST before this fix; retain its regression test and reject unrelated/internal-host origins. Do not trust arbitrary forwarded-host headers (ADR 0010).
 - `npm run test:integration` requires a fresh disposable empty loopback Redis and a production build; never point it at production data. Optional headless Chrome tests use a fresh isolated profile and temporary audited Playwright Core, with mail configuration explicitly empty. This validates real Lua/browser paths without production delivery claims.
+
+## Skydive article
+
+- `/writing/openai-skydive` is launch analysis dated 15 December 2026. Preserve primary-source citations, vendor attribution for timings, and explicit editorial labels for startup exposure/forecasts. Do not present this as a hands-on review.
+- Official artwork and the Dock icon screenshot live in `website/public/articles/skydive/` with source URLs in its README. Do not replace them with invented product branding. Keep complete category analyses in server-rendered disclosures alongside the small client explorer (ADR 0016).

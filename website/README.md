@@ -71,3 +71,7 @@ Run `npm run lint` and `npm run build` before release. For interactive articles,
 The subsequent diagram and provider-portability work is recorded in `../docs/plans/2026-11-29-mcp-system-visuals.md` and ADR 0005. Local vector geometry review complements the required browser checks; it does not replace them.
 
 Update the page files under `app/`. Project links and profile links are currently maintained in the page source.
+
+## Skydive launch coverage
+
+The native article `/writing/openai-skydive` covers OpenAI’s 14 December 2026 launch with primary-source links, features, eligibility, performance caveats, limitations and editorial industry analysis. It includes attributed official launch artwork and an official Dock icon screenshot, stored locally with provenance in `website/public/articles/skydive/README.md` (relative to the repository root). A small client component explores five startup categories; native disclosures preserve every category without JavaScript. Prose, canonical/social metadata and structured data are server rendered. The shared registry lists the article on home, writing and sitemap, with existing article reactions. No additional dependencies or automatic animation. See ADR 0016 and `docs/plans/2026-12-15-openai-skydive.md` at the repository root for decisions and validation.

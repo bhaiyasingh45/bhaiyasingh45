@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — Skydive launch article
+- Add sourced native Skydive coverage with features, access, limitations, vendor benchmark caveats and editorial startup/industry analysis.
+- Add an accessible startup exposure explorer, full no-JavaScript category notes, official local artwork and icon screenshot with provenance.
+- Register the article for home/writing/sitemap discovery and social previews; document the implementation in ADR 0016 and the saved plan.
+
 ## Profile-photo browser icon
 - Use the existing square profile photo as the site-wide browser-tab favicon and Apple touch icon through root metadata.
 
