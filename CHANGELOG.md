@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Skydive visual review
+- Adopt “From AI assistants to AI operators” with a shorter visual reading path based on the author’s supplied outline.
+- Replace the scrolling comparison table with two workflow tracks and an attributed proportional task-time chart.
+- Replace the duplicate client explorer/category notes with a visible seven-row table naming 14 verified software examples and official links; keep category-level exposure distinct from individual company risk. Add compact feature, opportunity, response and limitation layouts.
+- Add five animated fictional task windows with cursor movement, four steps each, pause/play/manual advance, reduced-motion stills and offscreen/background pause. Preserve official sources/images and no-JavaScript access.
+
 ## 2026-12-15 — Skydive launch article
 - Add sourced native Skydive coverage with features, access, limitations, vendor benchmark caveats and editorial startup/industry analysis.
 - Add an accessible startup exposure explorer, full no-JavaScript category notes, official local artwork and icon screenshot with provenance.
