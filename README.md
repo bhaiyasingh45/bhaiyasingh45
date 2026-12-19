@@ -83,7 +83,7 @@ I write extensively about **AI, LLMs, and cutting-edge technology**. Check out m
 
 </details>
 
-**🌐 Visit my website:** [bhaiyasingh.com](https://bhaiyasingh.com)  
+**🌐 Visit my website:** [bhaiyasingh.com](https://bhaiyasingh.com) — projects, videos, articles, credentials and AI Lab experiments, with ⌘K search, an interactive terminal, a dark/light theme and anonymous view counts. Source and setup: [website/README.md](website/README.md).  
 **📚 Read my blogs:** [Blog Hub](https://bhaiyasingh45.github.io/My-Blogs/) | [Medium Profile](https://medium.com/@bhaiyasingh45/)
 
 

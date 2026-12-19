@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-19 — Futuristic redesign, view counters and signature features
+- Redesign every page with a "neural interface" theme: dark by default with a persisted light toggle and measured contrast (body text at least 7:1, other text at least 4.5:1, in both themes). Native articles keep their light design on a reading surface (ADR 0020).
+- Home: neural-network hero with live site stats, skills ticker, focus areas, an interactive terminal, project cards with generated cover art, videos picked across topics, latest posts, a credential wall and a LinkedIn call to action.
+- YouTube: featured video (live-stream thumbnails excluded), Shorts rail, topic and format filters, and YouTube's own view/like counts. Blog: featured native article with topic and source filters. Certifications: badge cards with an issuer filter. Projects: stage filter. About: facts and toolbox. Contact: profile cards (still no form or email, ADR 0012).
+- Add anonymous eye-icon view counters: site views and visitors (hero, footer), native article views (bylines, cards) and Medium "opens" from this site. No cookies, no stored IP addresses, bots not counted, one view per visitor per page per 30 minutes. `/engagement` becomes an owner dashboard with views, visitors, daily views, views per page and opens next to the reactions (ADR 0021).
+- Add a ⌘K / Ctrl K command palette over every page, project, experiment, credential, video and post (`/api/search`), a home terminal, and a reading-progress bar on articles (ADR 0022).
+- Mobile: links collapse behind a menu button below 1080 px. The header at 390 px wide drops from 181 px (wrapping links) to 63 px (ADR 0026).
+- Fix React hydration error #418 on `/youtube`: dates were formatted in the browser's time zone; they are now stored as ISO and formatted in UTC (ADR 0024).
+- Fix feed text: a Medium title in Unicode "mathematical bold" letters rendered as "✨ ’" (now NFKC-normalised); raw, case-duplicated Medium tags ("Agentic AI" / "Agentic Ai") replaced by curated topics; an IRCTC voice demo filed under "Cloud & Data" re-mapped; trailing hashtags removed from displayed video titles; invalid `<time dateTime>` values from RFC 822 dates; missing YouTube statistics no longer shown as 0.
+- Fix Lab links: `MCP` returned 404 and `LoRA-Fine-Tuning` contains only a README; the Lab now lists six repositories verified to hold committed code (ADR 0025).
+- Replace the render-blocking Google Fonts `@import` with self-hosted `next/font` variables, including in article CSS modules (ADR 0023). Replace the stale "Send a message" call to action.
+- Tests: 26 unit tests (13 existing, 7 view-counter, 6 feed). The navigation browser test covers the mobile menu and a header of at most 80 px on phones. The Redis integration test covers view counters with real Lua. No packages added; `npm audit`: 1 low (dev-only `minimatch` via `@typescript-eslint`), no High/Critical.
+
 ## 2026-12-16 — Skydive visual review
 - Adopt “From AI assistants to AI operators” with a shorter visual reading path based on the author’s supplied outline.
 - Replace the scrolling comparison table with two workflow tracks and an attributed proportional task-time chart.
