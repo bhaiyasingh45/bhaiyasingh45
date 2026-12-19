@@ -2,6 +2,9 @@ import type { FeedItem } from "./feed";
 
 export const localArticles: FeedItem[] = [
   {
+    id: "local:openai-skydive",
+    kind: "post",
+    source: "native",
     title: "OpenAI Skydive: from AI assistants to AI operators",
     url: "/writing/openai-skydive",
     image: "/articles/skydive/official-launch.png",
@@ -10,6 +13,9 @@ export const localArticles: FeedItem[] = [
     summary: "A quick visual guide to capabilities, startup exposure, opportunities and limitations, with a workflow comparison and a clearly attributed speed chart.",
   },
   {
+    id: "local:six-pillars-of-ai-engineering",
+    kind: "post",
+    source: "native",
     title: "The Six Pillars of AI Engineering: Prompt, Context, Memory, Harness, Graph & Inference",
     url: "/writing/six-pillars-of-ai-engineering",
     image: "/articles/six-pillars-of-ai-engineering.svg",
@@ -18,6 +24,9 @@ export const localArticles: FeedItem[] = [
     summary: "A beginner-friendly guide to six overlapping engineering disciplines, with ten diagrams and a travel assistant example from prompt to production.",
   },
   {
+    id: "local:mcp-vs-tool-calling",
+    kind: "post",
+    source: "native",
     title: "MCP or direct tool calling? A visual guide for enterprise AI",
     url: "/writing/mcp-vs-tool-calling",
     image: "/articles/mcp-vs-tool-calling.svg",
