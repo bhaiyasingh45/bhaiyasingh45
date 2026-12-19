@@ -1,12 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { DM_Sans, JetBrains_Mono, Manrope, Space_Grotesk } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { GitHubIcon, HuggingFaceIcon, LinkedInIcon, YouTubeIcon } from "./components/Icons";
+import CommandPalette from "./components/CommandPalette";
+import { Spotlight } from "./components/Effects";
+import { GitHubIcon, HuggingFaceIcon, LinkedInIcon, MediumIcon, YouTubeIcon } from "./components/Icons";
 import Reveal from "./components/Reveal";
+import SiteHeader, { SearchHint } from "./components/SiteHeader";
+import { SiteStats } from "./components/ViewCount";
+import ViewTracker from "./components/ViewTracker";
+import { navigation, profile, siteUrl, socials } from "./lib/site";
+import { themeScript } from "./lib/theme-script";
 import "./globals.css";
 
-const siteUrl = "https://www.bhaiyasingh.com";
+// Self-hosted at build time (ADR 0023): no request to Google from the visitor's browser.
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const sans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", preload: false });
+// Only the native articles use Manrope headings, so it is not preloaded on every page.
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,66 +44,111 @@ export const metadata: Metadata = {
   alternates: { canonical: siteUrl },
 };
 
-const navigation = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/projects", label: "Projects" },
-  { href: "/certifications", label: "Certifications" },
-  { href: "/youtube", label: "YouTube" },
-  { href: "/writing", label: "Blog" },
-  { href: "/lab", label: "AI Lab" },
-  { href: "/contact", label: "Contact" },
-];
+export const viewport: Viewport = { themeColor: "#0d1526" };
+
+const socialIcons = {
+  linkedin: LinkedInIcon,
+  github: GitHubIcon,
+  youtube: YouTubeIcon,
+  huggingface: HuggingFaceIcon,
+  medium: MediumIcon,
+} as const;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  worksFor: { "@type": "Organization", name: profile.company },
+  address: { "@type": "PostalAddress", addressLocality: profile.location, addressCountry: "AE" },
+  url: siteUrl,
+  image: `${siteUrl}/bhaiya.png`,
+  sameAs: socials.map((social) => social.href),
+};
+
+const explore = navigation.slice(0, 4);
+const content = navigation.slice(4);
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const fonts = `${display.variable} ${sans.variable} ${mono.variable} ${manrope.variable}`;
   return (
-    <html lang="en">
+    // The inline script may switch data-theme before hydration, hence suppressHydrationWarning.
+    <html lang="en" data-theme="dark" className={fonts} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
-        <div className="bg-anim" aria-hidden="true"><span className="orb orb-1" /><span className="orb orb-2" /><span className="orb orb-3" /><span className="bg-grid" /></div>
-        <div className="site-shell">
-          <div className="header-bar">
-          <header className="site-header">
-            <Link className="wordmark" href="/" aria-label="Bhaiya Singh home">
-              <Image className="wordmark-photo" src="/bhaiya.png" alt="" width={40} height={40} />
-              <span>Bhaiya Singh<span className="wordmark-dot">.</span></span>
-            </Link>
-            <nav className="main-nav" aria-label="Main navigation">
-              {navigation.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-            <a
-              className="header-link"
-              href="https://www.youtube.com/channel/UCqNDrttqajD59JbHwVVmaUw"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <YouTubeIcon size={16} /> Tech with Bhaiya
-            </a>
-          </header>
-          </div>
-          <main>{children}</main>
-          <footer className="site-footer">
-            <div className="footer-brand">
-              <span className="footer-name">Bhaiya Singh</span>
-              <span className="footer-note">AI engineering · Projects · Writing · Experiments</span>
-            </div>
-            <div className="footer-links">
-              <a href="https://github.com/bhaiyasingh45" target="_blank" rel="noreferrer"><GitHubIcon size={16} /> GitHub</a>
-              <a href="https://www.linkedin.com/in/bhaiyasingh45/" target="_blank" rel="noreferrer"><LinkedInIcon size={16} /> LinkedIn</a>
-              <a href="https://huggingface.co/bhaiyasingh45" target="_blank" rel="noreferrer"><HuggingFaceIcon size={16} /> Hugging Face</a>
-              <a href="https://www.youtube.com/channel/UCqNDrttqajD59JbHwVVmaUw" target="_blank" rel="noreferrer"><YouTubeIcon size={16} /> YouTube</a>
-              <Link href="/contact">Contact</Link>
-            </div>
-            <span className="copyright">© {new Date().getFullYear()} Bhaiya Singh</span>
-          </footer>
-          <Analytics />
-          <Reveal />
+        <a className="skip-link" href="#content">Skip to content</a>
+        <div className="bg-layer" aria-hidden="true">
+          <span className="bg-grid" />
+          <span className="bg-glow bg-glow-1" />
+          <span className="bg-glow bg-glow-2" />
         </div>
+        <div className="site-shell" id="top">
+          <SiteHeader />
+          <main id="content">{children}</main>
+          <footer className="site-footer">
+            <div className="footer-inner">
+              <div className="footer-grid">
+                <div className="footer-brand">
+                  <Link className="wordmark" href="/" aria-label="Bhaiya Singh home">
+                    <span className="wordmark-photo-wrap"><Image className="wordmark-photo" src="/bhaiya.png" alt="" width={40} height={40} /></span>
+                    <span className="wordmark-text">
+                      <span>Bhaiya Singh<span className="wordmark-dot">.</span></span>
+                      <small>AI ENGINEER · DUBAI</small>
+                    </span>
+                  </Link>
+                  <p>
+                    {profile.role} at {profile.company} in {profile.location}. Building agentic systems, RAG pipelines and
+                    voice AI, and sharing what actually works.
+                  </p>
+                  <SiteStats />
+                </div>
+                <nav className="footer-col" aria-label="Explore">
+                  <h2>Explore</h2>
+                  <ul>
+                    {explore.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
+                  </ul>
+                </nav>
+                <nav className="footer-col" aria-label="Content">
+                  <h2>Content</h2>
+                  <ul>
+                    {content.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
+                  </ul>
+                </nav>
+                <nav className="footer-col" aria-label="Elsewhere">
+                  <h2>Elsewhere</h2>
+                  <ul>
+                    {socials.map((social) => {
+                      const Icon = socialIcons[social.key];
+                      return (
+                        <li key={social.key}>
+                          <a href={social.href} target="_blank" rel="noreferrer"><Icon size={15} /> {social.label}</a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </nav>
+              </div>
+              <div className="footer-bottom">
+                <span>© {new Date().getFullYear()} Bhaiya Singh</span>
+                <span>View counts are anonymous: no cookies, no stored IP addresses.</span>
+                <SearchHint />
+              </div>
+            </div>
+          </footer>
+        </div>
+        <CommandPalette />
+        <ViewTracker />
+        <Spotlight />
+        <Reveal />
+        <Analytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        />
       </body>
     </html>
   );

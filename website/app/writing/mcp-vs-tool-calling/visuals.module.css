@@ -1,5 +1,5 @@
 .overview { margin: 36px 0 8px; }
-.overview h2 { margin: 0 0 20px; font-family: 'Manrope', sans-serif; font-size: 25px; letter-spacing: -.7px; }
+.overview h2 { margin: 0 0 20px; font-family: var(--font-manrope), sans-serif; font-size: 25px; letter-spacing: -.7px; }
 .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .comparison figure { margin: 0; padding: 22px 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
 .comparison h3 { margin: 0; color: var(--accent-dark); font-size: 20px; }
@@ -21,7 +21,7 @@
 .comparison figcaption, .topology figcaption { margin-top: 12px; color: var(--body); font-size: 13px; }
 .qualification { max-width: 880px; margin: 18px 0 0; color: var(--body); font-size: 13px; line-height: 1.8; }
 .hostBoundary { fill: #f1f5ff; stroke: #b5c8f1; stroke-width: 1.5; stroke-dasharray: 6 5; }
-.groupLabel { fill: var(--ink); font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 800; }
+.groupLabel { fill: var(--ink); font-family: var(--font-manrope), sans-serif; font-size: 16px; font-weight: 800; }
 .mapLabel { fill: var(--body); font-size: 14px; }
 .edgeLabel { fill: var(--body); font-size: 12px; }
 .node rect { fill: #fff; stroke: #bdcbe0; stroke-width: 1.5; }
@@ -37,7 +37,7 @@
 .taskButtons button { padding: 10px 16px; border: 1px solid #b9c8de; border-radius: 8px; color: var(--body); background: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .taskButtons button[aria-pressed='true'] { background: #08717c; color: #fff; border-color: #08717c; }
 .topology { margin: 24px 0; }
-.topology svg { width: 100%; height: auto; font-family: 'DM Sans', sans-serif; }
+.topology svg { width: 100%; height: auto; font-family: var(--font-dm-sans), sans-serif; }
 .desktopMap { display: block; }
 .mobileMap { display: none; }
 .route { fill: none; stroke: #c6d2e1; stroke-width: 2; }

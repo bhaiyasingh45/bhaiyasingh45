@@ -3,7 +3,7 @@
 .article a:focus-visible, .article summary:focus-visible { outline: 3px solid #2459a9; outline-offset: 5px; }
 .back { font-size: 14px; }
 .opening { display: grid; grid-template-columns: 1.12fr 1fr; gap: 44px; align-items: center; margin: 32px 0; }
-.header h1 { font-family: 'Manrope', sans-serif; font-size: clamp(32px, 3.8vw, 47px); font-weight: 800; line-height: 1.15; letter-spacing: -1.4px; margin: 0 0 22px; }
+.header h1 { font-family: var(--font-manrope), sans-serif; font-size: clamp(32px, 3.8vw, 47px); font-weight: 800; line-height: 1.15; letter-spacing: -1.4px; margin: 0 0 22px; }
 .header > p { max-width: 52ch; margin: 12px 0; color: #526176; }
 .header .lead { font-size: 20px; color: var(--ink); font-weight: 600; }
 .byline { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 22px; font-size: 13px; color: #526176; }
@@ -17,7 +17,7 @@
 .contents { display: flex; flex-wrap: wrap; gap: 10px 25px; margin: 24px 0 0; padding-bottom: 23px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .section { margin-top: 52px; scroll-margin-top: 135px; }
 .sectionHeading { margin-bottom: 24px; }
-.section h2 { margin: 0 0 10px; font-family: 'Manrope', sans-serif; font-size: clamp(25px, 3vw, 32px); line-height: 1.25; letter-spacing: -.7px; }
+.section h2 { margin: 0 0 10px; font-family: var(--font-manrope), sans-serif; font-size: clamp(25px, 3vw, 32px); line-height: 1.25; letter-spacing: -.7px; }
 .sectionHeading > p { margin: 0; color: #526176; max-width: 78ch; }
 .comparison { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #ccd8e8; border-radius: 14px; overflow: hidden; }
 .track { padding: 26px; background: #fff; min-width: 0; }
@@ -148,7 +148,7 @@
 .mockSlide > p { display: flex; justify-content: space-between; font-size: 10px; color: #64748b; margin: 0; }
 .mockDesign { display: grid; grid-template-columns: 1fr 56px; align-items: center; gap: 8px 14px; padding: 17px 20px; height: 166px; background: #edf7f8; border-radius: 5px; }
 .mockDesign > span:first-child { grid-column: 1/-1; color: #087f8c; font-size: 10px; }
-.mockDesign > strong { font-family: 'Manrope', sans-serif; font-size: 14px; line-height: 1.1; transform-origin: left center; transition: font-size .7s ease; }
+.mockDesign > strong { font-family: var(--font-manrope), sans-serif; font-size: 14px; line-height: 1.1; transform-origin: left center; transition: font-size .7s ease; }
 .mockDesign > strong[data-edited="true"] { font-size: 25px; }
 .designShape { width: 48px; height: 48px; border-radius: 50% 50% 12px 50%; background: #9dccdf; }
 .mockDesign > span:last-child { grid-column: 1/-1; font-size: 10px; color: #64748b; }

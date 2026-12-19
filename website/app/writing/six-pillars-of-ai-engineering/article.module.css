@@ -65,7 +65,7 @@ overflow-wrap: anywhere;
 color-scheme: light;
 }
 .article .hero { display: block; min-height: 0; padding: 24px 0; }
-.article h1 { font-family: 'Manrope', sans-serif; font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -.02em; }
+.article h1 { font-family: var(--font-manrope), sans-serif; font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -.02em; }
 .article h2, .pillar-head { scroll-margin-top: 145px; }
 .article a { text-decoration: underline; text-underline-offset: 3px; }
 .article a:hover { text-decoration-thickness: 2px; }

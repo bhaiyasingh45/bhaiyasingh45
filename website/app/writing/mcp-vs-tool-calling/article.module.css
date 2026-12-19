@@ -2,7 +2,7 @@
 .back { color: var(--accent-dark); font-size: 14px; font-weight: 600; }
 .header { max-width: 880px; margin: 38px 0 32px; }
 .category { color: var(--teal); font-size: 14px; font-weight: 700; }
-.header h1 { margin: 14px 0 22px; color: var(--ink-strong); font-family: 'Manrope', sans-serif; font-size: clamp(36px, 5.3vw, 62px); line-height: 1.12; letter-spacing: -2px; }
+.header h1 { margin: 14px 0 22px; color: var(--ink-strong); font-family: var(--font-manrope), sans-serif; font-size: clamp(36px, 5.3vw, 62px); line-height: 1.12; letter-spacing: -2px; }
 .lead { max-width: 760px; font-size: 21px; line-height: 1.6; color: var(--body); }
 .byline { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; color: var(--muted); font-size: 13px; }
 .takeaway { padding: 26px 30px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 12px 12px 0; }
@@ -11,8 +11,8 @@
 .contents { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
 .contents a, .prose a, .references a, .section > p a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
 .section { margin-top: 64px; scroll-margin-top: 150px; }
-.section h2 { max-width: 800px; margin: 0 0 20px; color: var(--ink-strong); font-family: 'Manrope', sans-serif; font-size: clamp(27px, 3vw, 36px); line-height: 1.25; letter-spacing: -.9px; }
-.section h3 { font-family: 'Manrope', sans-serif; line-height: 1.4; }
+.section h2 { max-width: 800px; margin: 0 0 20px; color: var(--ink-strong); font-family: var(--font-manrope), sans-serif; font-size: clamp(27px, 3vw, 36px); line-height: 1.25; letter-spacing: -.9px; }
+.section h3 { font-family: var(--font-manrope), sans-serif; line-height: 1.4; }
 .prose { max-width: 730px; color: var(--body); font-size: 17px; line-height: 1.85; }
 .prose strong { color: var(--ink); }
 .prose p { margin: 18px 0; }
@@ -20,7 +20,7 @@
 .article code { padding: 2px 5px; border-radius: 4px; background: var(--surface-soft); font-size: .88em; overflow-wrap: anywhere; }
 .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 30px 0 18px; }
 .terms > div { border-top: 3px solid var(--line); padding-top: 14px; }
-.terms dt { font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 800; }
+.terms dt { font-family: var(--font-manrope), sans-serif; font-size: 22px; font-weight: 800; }
 .terms dd { margin: 10px 0 0; color: var(--body); font-size: 15px; }
 .terms dd code { display: inline-block; margin-top: 10px; }
 .explorer { margin-top: 28px; padding: 28px; border: 1px solid #c9d7f8; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
