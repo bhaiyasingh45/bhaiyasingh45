@@ -61,7 +61,7 @@ export async function readSubmission(request: Request): Promise<Record<string, u
 }
 
 // Server configuration only: never use NEXT_PUBLIC variables for credentials.
-function redisSettings() {
+export function redisSettings() {
   // Keep each URL/token pair together. A partially configured explicit pair
   // must fail rather than silently selecting another database's credentials.
   const explicit = !!(process.env.UPSTASH_REDIS_REST_URL || process.env.UPSTASH_REDIS_REST_TOKEN);
