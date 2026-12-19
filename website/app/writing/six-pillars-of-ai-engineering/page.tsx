@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ViewCount from "../../components/ViewCount";
 import styles from "./article.module.css";
 
 const title = "The Six Pillars of AI Engineering: Prompt, Context, Memory, Harness, Graph & Inference";
@@ -45,7 +46,7 @@ export default function ArticlePage() {
   <h1>The Six Pillars of AI Engineering: Prompt, Context, Memory, Harness, Graph &amp; Inference</h1>
   <div className={styles["meta"]}>
     <span>By <strong>Bhaiya Singh</strong></span>
-    <time dateTime="2026-12-03">December 3, 2026</time><span>Updated December 5, 2026</span>
+    <time dateTime="2026-12-03">December 3, 2026</time><span>Updated December 5, 2026</span><ViewCount path="/writing/six-pillars-of-ai-engineering" />
     <span id="readtime">~16 min read</span>
   </div>
 </header>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { exposures } from "./exposure";
 import WorkflowShowcase from "./WorkflowShowcase";
+import ViewCount from "../../components/ViewCount";
 import styles from "./article.module.css";
 
 const title = "OpenAI Skydive: from AI assistants to AI operators";
@@ -57,7 +58,7 @@ export default function SkydiveArticle() {
         <h1>OpenAI Skydive: from AI assistants to AI operators</h1>
         <p className={styles.lead}>Describe the work. Watch it happen. Guide the result.</p>
         <p>A visual look at what changes when AI becomes an interaction layer across the software you already use.</p>
-        <div className={styles.byline}><span>Bhaiya Singh</span><time dateTime="2026-12-15">15 December 2026</time></div>
+        <div className={styles.byline}><span>Bhaiya Singh</span><time dateTime="2026-12-15">15 December 2026</time><ViewCount path="/writing/openai-skydive" /></div>
       </header>
       <figure className={styles.hero}>
         <Image src={image} alt="OpenAI’s official Skydive launch artwork showing its blue application icon" width={1600} height={900} priority />

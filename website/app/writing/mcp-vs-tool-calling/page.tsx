@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArchitectureExplorer, DecisionHelper } from "./Explorers";
 import { ArchitectureOverview, EnterpriseMap, ProviderPortability } from "./SystemVisuals";
+import ViewCount from "../../components/ViewCount";
 import styles from "./article.module.css";
 
 const title = "MCP or direct tool calling? A visual guide for enterprise AI";
@@ -41,7 +42,7 @@ export default function ArticlePage() {
         <h1>MCP or direct tool calling?</h1>
         <p className={styles.lead}>A visual guide for teams connecting enterprise AI agents to the systems they already run.</p>
         <div className={styles.byline}>
-          <span>By Bhaiya Singh</span><time dateTime="2026-11-29">29 November 2026</time><span>Updated 1 December 2026</span>
+          <span>By Bhaiya Singh</span><time dateTime="2026-11-29">29 November 2026</time><span>Updated 1 December 2026</span><ViewCount path="/writing/mcp-vs-tool-calling" />
         </div>
       </header>
 
