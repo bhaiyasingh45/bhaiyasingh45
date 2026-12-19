@@ -12,6 +12,13 @@ const probe=net.createServer(); probe.listen(0,'127.0.0.1'); await once(probe,'l
 const base=`http://127.0.0.1:${port}`;
 const server=spawn(process.execPath,[`${root}/node_modules/next/dist/bin/next`,'start','--hostname','127.0.0.1','--port',String(port)],{cwd:root,stdio:'ignore',env:{...process.env,UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:'',KV_REST_API_URL:'',KV_REST_API_TOKEN:'',RESEND_API_KEY:'',CONTACT_TO_EMAIL:'',CONTACT_FROM_EMAIL:''}});
 let browser;
+// Below 1080px the links sit behind the menu button (ADR 0026); it must close after navigating.
+async function go(page,href){
+ const toggle=page.locator('.menu-toggle');
+ if(await toggle.isVisible()){await toggle.click(); assert.equal(await toggle.getAttribute('aria-expanded'),'true');}
+ await page.locator(`.main-nav a[href="${href}"]`).click(); await page.waitForURL(base+href);
+ if(await toggle.isVisible()) assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+}
 try {
  for(let i=0;i<100;i++){try{if((await fetch(base)).ok)break;}catch{} await new Promise(r=>setTimeout(r,100));}
  browser=await chromium.launch({headless:true,executablePath:process.env.TEST_CHROME_EXECUTABLE});
@@ -19,20 +26,23 @@ try {
   const context=await browser.newContext({viewport:{width,height:900}});
   await context.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
   const page=await context.newPage(); await page.goto(base);
-  await page.locator('.main-nav a[href="/projects"]').click(); await page.waitForURL(base+'/projects');
-  await page.locator('.main-nav a[href="/"]').click(); await page.waitForURL(base+'/');
-  const sections=page.locator('main .reveal'); assert.equal(await sections.count(),6);
-  for(let i=0;i<6;i++){
+  await go(page,'/projects');
+  await go(page,'/');
+  const sections=page.locator('main .reveal'); const total=await sections.count(); assert.ok(total>=6,`expected at least 6 home sections, found ${total}`);
+  for(let i=0;i<total;i++){
    await sections.nth(i).evaluate(e=>e.scrollIntoView({behavior:'instant',block:'center'}));
    try{await page.waitForFunction(i=>getComputedStyle(document.querySelectorAll('main .reveal')[i]).opacity==='1',i,{timeout:2500});}
    catch{console.log('FAIL returning Home:',await sections.nth(i).evaluate(e=>({classes:e.className,opacity:getComputedStyle(e).opacity,top:e.getBoundingClientRect().top})));throw new Error('Home section remains hidden after client navigation');}
   }
-  await page.locator('.main-nav a[href="/projects"]').click(); await page.waitForURL(base+'/projects'); await page.goBack(); await page.waitForURL(base+'/');
+  await go(page,'/projects'); await page.goBack(); await page.waitForURL(base+'/');
   await sections.first().evaluate(e=>e.scrollIntoView({behavior:'instant',block:'center'}));
   await page.waitForFunction(()=>getComputedStyle(document.querySelector('main .reveal')).opacity==='1');
   await page.goto(base+'/writing/six-pillars-of-ai-engineering'); await page.evaluate(()=>window.scrollTo({top:220,behavior:'instant'}));
-  const header=await page.locator('.header-bar').evaluate(e=>({background:getComputedStyle(e).backgroundColor,blur:getComputedStyle(e).backdropFilter,top:e.getBoundingClientRect().top}));
-  assert.equal(header.background,'rgb(255, 255, 255)'); assert.equal(header.blur,'none'); assert.equal(header.top,0);
+  const header=await page.locator('.header-bar').evaluate(e=>({background:getComputedStyle(e).backgroundColor,blur:getComputedStyle(e).backdropFilter,top:e.getBoundingClientRect().top,height:e.getBoundingClientRect().height}));
+  // Opaque in every theme (ADR 0013): an rgb() colour has no alpha channel.
+  assert.match(header.background,/^rgb\(\d+, \d+, \d+\)$/); assert.equal(header.blur,'none'); assert.equal(header.top,0);
+  // The old wrapping mobile nav measured 181px (ADR 0026).
+  if(width<=640) assert.ok(header.height<=80,`mobile header is ${header.height}px tall`);
   await mkdir('/tmp/bhaiya-engagement-qa/screenshots',{recursive:true}); await page.screenshot({path:`/tmp/bhaiya-engagement-qa/screenshots/opaque-header-${width}.png`,animations:'disabled'});
   await context.close(); console.log(`PASS ${width}px: navigation/back visibility, opaque sticky header`);
  }

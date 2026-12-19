@@ -81,7 +81,7 @@ const bridge = http.createServer(async (request, response) => {
     const chunks = [];
     for await (const chunk of request) chunks.push(chunk);
     const parts = JSON.parse(Buffer.concat(chunks).toString());
-    assert.ok(['EVAL', 'HMGET', 'GET'].includes(parts[0]));
+    assert.ok(['EVAL', 'HMGET', 'GET', 'HGETALL', 'PFCOUNT'].includes(parts[0]));
     response.end(JSON.stringify({ result: await command(parts) }));
   } catch { response.writeHead(500).end(JSON.stringify({ error: 'Local test bridge failed' })); }
 });
@@ -142,6 +142,25 @@ try {
   assert.equal(row.clarify, 0);
   console.log('PASS: actual Redis Lua — retry, switch/remove, 16 concurrent duplicate writes, independent browsers, reload persistence and protected owner totals');
 
+  // Anonymous view counters against the real Lua scripts (ADR 0021).
+  const chrome = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+  const view = async (agent, ip) => {
+    const response = await fetch(`${base}/api/views`, { method: 'POST', headers: { origin: base, 'Content-Type': 'application/json', 'User-Agent': agent, 'X-Forwarded-For': ip }, body: JSON.stringify({ path: '/about' }) });
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+  assert.deepEqual(await view(chrome, '198.51.100.1'), { count: 1, total: 1, visitors: 1, recorded: true });
+  assert.deepEqual(await view(chrome, '198.51.100.1'), { count: 1, total: 1, visitors: 1, recorded: true }, 'a repeat view inside 30 minutes is not counted');
+  assert.deepEqual(await view(`${chrome} Edg/131.0`, '198.51.100.2'), { count: 2, total: 2, visitors: 2, recorded: true });
+  assert.equal((await view('Googlebot/2.1 (+http://www.google.com/bot.html)', '198.51.100.3')).recorded, false);
+  assert.deepEqual(await (await fetch(`${base}/api/views?paths=/about,/lab,/not-a-page`)).json(), { pages: { '/about': 2, '/lab': 0 }, opens: {}, total: 2, visitors: 2 });
+  const ownerViews = (await (await fetch(`${base}/api/engagement`, { headers: { Authorization: `Bearer ${ownerToken}` } })).json()).views;
+  assert.equal(ownerViews.total, 2);
+  assert.equal(ownerViews.visitors, 2);
+  assert.deepEqual(ownerViews.pages, [{ path: '/about', title: null, count: 2 }]);
+  assert.equal(ownerViews.daily.at(-1)[1], 2);
+  console.log('PASS: view counters — real Lua dedupe, visitor HyperLogLog, bot exclusion, batched reads and owner totals');
+
   if (process.env.TEST_PLAYWRIGHT_MODULE) {
     const { chromium } = await import(pathToFileURL(process.env.TEST_PLAYWRIGHT_MODULE).href);
     browser = await chromium.launch({ headless: true, executablePath: process.env.TEST_CHROME_EXECUTABLE });
@@ -167,12 +186,12 @@ try {
     assert.equal(await feedback.locator('details').count(), 0);
     await page.goto(`${base}/contact`);
     assert.equal(await page.locator('form').count(), 0);
-    assert.equal(await page.getByRole('link', { name: /LinkedIn Connect with me/ }).count(), 1);
+    assert.equal(await page.getByRole('link', { name: /Connect on LinkedIn/ }).count(), 1);
     const disabledMessage = await fetch(`${base}/api/contact`, { method: 'POST' });
     assert.equal(disabledMessage.status, 410);
     await page.goto(`${base}/engagement`);
     await page.getByLabel('Owner access token').fill(ownerToken);
-    await page.getByRole('button', { name: 'View feedback' }).click();
+    await page.getByRole('button', { name: 'View dashboard' }).click();
     await page.getByRole('table', { name: 'Saved article reactions' }).waitFor();
     assert.equal(await page.getByLabel('Owner access token').inputValue(), '');
 
@@ -188,7 +207,7 @@ try {
     await mkdir('/tmp/bhaiya-engagement-qa/screenshots', { recursive: true });
     await phone.screenshot({ path: '/tmp/bhaiya-engagement-qa/screenshots/mobile-feedback.png', animations: 'disabled' });
     await page.goto(`${base}/projects`);
-    assert.equal(await page.locator('.project-row').count(), 6);
+    assert.equal(await page.locator('.project-card').count(), 6);
     await page.screenshot({ path: '/tmp/bhaiya-engagement-qa/screenshots/desktop-projects.png', fullPage: true, animations: 'disabled' });
     assert.deepEqual(pageErrors, [], 'No browser runtime errors');
     console.log('PASS: isolated Chrome — real reactions/reload, clarification voting, hidden message/question forms, disabled contact API, external contact links, owner access, six projects and 375px mobile layout');
