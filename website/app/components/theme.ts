@@ -5,7 +5,7 @@ import { themeStorageKey } from "../lib/theme-script";
 export type Theme = "dark" | "light";
 
 export function currentTheme(): Theme {
-  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
 export function setTheme(theme: Theme) {

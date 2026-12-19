@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   alternates: { canonical: siteUrl },
 };
 
-export const viewport: Viewport = { themeColor: "#0d1526" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 const socialIcons = {
   linkedin: LinkedInIcon,
@@ -75,7 +75,7 @@ export default function RootLayout({
   const fonts = `${display.variable} ${sans.variable} ${mono.variable} ${manrope.variable}`;
   return (
     // The inline script may switch data-theme before hydration, hence suppressHydrationWarning.
-    <html lang="en" data-theme="dark" className={fonts} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={fonts} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
