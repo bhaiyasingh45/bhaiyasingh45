@@ -1,5 +1,7 @@
 # ADR 0020: "Neural interface" theme, dark by default, with a light toggle and a light reading surface
 
+> **Superseded in part (2026-12-19):** the default theme is now light, at the owner's request; see ADR 0027. The dark theme remains available through the toggle, and everything else here still applies.
+
 Date: 2026-12-19
 
 ## Context

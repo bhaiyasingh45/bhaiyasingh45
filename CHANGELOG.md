@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-19 — Light theme by default
+- Make the white (light) theme the default at the owner's request; the dark theme stays available through the header toggle, the ⌘K palette and the terminal `theme` command, and a saved choice is still remembered. The browser theme colour is now white (ADR 0027, superseding the default in ADR 0020).
+
 ## 2026-12-19 — Futuristic redesign, view counters and signature features
 - Redesign every page with a "neural interface" theme: dark by default with a persisted light toggle and measured contrast (body text at least 7:1, other text at least 4.5:1, in both themes). Native articles keep their light design on a reading surface (ADR 0020).
 - Home: neural-network hero with live site stats, skills ticker, focus areas, an interactive terminal, project cards with generated cover art, videos picked across topics, latest posts, a credential wall and a LinkedIn call to action.
