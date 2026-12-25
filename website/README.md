@@ -8,6 +8,7 @@ Personal portfolio and publishing hub for Bhaiya Singh.
 - TypeScript
 - Plain CSS (design tokens in `app/globals.css`)
 - Self-hosted fonts through `next/font/google` (Space Grotesk, DM Sans, JetBrains Mono, Manrope)
+- three.js 0.170.0 for `/next-shift` only
 - Vercel deployment
 - Upstash Redis REST (shared reactions, anonymous view counters and engagement limits; no extra package)
 
@@ -22,6 +23,16 @@ The shared sticky header uses the opaque, themed `--surface` background (#ffffff
 `Reveal.tsx` reconnects observers on pathname changes and discovers streamed main-content sections. `.reveal` is visible by default; only actively observed offscreen nodes receive `reveal-pending`, which cleanup removes. This fixes Home sections remaining at opacity 0 after returning through client navigation or browser Back. Reduced-motion/no-observer/no-JavaScript content stays visible. See ADR 0014 and `npm run test:navigation` for the opt-in isolated-browser regression (same temporary Playwright/Chrome variables as engagement integration).
 
 Home, About, Projects, Certifications (badge cards with an issuer filter), YouTube (featured video, Shorts rail, topic and format filters, YouTube's own view/like counts), Blog (`/writing`: featured native article, topic and source filters, native articles and Medium posts), AI Lab (verified experiments, ADR 0025), Contact (external profile cards only).
+
+### The Next Shift (ADR 0028)
+
+`/next-shift` and `/next-shift/<industry>` show nine workplaces in 3D, each drawn twice: people on the day shift, robots on the next one. The stage (`app/next-shift/Stage.tsx`) sits in the route layout, so changing industry keeps the loaded models. A divider wipes between the shifts; one open task switches to side by side. The controls (`Picker.tsx` lists for workplace and task, Details, tour, pause) are one slim row over the scene, and a corner button opens full screen.
+
+- **Content**: `app/lib/next-shift.ts`. Each task has a readiness label and sources; check a claim against its source before editing it (`../docs/next-shift-sources.md`). Task keys must match the `spots` in `engine/scenes-*.js`.
+- **Engine**: `app/next-shift/engine/`. `index.js` renders, `lighting.js` sets the mood, `scenes-*.js` hold the supplied workplaces. It loads only in the browser, through a dynamic import.
+- **Assets**: `public/next-shift/` holds robot and character models, licence texts (keep them with the models) and three stills per workplace (`-day`, `-next`, and `-both` for link previews). Render the stills again after changing a scene, camera or light.
+- **Loading**: about 6 MB, started automatically from 900 px wide and on request below that or with data saver. Without WebGL or JavaScript the stills or the task index remain.
+- **Test**: `npm run test:next-shift` after `npm run build`, with the same variables as `test:navigation`.
 
 ### Design system (ADR 0020)
 
@@ -91,7 +102,8 @@ Shared content lives in `app/lib/`: `site.ts` (navigation, profile links, social
 
 ## Tests
 
-- `npm test`: 26 unit tests (reactions and engagement, view counters in `tests/views.test.mjs`, feed parsing and UTC dates in `tests/feed.test.mjs`). `tests/harness.mjs` loads TypeScript route modules for the tests.
+- `npm test`: 30 unit tests (Next Shift content, scenes and assets in `tests/next-shift.test.mjs`, reactions and engagement, view counters in `tests/views.test.mjs`, feed parsing and UTC dates in `tests/feed.test.mjs`). `tests/harness.mjs` loads TypeScript route modules for the tests.
+- `npm run test:next-shift`: isolated Chrome against a production build. It covers the divider, fast industry switching, deep links, phones, no WebGL, reduced motion, no JavaScript and no third-party requests.
 - `npm run test:navigation`: isolated headless Chrome against a production build at 1365 px and 375 px. It covers the mobile menu, back navigation, the opaque header (at most 80 px tall on phones), no-JavaScript, reduced motion and no-IntersectionObserver visibility.
 - `npm run test:integration`: real Redis Lua for reactions and view counters (dedupe, visitor HyperLogLog, bot exclusion, batched reads, owner totals) plus optional isolated Chrome checks. See the setup guide for the disposable Redis container.
 

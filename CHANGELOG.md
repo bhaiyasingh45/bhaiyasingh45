@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-25 — The Next Shift
+- Add `/next-shift`: nine workplaces in 3D, each shown twice, with people on the day shift and robots on the next one. A draggable divider wipes between them; opening one task shows both workers side by side. Nine industry pages, an index of all 29 tasks (12 in daily use, 13 at early sites, 4 our projection), a guided tour, and links to single tasks (ADR 0028).
+- Rebuild the renderer of the supplied page: day and evening lighting, real rooms and skies, glow, capped resolution, and no crash when switching industry quickly. The page wheel scrolls normally; Ctrl/⌘ + wheel zooms.
+- Keep the scene clear: a slim row with a workplace list, previous/next, a task list, Details, tour and pause replaces the large panel. Details open on request, and a button shows the stage in full screen.
+- Smooth edges at every quality level and recover quality after a slow moment. Scene labels no longer sit under the divider.
+- Correct or re-source about a dozen claims after checking each against its source (`docs/next-shift-sources.md`).
+- Stills carry the divider before the 3D loads, on phones (3D starts on request), without WebGL and as link previews.
+- Add the page to the header, home, ⌘K palette, terminal, sitemap and view counters. The header drops its text labels below 1280 px (was 1220 px) to fit nine links.
+- Add `three@0.170.0`. `npm audit`: 1 low (the existing dev-only `minimatch`), no High/Critical. Tests: 30 unit tests, plus `npm run test:next-shift`.
+
 ## 2026-12-19 — Light theme by default
 - Make the white (light) theme the default at the owner's request; the dark theme stays available through the header toggle, the ⌘K palette and the terminal `theme` command, and a saved choice is still remembered. The browser theme colour is now white (ADR 0027, superseding the default in ADR 0020).
 
