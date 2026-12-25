@@ -16,7 +16,8 @@
     "next": "16.4.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "resend": "^6.41.0"
+    "resend": "^6.41.0",
+    "three": "0.170.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
