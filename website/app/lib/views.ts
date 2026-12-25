@@ -2,6 +2,7 @@ import { createHash, createHmac } from "node:crypto";
 import { localArticles } from "./articles";
 import { redis, redisSettings } from "./engagement";
 import { getPosts } from "./feed";
+import { industries, industryPath } from "./next-shift";
 import { links, navigation } from "./site";
 
 // Anonymous view counters (ADR 0021). No cookies are set and raw IP addresses are never
@@ -17,7 +18,11 @@ export const viewKeys = {
 
 export const dedupeSeconds = 30 * 60;
 
-export const trackedPaths: ReadonlySet<string> = new Set([...navigation.map((item) => item.href), ...localArticles.map((a) => a.url)]);
+export const trackedPaths: ReadonlySet<string> = new Set([
+  ...navigation.map((item) => item.href),
+  ...industries.map((item) => industryPath(item.slug)),
+  ...localArticles.map((a) => a.url),
+]);
 
 export function normalizePath(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 200) return null;

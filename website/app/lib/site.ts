@@ -22,6 +22,7 @@ export const navigation = [
   { href: "/", label: "Home", command: "home" },
   { href: "/about", label: "About", command: "about" },
   { href: "/projects", label: "Projects", command: "projects" },
+  { href: "/next-shift", label: "Next Shift", command: "next-shift" },
   { href: "/certifications", label: "Certifications", command: "certifications" },
   { href: "/youtube", label: "YouTube", command: "youtube" },
   { href: "/writing", label: "Blog", command: "blog" },

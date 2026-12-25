@@ -14,8 +14,11 @@ import { withLocalArticles } from "./lib/articles";
 import { certifications } from "./lib/certifications";
 import { getPosts, getVideos } from "./lib/feed";
 import { compactNumber } from "./lib/format";
+import { allTasks, industries } from "./lib/next-shift";
 import { projects } from "./lib/projects";
 import { focusTopics, links } from "./lib/site";
+import nextShift from "./next-shift/next-shift.module.css";
+import ShiftImages from "./next-shift/ShiftImages";
 
 export const revalidate = 3600;
 
@@ -125,6 +128,26 @@ export default async function HomePage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="reveal section-wrap section-block">
+        <div className={nextShift.teaser}>
+          <div>
+            <h2 className="display-2">The Next Shift</h2>
+            <p className="section-copy">
+              {allTasks.length} tasks people repeat by hand, in {industries.length} workplaces. Drag a line through each 3D scene to
+              see how robots could do the same work, and what should stay with people.
+            </p>
+            <div className="hero-actions">
+              <Link className="button button-primary" href="/next-shift">Explore the 3D workplaces <ArrowRightIcon size={17} /></Link>
+            </div>
+          </div>
+          <Link className={nextShift.teaserView} href="/next-shift" tabIndex={-1} aria-hidden="true">
+            <ShiftImages slug="manufacturing" name="Manufacturing" sizes="(max-width: 900px) 100vw, 720px" />
+            <span className={`${nextShift.tag} ${nextShift.tagDay}`}>Day shift: people</span>
+            <span className={`${nextShift.tag} ${nextShift.tagNext}`}>Next shift: robots</span>
+          </Link>
+        </div>
       </section>
 
       <section className="reveal section-wrap section-block">

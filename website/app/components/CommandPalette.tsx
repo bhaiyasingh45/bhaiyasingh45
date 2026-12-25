@@ -5,20 +5,22 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { localArticles } from "../lib/articles";
 import { certifications } from "../lib/certifications";
 import { experiments, repoUrl } from "../lib/lab";
+import { industries, industryPath } from "../lib/next-shift";
 import { projects, projectUrl } from "../lib/projects";
 import { navigation, socials } from "../lib/site";
 import { ArrowRightIcon, ArrowUpRightIcon, SearchIcon } from "./Icons";
 import { toggleTheme } from "./theme";
 import { recordOpen } from "./views-store";
 
-type Group = "Pages" | "Actions" | "Articles" | "Videos" | "Projects" | "AI Lab" | "Credentials" | "Elsewhere";
+type Group = "Pages" | "The Next Shift" | "Actions" | "Articles" | "Videos" | "Projects" | "AI Lab" | "Credentials" | "Elsewhere";
 type Entry = { key: string; group: Group; title: string; hint?: string; href?: string; external?: boolean; openId?: string; keywords?: string; run?: () => void };
 type RemoteItem = { id: string; kind: "video" | "post"; title: string; url: string; category: string; isShort: boolean };
 
-const groupOrder: Group[] = ["Pages", "Articles", "Videos", "Projects", "AI Lab", "Credentials", "Actions", "Elsewhere"];
+const groupOrder: Group[] = ["Pages", "The Next Shift", "Articles", "Videos", "Projects", "AI Lab", "Credentials", "Actions", "Elsewhere"];
 
 const staticEntries: Entry[] = [
   ...navigation.map((item): Entry => ({ key: `page:${item.href}`, group: "Pages", title: item.label, hint: item.href, href: item.href })),
+  ...industries.map((i): Entry => ({ key: `next-shift:${i.slug}`, group: "The Next Shift", title: i.name, hint: i.headline, href: industryPath(i.slug), keywords: `robots automation future 3d ${i.tasks.map((t) => t.title).join(" ")}` })),
   ...localArticles.map((a): Entry => ({ key: a.id, group: "Articles", title: a.title, hint: `${a.category} · on this site`, href: a.url })),
   ...projects.map((p): Entry => ({ key: `project:${p.repo}`, group: "Projects", title: p.name, hint: p.tags.join(" · "), href: projectUrl(p.repo), external: true, keywords: p.description })),
   ...experiments.map((e): Entry => ({ key: `lab:${e.repo}`, group: "AI Lab", title: e.name, hint: e.kind, href: e.live ?? repoUrl(e.repo), external: true, keywords: e.detail })),
@@ -33,7 +35,7 @@ function search(entries: Entry[], query: string): Entry[] {
   if (!tokens.length) {
     // Empty query: a short launchpad rather than everything.
     const pick = (group: Group, n: number) => entries.filter((e) => e.group === group).slice(0, n);
-    return [...pick("Pages", 8), ...pick("Articles", 3), ...pick("Videos", 3), ...pick("Actions", 2)];
+    return [...pick("Pages", 9), ...pick("Articles", 3), ...pick("Videos", 3), ...pick("Actions", 2)];
   }
   return entries
     .map((entry) => {

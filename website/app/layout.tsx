@@ -66,8 +66,8 @@ const personJsonLd = {
   sameAs: socials.map((social) => social.href),
 };
 
-const explore = navigation.slice(0, 4);
-const content = navigation.slice(4);
+const explore = navigation.slice(0, 5);
+const content = navigation.slice(5);
 
 export default function RootLayout({
   children,
