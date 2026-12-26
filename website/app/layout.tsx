@@ -6,12 +6,14 @@ import Link from "next/link";
 import CommandPalette from "./components/CommandPalette";
 import { Spotlight } from "./components/Effects";
 import { GitHubIcon, HuggingFaceIcon, LinkedInIcon, MediumIcon, YouTubeIcon } from "./components/Icons";
+import PageReactions from "./components/PageReactions";
 import Reveal from "./components/Reveal";
 import SiteHeader, { SearchHint } from "./components/SiteHeader";
 import { SiteStats } from "./components/ViewCount";
 import ViewTracker from "./components/ViewTracker";
 import { navigation, profile, siteUrl, socials } from "./lib/site";
 import { themeScript } from "./lib/theme-script";
+import { trackedPages } from "./lib/views";
 import "./globals.css";
 
 // Self-hosted at build time (ADR 0023): no request to Google from the visitor's browser.
@@ -89,6 +91,7 @@ export default function RootLayout({
         <div className="site-shell" id="top">
           <SiteHeader />
           <main id="content">{children}</main>
+          <PageReactions paths={[...trackedPages.keys()]} />
           <footer className="site-footer">
             <div className="footer-inner">
               <div className="footer-grid">

@@ -1,16 +1,5 @@
-.feedback { width: min(860px, calc(100% - 40px)); margin: 32px auto 72px; border-top: 2px solid var(--line); padding-top: 28px; }
-.feedback h2, .dialog h2 { margin: 0; font-family: var(--font-manrope), sans-serif; font-size: 24px; line-height: 1.4; }
-.feedback p, .dialog p { color: var(--body); }
-.reactions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 12px; }
-.reactions button { display: flex; align-items: center; gap: 12px; min-height: 46px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 16px; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
-.reactions button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
-.reactions button:disabled { opacity: .65; cursor: default; }
-.reactions span { font-weight: 700; }
-.feedback .note { max-width: 660px; font-size: 12px; }
-.status { min-height: 24px; font-size: 14px; }
-.question { margin-top: 20px; }
-.question summary { width: fit-content; min-height: 44px; padding: 8px 0; cursor: pointer; font-weight: 700; color: var(--accent-dark); }
-.question form { max-width: 620px; }
+.dialog h2 { margin: 0; font-family: var(--font-manrope), sans-serif; font-size: 24px; line-height: 1.4; }
+.dialog p { color: var(--body); }
 .launcher { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 18px; border: 1px solid var(--accent-dark); border-radius: 28px; background: var(--accent); color: white; font: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 4px 18px #17203324; cursor: pointer; }
 .launcher:hover { background: var(--accent-dark); }
 .launcher span { font-size: 20px; line-height: 1; }
