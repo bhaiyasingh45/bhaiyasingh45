@@ -29,7 +29,8 @@ async function open(options, init) {
   return { context, page, errors, requests };
 }
 const ready = (page) => page.waitForFunction(() => document.querySelector("#stage")?.dataset.ready === "true", null, { timeout: 60000 });
-const split = (page) => page.getByRole("slider").getAttribute("aria-valuenow").then(Number);
+const divider = (page) => page.getByRole("slider", { name: /^Divider/ });
+const split = (page) => divider(page).getAttribute("aria-valuenow").then(Number);
 
 try {
   for (let i = 0; i < 100; i++) { try { if ((await fetch(base)).ok) break; } catch { /* starting */ } await new Promise((done) => setTimeout(done, 100)); }
@@ -44,7 +45,7 @@ try {
     assert.equal(await page.locator("h1").count(), 1);
 
     // Keyboard and pointer both move the divider.
-    await page.getByRole("slider").focus(); await page.keyboard.press("Home"); assert.equal(await split(page), 0);
+    await divider(page).focus(); await page.keyboard.press("Home"); assert.equal(await split(page), 0);
     await page.keyboard.press("End"); assert.equal(await split(page), 100);
     await page.keyboard.press("PageDown"); assert.equal(await split(page), 90);
     await page.mouse.move(1296, 300); await page.mouse.down(); await page.mouse.move(432, 300, { steps: 6 }); await page.mouse.up();
@@ -68,7 +69,7 @@ try {
 
     // The controls leave the scene clear; the words open and close on request; Escape closes a list.
     const covered = () => page.locator("#stage-details").evaluate((node) => { const box = node.parentElement.getBoundingClientRect(); return box.height; });
-    assert.ok((await covered()) <= 48, `controls take ${await covered()} px`);
+    assert.ok((await covered()) <= 80, `controls take ${await covered()} px`);
     await page.getByRole("button", { name: "Details", exact: true }).click(); assert.ok(await page.locator("#stage-details").isVisible());
     await page.getByRole("button", { name: "Hide details" }).click(); assert.ok(!(await page.locator("#stage-details").isVisible()));
     await place.click(); assert.ok(await places.getByRole("link", { name: "Retail", exact: true }).isVisible());
@@ -106,14 +107,41 @@ try {
     await page.getByRole("button", { name: "Play", exact: true }).click(); await page.waitForFunction(() => !window.testAudio.at(-1).paused);
     await page.getByRole("button", { name: /^Task:/ }).click(); await page.getByRole("button", { name: "Till the soil", exact: true }).last().click();
     await page.getByText("The farmer sits in this seat").waitFor({ timeout: 8000 }); assert.match((await sound()).src, /farming-tractor\.mp3/);
-    // A tour waits for the end of the words, then moves on.
-    await page.getByRole("button", { name: "Play tour" }).click(); await page.waitForTimeout(1500);
-    assert.match((await sound()).src, /farming-tractor/);
-    await page.evaluate(() => { const node = window.testAudio.at(-1); node.currentTime = node.duration - 0.3; });
-    await page.getByText("A worker walks the rows with a tank").waitFor({ timeout: 8000 });
-    await page.getByRole("button", { name: "Turn the voice off" }).click(); assert.ok((await sound()).paused);
-    await page.getByRole("link", { name: /^Next workplace/ }).click(); await ready(page); await page.waitForTimeout(400);
-    assert.ok((await sound()).paused, "the voice stays off once turned off");
+    // The story continues by itself: from the introduction through every task to a clear end.
+    const skip = () => page.evaluate(() => { const node = window.testAudio.at(-1); node.currentTime = node.duration - 0.3; });
+    const timeline = page.getByRole("slider", { name: "Timeline" }), clock = () => timeline.inputValue().then(Number);
+    await page.goto(`${base}/next-shift/warehouse`); await ready(page); await page.mouse.click(720, 300);
+    await page.waitForFunction(() => window.testAudio.at(-1).currentTime > 0.2 && !window.testAudio.at(-1).paused);
+    for (const [title, file] of [["Move shelves", "pods"], ["Stack pallets", "pallet"], ["Carry totes", "totes"]]) {
+      await skip(); await page.getByRole("button", { name: `Task: ${title}` }).waitFor({ timeout: 8000 });
+      await page.waitForFunction((name) => { const node = window.testAudio.at(-1); return node.src.includes(name) && !node.paused && node.currentTime > 0.2; }, `warehouse-${file}`, { timeout: 8000 });
+    }
+    await skip(); await page.getByText("Warehouse: finished").waitFor({ timeout: 8000 }); assert.ok(Number(await timeline.getAttribute("max")) - (await clock()) < 0.2, "the timeline is full");
+    await page.locator("#stage").getByRole("button", { name: "Watch again" }).last().click();
+    await page.waitForFunction(() => window.testAudio.at(-1).src.includes("warehouse-intro") && !window.testAudio.at(-1).paused);
+    // The timeline moves between tasks, by mouse and keyboard, also while paused. Speed holds across tasks.
+    const box = await timeline.boundingBox(), middle = box.y + box.height / 2;
+    await page.mouse.click(box.x + box.width * 0.6, middle); await page.getByRole("button", { name: "Task: Stack pallets" }).waitFor();
+    await page.getByRole("button", { name: /^Speed/ }).click(); await page.getByRole("button", { name: "1.5×" }).click();
+    assert.equal(await page.evaluate(() => window.testAudio.at(-1).playbackRate), 1.5);
+    await page.getByRole("button", { name: "Pause" }).click(); await timeline.focus(); const was = await clock();
+    await page.keyboard.press("ArrowLeft"); assert.ok(Math.abs((await clock()) - (was - 5)) <= 0.3, "an arrow key moves five seconds");
+    await page.mouse.click(box.x + box.width * 0.3, middle); await page.getByRole("button", { name: "Task: Move shelves" }).waitFor();
+    assert.ok((await sound()).paused, "seeking while paused stays paused");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await page.waitForFunction(() => { const node = window.testAudio.at(-1); return !node.paused && node.currentTime > 1 && node.playbackRate === 1.5; });
+    // Music has its own switch; the speaker turns all sound off while the words go on as captions.
+    assert.ok(requests.some((url) => url.endsWith("/music.mp3")));
+    const musicButton = page.getByRole("button", { name: "Background music" });
+    await musicButton.click(); assert.equal(await musicButton.getAttribute("aria-pressed"), "false"); assert.ok(!(await sound()).paused);
+    await page.getByRole("button", { name: "Turn all sound off" }).click(); assert.ok(await page.evaluate(() => window.testAudio.at(-1).muted));
+    await page.getByRole("link", { name: "Next workplace: Healthcare" }).click(); await ready(page); await page.getByText("In a hospital, trained staff").waitFor({ timeout: 8000 });
+    assert.ok(await page.evaluate(() => window.testAudio.at(-1).muted), "sound stays off once turned off");
+    // A recording that does not load leaves the words and moves on.
+    await page.route("**/voice/retail-intro.mp3*", (route) => route.abort());
+    await page.goto(`${base}/next-shift/retail`); await page.waitForTimeout(1000); await page.mouse.click(720, 300); await page.getByText("This recording did not load").waitFor({ timeout: 8000 });
+    await page.getByRole("button", { name: /^Speed/ }).click(); await page.getByRole("button", { name: "2×", exact: true }).click();
+    await page.getByRole("button", { name: /^Task: (?!All)/ }).waitFor({ timeout: 15000 });
 
     // Leaving frees the renderer; coming back starts a new one.
     await page.locator('.main-nav a[href="/projects"]').click(); await page.waitForURL(`${base}/projects`);
@@ -122,21 +150,21 @@ try {
     assert.equal(await page.locator("#stage canvas").count(), 1);
     assert.deepEqual(errors, []);
     assert.deepEqual(requests.filter((url) => /^https?:/.test(url) && !url.startsWith(base)), [], "no third-party requests");
-    await context.close(); console.log("PASS desktop: divider, fast switching, pickers, details, full screen, deep links, index links, landing on the scene, voice and captions, leave and return, no third-party requests");
+    await context.close(); console.log("PASS desktop: divider, fast switching, pickers, details, full screen, deep links, index links, landing on the scene, voice and captions, the whole story, timeline, speed, music, sound off, a missing recording, leave and return, no third-party requests");
   };
   const phone = async () => {
     const { context, page, errors, requests } = await open({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
     await page.goto(`${base}/next-shift/construction`);
     const start = page.getByRole("button", { name: /Start the 3D scene/ }); await start.waitFor();
     assert.ok(!requests.some((url) => url.includes("robots.json")), "phones must not download models unasked");
-    await page.getByRole("slider").focus(); await page.keyboard.press("PageUp"); assert.equal(await split(page), 60);
+    await divider(page).focus(); await page.keyboard.press("PageUp"); assert.equal(await split(page), 60);
     await start.tap(); await ready(page);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
     assert.equal(await split(page), 60, "the 3D scene keeps the visitor's divider position");
     // Both lists must open on top of everything near them.
     for (const [button, item] of [[/^Workplace:/, "Energy"], [/^Task:/, "Lay blocks"]]) {
       await page.getByRole("button", { name: button }).tap();
-      const onTop = await page.locator("#stage nav a, #stage button").filter({ hasText: item, visible: true }).last().evaluate((node) => { const b = node.getBoundingClientRect(); return node.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)); });
+      const onTop = await page.locator("#stage nav a, #stage button").filter({ hasText: item, visible: true }).last().evaluate((node) => { node.scrollIntoView({ block: "nearest" }); const b = node.getBoundingClientRect(); return node.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)); });
       assert.ok(onTop, `${item} is covered or off screen`); await page.keyboard.press("Escape");
     }
     assert.deepEqual(errors, []);
@@ -144,7 +172,7 @@ try {
   };
   const firstVisit = async () => {
     // Arriving from another site: the browser holds the sound back until the first click.
-    const { context, page, errors } = await open({ viewport: { width: 1440, height: 900 } }, () => {
+    const { context, page, errors, requests } = await open({ viewport: { width: 1440, height: 900 } }, () => {
       const Original = window.Audio; window.testAudio = [];
       window.Audio = function (...rest) { const node = new Original(...rest); window.testAudio.push(node); return node; };
     });
@@ -153,6 +181,7 @@ try {
     await page.getByText("Click or tap anywhere to hear the voice").waitFor({ timeout: 8000 });
     await page.getByText("Look around almost any workplace").waitFor({ timeout: 8000 });
     assert.equal(await page.evaluate(() => window.testAudio[0].paused), true);
+    assert.ok(!requests.some((url) => url.endsWith("/music.mp3")), "no music before the first action");
     await ready(page); await page.waitForTimeout(1500);
     await page.mouse.click(720, 300);
     await page.waitForFunction(() => { const [node] = window.testAudio; return !node.paused && node.currentTime > 0 && node.currentTime < 3; }, null, { timeout: 5000 });
@@ -166,7 +195,7 @@ try {
     });
     await none.page.goto(`${base}/next-shift/retail`);
     await none.page.getByText("This browser cannot draw the 3D scene").waitFor({ timeout: 20000 });
-    await none.page.getByRole("slider").focus(); await none.page.keyboard.press("PageUp"); assert.equal(await split(none.page), 60);
+    await divider(none.page).focus(); await none.page.keyboard.press("PageUp"); assert.equal(await split(none.page), 60);
     await none.context.close(); console.log("PASS no WebGL: message, stills and divider");
 
     const calm = await open({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });

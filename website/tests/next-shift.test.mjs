@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile, readdir } from "node:fs/promises";
+import { access, readFile, readdir, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import test from "node:test";
 import { harness } from "./harness.mjs";
@@ -60,4 +60,19 @@ test("every workplace and task has a recording that matches its words", async ()
 test("the voice names every projection as our own picture", () => {
   const { narration } = harness().load("lib/next-shift-narration.ts");
   for (const task of tasksByReadiness("projection")) assert.match(narration[task.industry.slug][task.key].join(" "), /our (own )?picture of the future/, task.key);
+});
+
+test("each workplace tells its introduction and then every task, and the music loop is complete", async () => {
+  const { programFor } = harness().load("next-shift/program.ts");
+  for (const { slug, tasks } of industries) {
+    const story = programFor(slug, false);
+    assert.deepEqual(story.map((c) => c.key), [null, ...tasks.map((t) => t.key)]);
+    for (const c of story) {
+      assert.equal(c.starts.length, c.lines.length, c.name);
+      assert.ok(c.starts.every((start, i) => start < (c.starts[i + 1] ?? c.length)), c.name);
+    }
+  }
+  assert.equal(programFor("manufacturing", true)[0].name, "hub-intro");
+  assert.equal(programFor("manufacturing", true).length, 5);
+  assert.ok((await stat(new URL("public/next-shift/music.mp3", root))).size > 300_000);
 });

@@ -26,6 +26,7 @@ export function harness() {
     const localRequire = (name) => {
       if (name === 'next/headers') return { cookies: async () => ({ get: (key) => jar.get(key), set: (key, value, options) => jar.set(key, { value, options }) }) };
       if (name === 'resend') return { Resend: class { emails = { send: async (body) => { sent.push(body); return transport; } }; } };
+      if (name.endsWith('.json')) return JSON.parse(fs.readFileSync(path.resolve(path.dirname(filename), name), 'utf8'));
       if (name.startsWith('.')) return load(path.resolve(path.dirname(filename), `${name}.ts`));
       return Module.createRequire(filename)(name);
     };
