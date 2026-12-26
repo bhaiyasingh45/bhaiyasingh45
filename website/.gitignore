@@ -5,3 +5,9 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 !.env.example
+
+# Voice samples stay on the owner’s computer
+scripts/voiceover/*.wav
+scripts/voiceover/*.m4a
+scripts/voiceover/*.mp*
+__pycache__/
