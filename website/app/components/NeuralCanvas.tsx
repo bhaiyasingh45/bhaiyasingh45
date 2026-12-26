@@ -99,20 +99,20 @@ export default function NeuralCanvas() {
     const onTheme = () => { readColors(); if (!running) draw(); };
 
     const resizeObserver = new ResizeObserver(resize);
-    const visibility = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; if (onScreen) start(); else stop(); });
+    const visibility = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; if (onScreen) start(); else stop(); });
     host.addEventListener("pointermove", onMove);
     host.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("bs-themechange", onTheme);
     readColors();
     resizeObserver.observe(canvas);
-    visibility.observe(canvas);
+    visibility?.observe(canvas);
     start();
 
     return () => {
       stop();
       resizeObserver.disconnect();
-      visibility.disconnect();
+      visibility?.disconnect();
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
