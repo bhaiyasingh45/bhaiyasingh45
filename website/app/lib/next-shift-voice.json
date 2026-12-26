@@ -1,0 +1,460 @@
+{
+ "hub-intro": {
+  "hash": "0011ed2c2a",
+  "version": "dad4d659c8",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   7.7,
+   12.55
+  ],
+  "length": 17.67
+ },
+ "manufacturing-intro": {
+  "hash": "f77e01731a",
+  "version": "a8edb0d0fd",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   7.85,
+   14.44
+  ],
+  "length": 18.76
+ },
+ "manufacturing-weld": {
+  "hash": "abcd2cb0f3",
+  "version": "a39508382c",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   6.03,
+   11.09,
+   13.82
+  ],
+  "length": 18.17
+ },
+ "manufacturing-load": {
+  "hash": "b65712cab7",
+  "version": "234ae56151",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   7.18,
+   13.81,
+   18.12
+  ],
+  "length": 23.3
+ },
+ "manufacturing-inspect": {
+  "hash": "9b5cb11ece",
+  "version": "6de336b36e",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   4.67,
+   10.69,
+   13.67
+  ],
+  "length": 17.2
+ },
+ "warehouse-intro": {
+  "hash": "980a0b3f2e",
+  "version": "ea7cea0a26",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   6.18,
+   13.89
+  ],
+  "length": 15.98
+ },
+ "warehouse-pods": {
+  "hash": "e2ca52cc7a",
+  "version": "d9eb38119e",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   4.11,
+   8.78,
+   11.18
+  ],
+  "length": 15.44
+ },
+ "warehouse-pallet": {
+  "hash": "70eff10674",
+  "version": "a41921f95f",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   5.04,
+   9.87,
+   12.17
+  ],
+  "length": 16.71
+ },
+ "warehouse-totes": {
+  "hash": "fb7ad6fd05",
+  "version": "806ef14e0a",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   6.17,
+   10.35,
+   15.79
+  ],
+  "length": 18.99
+ },
+ "healthcare-intro": {
+  "hash": "454f5b309b",
+  "version": "05d0cc87c0",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   6.98,
+   10.6
+  ],
+  "length": 14.27
+ },
+ "healthcare-iv": {
+  "hash": "c6c5c2949a",
+  "version": "a226bbaa5f",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   4.19,
+   8.69,
+   11.81
+  ],
+  "length": 15.63
+ },
+ "healthcare-delivery": {
+  "hash": "ce78dd48cd",
+  "version": "36f7cddbe5",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   4.72,
+   10.12,
+   13.1
+  ],
+  "length": 16.93
+ },
+ "healthcare-uv": {
+  "hash": "abe3f10522",
+  "version": "14a362deb6",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   3.72,
+   8.95,
+   12.11
+  ],
+  "length": 16.06
+ },
+ "service-counters-intro": {
+  "hash": "3cceb7fb56",
+  "version": "db6bb46e05",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   7.82,
+   12.63
+  ],
+  "length": 15.59
+ },
+ "service-counters-checkin": {
+  "hash": "2838cd192b",
+  "version": "18dfc1ab81",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   5.4,
+   9.81,
+   14.87
+  ],
+  "length": 19.48
+ },
+ "service-counters-checkout": {
+  "hash": "9b00785e22",
+  "version": "4963603285",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   4.26,
+   8.99,
+   14.18
+  ],
+  "length": 18.9
+ },
+ "service-counters-bills": {
+  "hash": "c4f8a9dc18",
+  "version": "e960835199",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   4.76,
+   9.34,
+   16.24
+  ],
+  "length": 19.42
+ },
+ "banking-intro": {
+  "hash": "499d1ce3ac",
+  "version": "f1ab30a662",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   8.1,
+   13.03
+  ],
+  "length": 17.06
+ },
+ "banking-serve": {
+  "hash": "1414de209d",
+  "version": "f1e581244f",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   5.18,
+   10.39,
+   16.63
+  ],
+  "length": 20.88
+ },
+ "banking-cash": {
+  "hash": "e45d1da6f2",
+  "version": "8ef9f4d14a",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   5.24,
+   10.93,
+   13.35
+  ],
+  "length": 17.84
+ },
+ "banking-files": {
+  "hash": "ba6573edb2",
+  "version": "1f60a66e01",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   4.48,
+   9.48,
+   14.79
+  ],
+  "length": 17.76
+ },
+ "banking-vault": {
+  "hash": "e60a667de1",
+  "version": "ead098564b",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   3.07,
+   8.18,
+   12.27
+  ],
+  "length": 16.27
+ },
+ "banking-agents": {
+  "hash": "bf3c2ef5d8",
+  "version": "7a5af956a4",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   3.29,
+   9.77,
+   12.5
+  ],
+  "length": 15.48
+ },
+ "retail-intro": {
+  "hash": "1740a55501",
+  "version": "64e7e8a0b8",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   5.97,
+   9.76
+  ],
+  "length": 12.86
+ },
+ "retail-scan": {
+  "hash": "4b717efe87",
+  "version": "1a9b358a75",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   3.94,
+   9.7,
+   12.68
+  ],
+  "length": 15.42
+ },
+ "retail-restock": {
+  "hash": "ac92ff0f9f",
+  "version": "f0ca3b4737",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   5.07,
+   9.39,
+   14.11
+  ],
+  "length": 17.06
+ },
+ "retail-orders": {
+  "hash": "b2f9d0f589",
+  "version": "0bdc458fb1",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   5.28,
+   11.19,
+   13.35
+  ],
+  "length": 16.91
+ },
+ "farming-intro": {
+  "hash": "51cc288f8f",
+  "version": "57c59e21a7",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   6.75,
+   10.35
+  ],
+  "length": 13.99
+ },
+ "farming-tractor": {
+  "hash": "994b2bbfe2",
+  "version": "3fd9707480",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   4.64,
+   10.84,
+   16.25
+  ],
+  "length": 20.09
+ },
+ "farming-spray": {
+  "hash": "23642578cc",
+  "version": "7c255c67d0",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   3.38,
+   7.85,
+   11.88
+  ],
+  "length": 15.34
+ },
+ "farming-harvest": {
+  "hash": "ac6415cbb5",
+  "version": "9e70db949c",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   5.56,
+   10.75,
+   13.1
+  ],
+  "length": 17.5
+ },
+ "construction-intro": {
+  "hash": "5b420056b8",
+  "version": "989a385358",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   8.25,
+   12.34
+  ],
+  "length": 14.71
+ },
+ "construction-dig": {
+  "hash": "9b59e25526",
+  "version": "51db128c20",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   3.94,
+   8.36,
+   14.12
+  ],
+  "length": 17.66
+ },
+ "construction-blocks": {
+  "hash": "e6f529b6e0",
+  "version": "95f8f59f3d",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   4.13,
+   8.3,
+   12.36
+  ],
+  "length": 17.67
+ },
+ "construction-survey": {
+  "hash": "185dccb916",
+  "version": "c48b39ee60",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   3.49,
+   8.37,
+   11.43
+  ],
+  "length": 14.9
+ },
+ "energy-intro": {
+  "hash": "81f4433406",
+  "version": "9c16cdce39",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   7.21,
+   12.49
+  ],
+  "length": 14.8
+ },
+ "energy-panels": {
+  "hash": "5adb91a8fb",
+  "version": "6cee995036",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   4.58,
+   8.84,
+   13.72
+  ],
+  "length": 17.49
+ },
+ "energy-substation": {
+  "hash": "3c9d99c8d9",
+  "version": "783513d57c",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   4.1,
+   9.42,
+   12.64
+  ],
+  "length": 16.49
+ },
+ "energy-blades": {
+  "hash": "e98b0fb5a0",
+  "version": "46325372ac",
+  "speaker": "owner",
+  "starts": [
+   0.0,
+   3.44,
+   8.71,
+   10.67
+  ],
+  "length": 13.73
+ }
+}
