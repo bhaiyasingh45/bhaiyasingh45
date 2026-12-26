@@ -13,6 +13,9 @@ import { onTaskRequest, takeRequest } from "./task-request";
 import { useVoice } from "./useVoice";
 
 const noSubscribe = () => () => {};
+const namesTask = () => window.location.hash.length > 1;
+/** Kept for the visit, so that the voice does not return after a visitor has turned it off. */
+let wantsVoice = true;
 const canFill = () => document.fullscreenEnabled === true;
 const filled = () => document.fullscreenElement?.id === "stage";
 function onFill(listener: () => void) {
@@ -53,8 +56,7 @@ export default function Stage() {
   const [picked, setPicked] = useState<{ slug: string; key: string } | null>(null);
   const [playing, setPlaying] = useState(true);
   const [touring, setTouring] = useState(false);
-  /** null until the visitor decides: a tour then brings the voice with it. */
-  const [voice, setVoice] = useState<boolean | null>(null);
+  const [voice, setVoice] = useState(wantsVoice);
   const [hushed, setHushed] = useState(false);
   const [voiceFailed, setVoiceFailed] = useState(false);
   const [details, setDetails] = useState(false);
@@ -71,10 +73,11 @@ export default function Stage() {
 
   const place = industries.indexOf(industry);
   const before = industries.at(place - 1)!, after = industries[(place + 1) % industries.length];
-  // The voice waits for the scene it describes; without 3D it speaks over the still images.
-  const { line, done: spoken, unlock } = useVoice({
+  // The voice starts at once, over the still images. Only a link to one task waits for its scene.
+  const linked = useSyncExternalStore(noSubscribe, namesTask, () => false);
+  const { line, done: spoken, blocked, unlock } = useVoice({
     place: onHub && !task ? "hub" : slug, clip: task?.key ?? "intro",
-    on: voice === true, waiting: started && !ready && !failure, paused: hushed,
+    on: voice, waiting: linked && started && !ready && !failure, paused: hushed,
     onFail: () => { setVoice(false); setVoiceFailed(true); },
   });
   const who = line?.who;
@@ -105,16 +108,15 @@ export default function Stage() {
   function stopTour() { setTouring(false); stage.current?.setTouring(false); }
   function changePlaying(value: boolean) { setPlaying(value); stage.current?.setPlaying(value); }
   function speak(value: boolean) {
+    wantsVoice = value;
     setVoice(value); setHushed(false); setVoiceFailed(false);
     if (value) unlock();
   }
   function toggleTour() {
     if (touring) { stopTour(); return; }
-    const spokenTour = voice !== false;
-    if (spokenTour && !voice) speak(true);
     setHushed(false); setTouring(true); changePlaying(true); stage.current?.setTouring(true);
     // With the voice the tour opens on the introduction; without it, on the first task.
-    if (!task && !spokenTour) choose(industry.tasks[0].key, true);
+    if (!task && !voice) choose(industry.tasks[0].key, true);
   }
   function tourStep(key: string | null) {
     if (key) { choose(key, true); return; }
@@ -167,10 +169,10 @@ export default function Stage() {
   useEffect(() => { if (ready) stage.current?.setMode(mode); }, [ready, mode]);
 
   // A tour stays on each stop until its narration has ended.
-  useEffect(() => { if (ready) stage.current?.setHeld(voice === true && !spoken, spoken); }, [ready, voice, spoken, task, slug]);
+  useEffect(() => { if (ready) stage.current?.setHeld(voice && !spoken, spoken); }, [ready, voice, spoken, task, slug]);
 
-  // The divider opens the side that the voice is describing.
-  useEffect(() => { if (ready && mode === "slide" && who && taken.current !== stop) stage.current?.glide(who === "day" ? 0.7 : who === "next" ? 0.3 : 0.5); }, [ready, mode, who, stop]);
+  // The divider opens the side that the voice is describing, unless the visitor asked for less motion.
+  useEffect(() => { if (ready && mode === "slide" && who && taken.current !== stop && !reducedMotion()) stage.current?.glide(who === "day" ? 0.7 : who === "next" ? 0.3 : 0.5); }, [ready, mode, who, stop]);
 
   // A link further down the page asked for a task in the industry already on the stage.
   useEffect(() => onTaskRequest(() => {
@@ -209,7 +211,7 @@ export default function Stage() {
   }
 
   return (
-    <section className={styles.stage} id="stage" aria-label="Day shift and next shift, compared" data-mode={mode} data-ready={ready} data-task={!!task} data-hub={onHub} data-voice={voice === true} data-who={who}>
+    <section className={styles.stage} id="stage" aria-label="Day shift and next shift, compared" data-mode={mode} data-ready={ready} data-task={!!task} data-hub={onHub} data-who={who}>
       <div className={styles.view} ref={view}>
         <div className={styles.stills}><ShiftImages slug={slug} name={industry.name} sizes="100vw" priority /></div>
         <div className={styles.canvas} ref={host} aria-hidden="true" />
@@ -286,9 +288,8 @@ export default function Stage() {
             {industry.tasks.map((t) => <button type="button" key={t.key} aria-pressed={t.key === task?.key} onClick={() => choose(t.key)}>{t.title}</button>)}
           </Picker>
           <div className={styles.controls}>
-            <button type="button" className={styles.listen} aria-pressed={voice === true} onClick={() => speak(!voice)}>
-              <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={voice ? "M1 5.5v5h3l4 3.5V2L4 5.5zM12 5.5l5 5M17 5.5l-5 5" : "M1 5.5v5h3l4 3.5V2L4 5.5zM11.5 5.5a3.5 3.5 0 0 1 0 5M14 3a7 7 0 0 1 0 10"} /></svg>
-              {voice ? "Stop voice" : "Listen"}
+            <button type="button" className={styles.sound} data-sound="" aria-label={voice && !blocked ? "Turn the voice off" : "Turn the voice on"} title={voice && !blocked ? "Turn the voice off" : "Turn the voice on"} onClick={() => speak(!voice || blocked)}>
+              <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={voice && !blocked ? "M1 5.5v5h3l4 3.5V2L4 5.5zM11.5 5.5a3.5 3.5 0 0 1 0 5M14 3a7 7 0 0 1 0 10" : "M1 5.5v5h3l4 3.5V2L4 5.5zM12 5.5l5 5M17 5.5l-5 5"} /></svg>
             </button>
             <button type="button" className={styles.detailsToggle} aria-expanded={details} aria-controls="stage-details" onClick={() => setDetails(!details)}>{details ? "Hide details" : "Details"}</button>
             {ready && <>
@@ -298,8 +299,9 @@ export default function Stage() {
           </div>
         </div>
         {(voice || voiceFailed) && (
-          <p className={styles.caption} data-empty={!line && !voiceFailed} role={voiceFailed ? "status" : undefined}>
-            {voiceFailed ? "The voice did not start. Check your connection and sound settings, then choose Listen again." : line?.text}
+          <p className={styles.caption} data-empty={!line && !voiceFailed && !blocked} role={voiceFailed ? "status" : undefined}>
+            <span>{voiceFailed ? "The voice did not start. Check your connection and sound settings, then turn the voice on again." : line?.text}</span>
+            {blocked && !voiceFailed && <strong>Click or tap anywhere to hear the voice</strong>}
           </p>
         )}
       </div>
