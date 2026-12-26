@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-type Article = { title: string; url: string; helpful: number; clarify: number };
+type Page = { path: string; title: string; like: number; clarify: number };
 type Views = {
   total: number;
   visitors: number;
@@ -11,9 +11,36 @@ type Views = {
   pages: { path: string; title: string | null; count: number }[];
   opens: { id: string; title: string | null; url: string | null; count: number }[];
 };
-type Summary = { articles: Article[]; views: Views | null };
+type Summary = { pages: Page[]; views: Views | null };
 
 const exact = (n: number) => n.toLocaleString("en-US");
+
+/** Every page in one list, most viewed first. A page that has left the site keeps its views. */
+function PagesTable({ pages, views }: Summary) {
+  const counted = new Map(views?.pages.map((page) => [page.path, page.count]));
+  const known = new Set(pages.map((page) => page.path));
+  const rows = [
+    ...pages.map((page) => ({ ...page, views: counted.get(page.path) ?? 0 })),
+    ...(views?.pages ?? []).filter((page) => !known.has(page.path)).map((page) => ({ path: page.path, title: page.title ?? page.path, like: 0, clarify: 0, views: page.count })),
+  ].sort((a, b) => b.views - a.views || b.like - a.like);
+  return (
+    <div className="feedback-table-wrap" role="region" aria-label="Views and likes by page" tabIndex={0}>
+      <table className="feedback-table"><caption>Views and likes by page</caption>
+        <thead><tr><th scope="col">Page</th><th scope="col">Views</th><th scope="col">Likes</th><th scope="col">Needs clarification</th></tr></thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.path}>
+              <th scope="row"><Link href={row.path}>{row.title}</Link></th>
+              <td>{views ? exact(row.views) : "–"}</td>
+              <td>{exact(row.like)}</td>
+              <td>{row.path.startsWith("/writing/") ? exact(row.clarify) : "–"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 function ViewsPanel({ views }: { views: Views }) {
   const opens = views.opens.reduce((sum, open) => sum + open.count, 0);
@@ -36,16 +63,6 @@ function ViewsPanel({ views }: { views: Views }) {
       </div>
       <figcaption className="daily-caption">Daily page views, {first} to {last} (UTC days). Hover a bar for its count.</figcaption>
     </figure>
-    <div className="feedback-table-wrap" role="region" aria-label="Views by page" tabIndex={0}>
-      <table className="feedback-table"><caption>Views by page</caption>
-        <thead><tr><th scope="col">Page</th><th scope="col">Views</th></tr></thead>
-        <tbody>
-          {views.pages.length
-            ? views.pages.map((page) => <tr key={page.path}><th scope="row"><Link href={page.path}>{page.title ?? page.path}</Link></th><td>{exact(page.count)}</td></tr>)
-            : <tr><td colSpan={2}>No views recorded yet.</td></tr>}
-        </tbody>
-      </table>
-    </div>
     <div className="feedback-table-wrap" role="region" aria-label="Medium posts opened from this site" tabIndex={0}>
       <table className="feedback-table"><caption>Medium posts opened from this site</caption>
         <thead><tr><th scope="col">Post</th><th scope="col">Opens</th></tr></thead>
@@ -80,7 +97,7 @@ export default function EngagementSummary() {
       const response = await fetch("/api/engagement", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "The dashboard could not be loaded.");
-      setData({ articles: body.articles, views: body.views ?? null });
+      setData({ pages: body.pages, views: body.views ?? null });
     } catch (reason) { setError(reason instanceof Error ? reason.message : "The dashboard could not be loaded."); }
     finally { setPending(false); }
   }
@@ -95,12 +112,7 @@ export default function EngagementSummary() {
       {data.views
         ? <ViewsPanel views={data.views} />
         : <p className="form-err owner-note" role="status">View counts are unavailable: view storage is not configured or could not be reached.</p>}
-      <div className="feedback-table-wrap" role="region" aria-label="Article feedback" tabIndex={0}>
-        <table className="feedback-table"><caption>Saved article reactions</caption>
-          <thead><tr><th scope="col">Article</th><th scope="col">Helpful</th><th scope="col">Needs clarification</th></tr></thead>
-          <tbody>{data.articles.map((article) => <tr key={article.url}><th scope="row"><Link href={article.url}>{article.title}</Link></th><td>{article.helpful}</td><td>{article.clarify}</td></tr>)}</tbody>
-        </table>
-      </div>
+      <PagesTable {...data} />
     </>}
   </>;
 }
