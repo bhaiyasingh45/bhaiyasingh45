@@ -20,7 +20,8 @@ export default function Picker({ label, value, children }: { label: string; valu
 
   function toggle() {
     // The longest list is about 410 px tall and the sticky header takes another 69.
-    setBelow((button.current?.getBoundingClientRect().top ?? 999) < 490);
+    const { top, bottom } = button.current!.getBoundingClientRect();
+    setBelow(top < 490 && window.innerHeight - bottom > top - 69);
     setOpen(!open);
   }
   function close() { setOpen(false); button.current?.focus({ preventScroll: true }); }
