@@ -4,7 +4,7 @@ Date: 2026-12-26
 
 ## Context
 The owner asked for a voiceover on every scene, so that anyone can relate to what is shown. The scenes are live 3D, not
-video files, so the voice has to follow what the visitor opens. Browsers block sound until a visitor asks for it.
+video files, so the voice has to follow what the visitor opens. Browsers block sound until a visitor acts on the page.
 
 ## Decision
 - **One clip per view**: the hub, nine introductions and 29 tasks. Each clip has the same order: what a person does today,
@@ -15,7 +15,10 @@ video files, so the voice has to follow what the visitor opens. Browsers block s
   (Apache 2.0) reads the lines in that voice on the owner's machine. The site only serves MP3 files, and the hub page says that
   the voice is a computer-made copy.
 - **The sample stays private**: it is never committed or uploaded. Never copy anyone else's voice without their agreement.
-- **Never automatic**: "Listen" starts it. "Play tour" also starts it, unless the visitor has turned it off.
+- **Starts by itself** (owner's decision, 2026-12-26, replacing a "Listen" button that visitors might not press). Browsers refuse
+  sound until a click, tap or key press on the site, and no page can change that. Chrome refuses even a muted start, so until then a
+  timer moves the captions and divider, a line invites the visitor to click anywhere, and that first action starts the clip again aloud.
+- **Always easy to stop**: a speaker button turns it off for the visit, and Pause stops it with the scene (WCAG 1.4.2).
 - **Tied to the picture**: line timings drive captions and the divider. If the visitor drags the divider, the voice leaves it
   alone for that clip. A tour waits for the end of each clip.
 - **Always captioned**, so it works without sound. Full text for every task is already on the pages.

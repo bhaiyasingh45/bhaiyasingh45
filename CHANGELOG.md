@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26 — The voice starts by itself
+- The narration on `/next-shift` starts on landing; the Listen button is gone. Browsers block sound before the first click or tap on a site, so for visitors arriving from elsewhere the captions and scene start silently, and their first click, tap or key press starts the voice from the beginning.
+- A small speaker button turns the voice off, and it stays off for the visit. The voice begins over the still images instead of waiting for the 3D scene.
+
 ## 2026-12-26 — A voice for The Next Shift
 - Add a spoken narration, with captions, to the introduction, all nine workplaces and all 29 tasks (39 recordings, about 11 minutes, 3.8 MB in total, each loaded only when played). It tells what a person does today, what the robot does, how real it is, and what stays with people (ADR 0029).
 - **Listen** starts it; nothing plays by itself. The divider opens the side being described, and side by side the other half dims. A tour brings the voice with it and waits for each narration to end. Pause, another tab, or scrolling away pauses it.
