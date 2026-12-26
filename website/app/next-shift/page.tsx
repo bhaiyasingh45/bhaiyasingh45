@@ -75,7 +75,7 @@ export default function NextShiftPage() {
             </dl>
             <p>Claims were checked against their sources on 25 December 2026. Several figures come from the companies that make or use the robots.</p>
             <h3>What is real</h3>
-            <p>The humanoid, the arms, the robot dog and the drone are built from engineering models released under open licences. The people are generic characters moved by recorded human motion; none portrays a real person. The sites, workflows and screen contents are illustrations. The robots shown are not necessarily the ones named in the text, and no maker has endorsed this page. {ownVoice ? "The voice is a computer-made copy of Bhaiya Singh’s own voice, made with permission, reading words we wrote." : "The voice is computer generated, reading words we wrote."}</p>
+            <p>The humanoid, the arms, the robot dog and the drone are built from engineering models released under open licences. The people are generic characters moved by recorded human motion; none portrays a real person. The sites, workflows and screen contents are illustrations. The robots shown are not necessarily the ones named in the text, and no maker has endorsed this page. {ownVoice ? "The voice is a computer-made copy of Bhaiya Singh’s own voice, made with permission, reading words we wrote." : "The voice is computer generated, reading words we wrote."} The background music was made in code for this page.</p>
             <h3>Model credits</h3>
             <p>
               People and motion: <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noreferrer">Microsoft Rocketbox</a>, © 2020 Microsoft, MIT.

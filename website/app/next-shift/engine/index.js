@@ -37,7 +37,7 @@ async function loadModels(onProgress) {
 
 const breathe = () => new Promise((resolve) => setTimeout(resolve, 16));
 
-export function createStage(host, { labels, font, reduced = false, onProgress = () => {}, onSplit = () => {}, onInteract = () => {}, onTourStep = () => {} }) {
+export function createStage(host, { labels, font, reduced = false, onProgress = () => {}, onSplit = () => {} }) {
   hooks.font = font; hooks.wake = () => wake();
   const canvas = document.createElement('canvas');
   host.prepend(canvas);
@@ -71,8 +71,8 @@ export function createStage(host, { labels, font, reduced = false, onProgress = 
   for (const pass of [renderPass, ao, bloom, new OutputPass()]) composer.addPass(pass);
 
   let current = null, wanted = null, task = null, mode = 'slide', split = 0.5, inset = 0, shift = 0;
-  let playing = !reduced, touring = false, tourTime = 0, tasks = [];
-  let fly = null, sweep = null, drift = null, held = false, lastFollow = null, quality = 2, best = 2, boxes = [], tall = false;
+  let playing = !reduced, speed = 1;
+  let fly = null, sweep = null, drift = null, lastFollow = null, quality = 2, best = 2, boxes = [], tall = false;
   let raf = 0, last = 0, fresh = true, idle = 0, slow = 0, frames = 0, steady = 0, settle = 0, disposed = false, visible = true;
   const cache = new Map(), offset = V(), world = V();
 
@@ -119,7 +119,7 @@ export function createStage(host, { labels, font, reduced = false, onProgress = 
       if (o.material) [o.material].flat().forEach((m) => { m.map?.dispose(); m.dispose(); });
     });
   }
-  async function show(id, taskKeys, firstTask = null) {
+  async function show(id, firstTask = null) {
     wanted = id;
     const stale = () => disposed || wanted !== id;
     if (!cache.has(id)) {
@@ -141,7 +141,7 @@ export function createStage(host, { labels, font, reduced = false, onProgress = 
     }
     current = cache.get(id); cache.delete(id); cache.set(id, current); // most recent last
     for (const key of [...cache.keys()].slice(0, -(host.clientWidth < 900 ? 2 : 4))) { discard(cache.get(key)); cache.delete(key); }
-    tasks = taskKeys; task = firstTask; tourTime = 0; fly = null;
+    task = firstTask; fly = null;
     resize(); aim(true); fresh = true; settle = 60; onProgress(1); wake();
     return true;
   }
@@ -235,8 +235,8 @@ export function createStage(host, { labels, font, reduced = false, onProgress = 
   function wake() { idle = 0; if (!raf && !disposed && visible) raf = requestAnimationFrame(loop); }
   function frame(dt) {
     if (playing) {
-      if (mode === 'split' || split > 0) current[0].step(dt);
-      if (mode === 'split' || split < 1) current[1].step(dt);
+      if (mode === 'split' || split > 0) current[0].step(dt * speed);
+      if (mode === 'split' || split < 1) current[1].step(dt * speed);
     }
     if (drift !== null) {
       split = Math.abs(drift - split) < 0.002 ? drift : split + (drift - split) * (1 - Math.exp(-dt * 2.6));
@@ -285,15 +285,11 @@ export function createStage(host, { labels, font, reduced = false, onProgress = 
     }
     fresh = false;
     frame(dt);
-    if (touring && !fly && !held) {
-      tourTime += dt;
-      if (tourTime > (task ? 10 : 5)) { tourTime = 0; onTourStep(tasks[tasks.indexOf(task) + 1] ?? null); }
-    }
-    idle = playing || fly || sweep || drift !== null || touring ? 0 : idle + 1;
+    idle = playing || fly || sweep || drift !== null ? 0 : idle + 1;
     if (idle < 90 && !raf) raf = requestAnimationFrame(loop);
   }
   ctl.addEventListener('change', wake);
-  ctl.addEventListener('start', () => { fly = null; onInteract(); });
+  ctl.addEventListener('start', () => { fly = null; });
   canvas.addEventListener('wheel', (e) => {
     if (!e.ctrlKey && !e.metaKey) return;
     e.preventDefault(); fly = null;
@@ -308,18 +304,16 @@ export function createStage(host, { labels, font, reduced = false, onProgress = 
 
   return {
     show,
-    select(key) { task = key; tourTime = 0; aim(); wake(); },
+    select(key) { task = key; aim(); wake(); },
     setSplit(value) { sweep = drift = null; split = clamp(value, 0, 1); wake(); },
     /** The one unprompted move: the divider swings out and back once, to show that it moves. */
     hint() { if (!reduced) sweep = { u: 0 }; wake(); },
     /** Moves the divider there gently; the visitor's own drag ends it. */
     glide(value) { sweep = null; if (reduced) { split = value; onSplit(split); } else drift = value; wake(); },
-    /** Keeps a tour at its current stop; when released `soon`, it moves on after about a second. */
-    setHeld(value, soon) { held = value; if (soon) tourTime = Math.max(tourTime, (task ? 10 : 5) - 1.2); wake(); },
     setMode(value) { if (value !== mode) { mode = value; resize(); aim(false); } },
     setInset(value) { if (value === inset) return; inset = value; if (current) { aim(false); wake(); } },
     setPlaying(value) { playing = value; fresh = true; wake(); },
-    setTouring(value) { touring = value; tourTime = 0; wake(); },
+    setSpeed(value) { speed = value; },
     stats: () => ({ quality, scenes: cache.size, ratio: R.getPixelRatio() }),
     dispose() {
       disposed = true; cancelAnimationFrame(raf);
