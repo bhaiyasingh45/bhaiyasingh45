@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — A voice for The Next Shift
+- Add a spoken narration, with captions, to the introduction, all nine workplaces and all 29 tasks (39 recordings, about 11 minutes, 3.8 MB in total, each loaded only when played). It tells what a person does today, what the robot does, how real it is, and what stays with people (ADR 0029).
+- **Listen** starts it; nothing plays by itself. The divider opens the side being described, and side by side the other half dims. A tour brings the voice with it and waits for each narration to end. Pause, another tab, or scrolling away pauses it.
+- The voice is a copy of the owner's own, made from a sample recording with the open Qwen3-TTS model on the owner's computer (`website/scripts/voiceover/`). The page says so. The recording is not in the repository, and no package, service or key is added to the site. Tests check that every recording matches its words (32 unit tests).
+
 ## 2026-12-26 — The Next Shift opens on the scene
 - Fix links that opened `/next-shift` part-way down, on the task table: Next.js scrolls to a page's own content, and the stage sits above it in the layout. Clicking through from a scrolled page, such as the home teaser, landed 762 px down. The browser test now covers it.
 
