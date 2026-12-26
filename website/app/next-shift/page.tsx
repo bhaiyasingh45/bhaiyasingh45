@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { allTasks, industries, posterPath, readinessLabels, readinessMeaning, tasksByReadiness, type Readiness } from "../lib/next-shift";
+import voices from "../lib/next-shift-voice.json";
 import PageTop from "./PageTop";
 import styles from "./next-shift.module.css";
 import TaskLink from "./TaskLink";
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: "/next-shift", images: [{ url: posterPath("manufacturing", "both"), width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title, description, images: [posterPath("manufacturing", "both")] },
 };
+
+const ownVoice = Object.values(voices).every((clip) => "speaker" in clip && clip.speaker === "owner");
 
 const groups: { value: Readiness; heading: string }[] = [
   { value: "daily", heading: "Machines already do these" },
@@ -72,7 +75,7 @@ export default function NextShiftPage() {
             </dl>
             <p>Claims were checked against their sources on 25 December 2026. Several figures come from the companies that make or use the robots.</p>
             <h3>What is real</h3>
-            <p>The humanoid, the arms, the robot dog and the drone are built from engineering models released under open licences. The people are generic characters moved by recorded human motion; none portrays a real person. The sites, workflows and screen contents are illustrations. The robots shown are not necessarily the ones named in the text, and no maker has endorsed this page.</p>
+            <p>The humanoid, the arms, the robot dog and the drone are built from engineering models released under open licences. The people are generic characters moved by recorded human motion; none portrays a real person. The sites, workflows and screen contents are illustrations. The robots shown are not necessarily the ones named in the text, and no maker has endorsed this page. {ownVoice ? "The voice is a computer-made copy of Bhaiya Singh’s own voice, made with permission, reading words we wrote." : "The voice is computer generated, reading words we wrote."}</p>
             <h3>Model credits</h3>
             <p>
               People and motion: <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noreferrer">Microsoft Rocketbox</a>, © 2020 Microsoft, MIT.
@@ -80,7 +83,7 @@ export default function NextShiftPage() {
               Robot dog Spot: © 2021 Clearpath Robotics, BSD 3-Clause. Drone X2: Skydio, Apache 2.0. These four via{" "}
               <a href="https://github.com/google-deepmind/mujoco_menagerie" target="_blank" rel="noreferrer">MuJoCo Menagerie</a>.
               Factory arm KR 210 L150: ROS-Industrial <a href="https://github.com/ros-industrial/kuka_experimental" target="_blank" rel="noreferrer">kuka_experimental</a> contributors, BSD package under an Apache 2.0 repository.
-              Meshes were simplified and recoloured. 3D drawing: three.js, MIT. <a href="/next-shift/licenses.txt" target="_blank">Full licence texts</a>.
+              Meshes were simplified and recoloured. 3D drawing: three.js, MIT. Voice made with {ownVoice ? <a href="https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base" target="_blank" rel="noreferrer">Qwen3-TTS</a> : <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noreferrer">Kokoro-82M</a>}, Apache 2.0. <a href="/next-shift/licenses.txt" target="_blank">Full licence texts</a>.
             </p>
           </div>
         </section>

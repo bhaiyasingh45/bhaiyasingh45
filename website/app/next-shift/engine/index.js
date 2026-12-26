@@ -72,7 +72,7 @@ export function createStage(host, { labels, font, reduced = false, onProgress = 
 
   let current = null, wanted = null, task = null, mode = 'slide', split = 0.5, inset = 0, shift = 0;
   let playing = !reduced, touring = false, tourTime = 0, tasks = [];
-  let fly = null, sweep = null, lastFollow = null, quality = 2, best = 2, boxes = [], tall = false;
+  let fly = null, sweep = null, drift = null, held = false, lastFollow = null, quality = 2, best = 2, boxes = [], tall = false;
   let raf = 0, last = 0, fresh = true, idle = 0, slow = 0, frames = 0, steady = 0, settle = 0, disposed = false, visible = true;
   const cache = new Map(), offset = V(), world = V();
 
@@ -238,6 +238,11 @@ export function createStage(host, { labels, font, reduced = false, onProgress = 
       if (mode === 'split' || split > 0) current[0].step(dt);
       if (mode === 'split' || split < 1) current[1].step(dt);
     }
+    if (drift !== null) {
+      split = Math.abs(drift - split) < 0.002 ? drift : split + (drift - split) * (1 - Math.exp(-dt * 2.6));
+      onSplit(split);
+      if (split === drift) drift = null;
+    }
     if (sweep) {
       sweep.u = Math.min(1, sweep.u + dt / 3.4);
       split = 0.5 + 0.38 * Math.sin(Math.PI * sweep.u) ** 2; onSplit(split);
@@ -280,11 +285,11 @@ export function createStage(host, { labels, font, reduced = false, onProgress = 
     }
     fresh = false;
     frame(dt);
-    if (touring && !fly) {
+    if (touring && !fly && !held) {
       tourTime += dt;
       if (tourTime > (task ? 10 : 5)) { tourTime = 0; onTourStep(tasks[tasks.indexOf(task) + 1] ?? null); }
     }
-    idle = playing || fly || sweep || touring ? 0 : idle + 1;
+    idle = playing || fly || sweep || drift !== null || touring ? 0 : idle + 1;
     if (idle < 90 && !raf) raf = requestAnimationFrame(loop);
   }
   ctl.addEventListener('change', wake);
@@ -304,9 +309,13 @@ export function createStage(host, { labels, font, reduced = false, onProgress = 
   return {
     show,
     select(key) { task = key; tourTime = 0; aim(); wake(); },
-    setSplit(value) { sweep = null; split = clamp(value, 0, 1); wake(); },
+    setSplit(value) { sweep = drift = null; split = clamp(value, 0, 1); wake(); },
     /** The one unprompted move: the divider swings out and back once, to show that it moves. */
     hint() { if (!reduced) sweep = { u: 0 }; wake(); },
+    /** Moves the divider there gently; the visitor's own drag ends it. */
+    glide(value) { sweep = null; if (reduced) { split = value; onSplit(split); } else drift = value; wake(); },
+    /** Keeps a tour at its current stop; when released `soon`, it moves on after about a second. */
+    setHeld(value, soon) { held = value; if (soon) tourTime = Math.max(tourTime, (task ? 10 : 5) - 1.2); wake(); },
     setMode(value) { if (value !== mode) { mode = value; resize(); aim(false); } },
     setInset(value) { if (value === inset) return; inset = value; if (current) { aim(false); wake(); } },
     setPlaying(value) { playing = value; fresh = true; wake(); },

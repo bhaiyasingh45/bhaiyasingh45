@@ -16,6 +16,8 @@ export type StageHandle = {
   select(task: string | null): void;
   setSplit(fraction: number): void;
   hint(): void;
+  glide(fraction: number): void;
+  setHeld(held: boolean, soon?: boolean): void;
   setMode(mode: "slide" | "split"): void;
   setInset(pixels: number): void;
   setPlaying(playing: boolean): void;

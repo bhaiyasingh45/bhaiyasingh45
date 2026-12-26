@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/next-shift/robots.json", headers: cache },
       { source: "/next-shift/people/:file*", headers: cache },
+      { source: "/next-shift/voice/:file*", headers: cache },
     ];
   },
 };

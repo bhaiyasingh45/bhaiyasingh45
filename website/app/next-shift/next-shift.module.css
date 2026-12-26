@@ -90,8 +90,26 @@
 .menu a, .menu button { display: flex; align-items: center; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 8px; text-align: left; }
 .menu [aria-current], .menu [aria-pressed="true"] { background: var(--ink-strong); color: var(--surface); }
 .controls { margin-left: auto; }
+.controls .listen { display: flex; align-items: center; gap: 9px; background: var(--ink-strong); color: var(--surface); }
+.controls .listen:hover { background: var(--accent-text); color: var(--surface); }
 .controls button { padding: 0 15px; }
-.controls button[aria-pressed="true"], .controls button[aria-expanded="true"] { color: var(--accent-text); }
+.controls button[aria-pressed="true"]:not(.listen), .controls button[aria-expanded="true"] { color: var(--accent-text); }
+
+@media (min-width: 900px) and (max-width: 1120px) {
+  .bar > .picker { flex: 0 1 auto; min-width: 0; }
+  .bar > .picker .pick { min-width: 0; }
+  .pick span { overflow: hidden; text-overflow: ellipsis; }
+  .controls button { padding: 0 11px; }
+}
+
+/* One spoken line at a time, outside the measured height so that the camera does not move. */
+.dock .caption { position: absolute; bottom: calc(100% + 12px); left: 50%; width: max-content; max-width: min(660px, 100%); margin: 0; padding: 9px 16px; border-radius: 10px; background: #0b1220; color: #fff; font-size: 17px; font-weight: 500; line-height: 1.45; text-align: center; text-wrap: balance; pointer-events: none; transform: translateX(-50%); }
+.dock .caption[data-empty="true"] { visibility: hidden; }
+/* Side by side, the shift that is not being described steps back. */
+.quiet { position: absolute; top: 0; bottom: 0; z-index: 1; width: 50%; background: #0b1220; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+.quietDay { left: 0; }
+.quietNext { right: 0; }
+.stage[data-mode="split"][data-who="next"] .quietDay, .stage[data-mode="split"][data-who="day"] .quietNext { opacity: .42; }
 
 /* Closed until asked for, so the first view is all scene. */
 .dock .compare { display: none; }
@@ -174,15 +192,19 @@
   .corner { top: auto; right: 12px; bottom: 12px; }
   .fill, .controls .detailsToggle { display: none; }
   /* Nothing is covered here: the controls and the words follow the scene. */
-  .dock { position: relative; bottom: auto; display: flex; flex-direction: column-reverse; width: auto; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .dock { position: relative; bottom: auto; display: flex; flex-direction: column; width: auto; border-bottom: 1px solid var(--line); background: var(--surface); }
   .dock .compare, .dock[data-details="true"] .compare { display: grid; margin: 0; border-radius: 0; box-shadow: none; }
+  .dock .caption { position: static; order: -1; display: grid; place-items: center; width: auto; max-width: none; min-height: 92px; border-radius: 0; transform: none; }
+  .dock .caption[data-empty="true"] { visibility: visible; }
+  .dock .compare { order: 1; }
   .dock .bar { flex-wrap: wrap; padding: 14px 20px 0; }
   .places, .bar > .picker, .controls { flex: 1 1 260px; border: 1px solid var(--line-strong); box-shadow: none; }
   .places .picker { flex: 1; }
   .places .pick { width: 100%; }
   .menu a, .menu button { min-height: 44px; }
   .controls { margin: 0; }
-  .controls button { flex: 1; }
+  .controls button { flex: 1 1 auto; padding: 0 8px; }
+  .controls .listen { justify-content: center; gap: 7px; }
   .compare { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px 20px 24px; font-size: 16px; }
   .evidence { font-size: 15px; }
   .teaser { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -193,8 +215,11 @@
   .stage[data-mode="split"] .divider::before { display: none; }
   .stage[data-mode="split"] .tagDay { right: auto; left: 12px; }
   .stage[data-mode="split"] .tagNext { top: calc(50% + 14px); left: 12px; }
+  .quiet { width: 100%; }
+  .quietDay { bottom: 50%; }
+  .quietNext { top: 50%; }
   .groupHead, .method, .task, .task dl { grid-template-columns: minmax(0, 1fr); }
   .ledger li { grid-template-columns: minmax(0, 1fr); }
   .lead { padding-top: 48px; }
 }
-@media (prefers-reduced-motion: reduce) { .canvas, .grip { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .canvas, .grip, .quiet { transition: none; } }
