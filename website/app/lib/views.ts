@@ -1,6 +1,6 @@
 import { createHash, createHmac } from "node:crypto";
 import { localArticles } from "./articles";
-import { redis, redisSettings } from "./engagement";
+import { redis, redisSettings, usesMemoryStore } from "./engagement";
 import { getPosts } from "./feed";
 import { industries, industryPath } from "./next-shift";
 import { links, navigation } from "./site";
@@ -18,16 +18,17 @@ export const viewKeys = {
 
 export const dedupeSeconds = 30 * 60;
 
-export const trackedPaths: ReadonlySet<string> = new Set([
-  ...navigation.map((item) => item.href),
-  ...industries.map((item) => industryPath(item.slug)),
-  ...localArticles.map((a) => a.url),
+/** Every page that is counted and can be liked, with the title the owner dashboard shows. */
+export const trackedPages: ReadonlyMap<string, string> = new Map<string, string>([
+  ...navigation.map((item): [string, string] => [item.href, item.label]),
+  ...industries.map((item): [string, string] => [industryPath(item.slug), `Next Shift: ${item.name}`]),
+  ...localArticles.map((a): [string, string] => [a.url, a.title]),
 ]);
 
 export function normalizePath(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 200) return null;
   const path = value.length > 1 ? value.replace(/\/+$/, "") : value;
-  return trackedPaths.has(path) ? path : null;
+  return trackedPages.has(path) ? path : null;
 }
 
 const OPEN_ID = /^medium:[0-9a-f]{6,20}$/;
@@ -36,11 +37,6 @@ export const isOpenId = (value: unknown): value is string => typeof value === "s
 const AUTOMATED = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|curl|wget|python-requests|httpclient|axios|node-fetch|go-http/i;
 /** Crawlers, link previews, monitors and headless browsers are answered but never counted. */
 export const isAutomated = (userAgent: string | null) => !userAgent || AUTOMATED.test(userAgent);
-
-/** Only `next dev` without Redis uses memory, so the counters can be reviewed locally. */
-export function usesMemoryStore() {
-  return process.env.NODE_ENV === "development" && !redisSettings().configured;
-}
 
 /** Medium posts in the current feed are the only accepted outbound "open" targets. */
 export async function knownOpenIds(): Promise<Set<string>> {

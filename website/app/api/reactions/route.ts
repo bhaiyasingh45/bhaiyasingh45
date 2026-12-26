@@ -1,43 +1,47 @@
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
-import { counts, countKey, errorResponse, findArticle, json, limit, reactionNames, reactionScript, readSubmission, redis, RequestError, visitorCookie, visitorMaxAge, voteKey } from "../../lib/engagement";
+import { errorResponse, json, limit, readSubmission, RequestError, usesMemoryStore, visitorCookie, visitorMaxAge } from "../../lib/engagement";
+import { accepts, readReactions, readSelection, saveReaction } from "../../lib/reactions";
+import { normalizePath } from "../../lib/views";
 
 export const runtime = "nodejs";
 
-async function visitor() {
-  const jar = await cookies();
-  const existing = jar.get(visitorCookie)?.value;
-  if (existing && /^[a-f0-9-]{36}$/.test(existing)) return existing;
+async function knownVisitor() {
+  const id = (await cookies()).get(visitorCookie)?.value;
+  return id && /^[a-f0-9-]{36}$/.test(id) ? id : null;
+}
+
+/** Only a saved reaction needs the cookie, so only a click sets it. Reading a page never does. */
+async function newVisitor() {
   const id = randomUUID();
-  jar.set(visitorCookie, id, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: visitorMaxAge });
+  (await cookies()).set(visitorCookie, id, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: visitorMaxAge });
   return id;
+}
+
+function page(value: unknown) {
+  const path = normalizePath(value);
+  if (!path) throw new RequestError("Page not found.", 404);
+  return path;
 }
 
 export async function GET(request: Request) {
   try {
-    const slug = new URL(request.url).searchParams.get("article");
-    if (!findArticle(slug)) throw new RequestError("Article not found.", 404);
-    await limit(request, "reaction-read", 120, 60, true);
-    const id = await visitor();
-    const [values, selection] = await Promise.all([
-      redis<(string | null)[]>(["HMGET", countKey(slug!), ...reactionNames]),
-      redis<string | null>(["GET", voteKey(slug!, id)]),
-    ]);
-    return json({ counts: counts(values), selection });
+    const path = page(new URL(request.url).searchParams.get("path"));
+    await limit(request, "reaction-read", 120, 60, !usesMemoryStore());
+    const visitor = await knownVisitor();
+    const [counts, selection] = await Promise.all([readReactions(path), visitor ? readSelection(path, visitor) : null]);
+    return json({ counts, selection });
   } catch (error) { return errorResponse(error); }
 }
 
 export async function POST(request: Request) {
   try {
     const body = await readSubmission(request);
-    if (!findArticle(body.article)) throw new RequestError("Article not found.", 404);
-    if (body.reaction !== null && !reactionNames.includes(body.reaction as typeof reactionNames[number])) {
-      throw new RequestError("Please choose a valid reaction.");
-    }
-    await limit(request, "reaction-write", 30, 60, true);
-    const slug = body.article as string;
-    const id = await visitor();
-    const result = await redis<string[]>(["EVAL", reactionScript, 2, countKey(slug), voteKey(slug, id), body.reaction as string || "", visitorMaxAge]);
-    return json({ counts: counts(result), selection: body.reaction });
+    const path = page(body.path);
+    const { reaction } = body;
+    if (reaction !== null && !accepts(path, reaction)) throw new RequestError("Please choose a valid reaction.");
+    await limit(request, "reaction-write", 30, 60, !usesMemoryStore());
+    const visitor = await knownVisitor() ?? await newVisitor();
+    return json({ counts: await saveReaction(path, visitor, reaction), selection: reaction });
   } catch (error) { return errorResponse(error); }
 }

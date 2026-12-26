@@ -1,16 +1,9 @@
 import { createHmac } from "node:crypto";
-import { localArticles } from "./articles";
 
-export const reactionNames = ["helpful", "clarify"] as const;
-export type Reaction = typeof reactionNames[number];
 export const messageKinds = { question: "Question", collaboration: "Collaboration", project: "Project enquiry" } as const;
 export type MessageKind = keyof typeof messageKinds;
 export const visitorCookie = "bs-reader";
 export const visitorMaxAge = 180 * 24 * 60 * 60;
-
-export function findArticle(slug: unknown) {
-  return typeof slug === "string" ? localArticles.find((a) => a.url === `/writing/${slug}`) : undefined;
-}
 
 export class RequestError extends Error {
   constructor(message: string, public status = 400) { super(message); }
@@ -70,6 +63,11 @@ export function redisSettings() {
   return { url, token, configured: !!(url || token) };
 }
 
+/** Only `next dev` without Redis uses memory, so counters and likes can be reviewed locally. */
+export function usesMemoryStore() {
+  return process.env.NODE_ENV === "development" && !redisSettings().configured;
+}
+
 export async function redis<T>(command: (string | number)[]): Promise<T> {
   const { url, token } = redisSettings();
   if (!url || !token) throw new RequestError("Reactions are temporarily unavailable. Please try again later.", 503);
@@ -113,25 +111,4 @@ export async function limit(request: Request, scope: string, max: number, second
     count = entry.count;
   }
   if (count > max) throw new RequestError("Too many requests. Please try again in a few minutes.", 429);
-}
-
-// Atomic updates make retries and switching reactions consistent. Counts are
-// lifetime totals; a browser vote expires after 180 days.
-export const reactionScript = `
-local old = redis.call('GET', KEYS[2])
-local new = ARGV[1]
-if old ~= new then
-  if old then redis.call('HINCRBY', KEYS[1], old, -1) end
-  if new ~= '' then
-    redis.call('HINCRBY', KEYS[1], new, 1)
-    redis.call('SET', KEYS[2], new, 'EX', ARGV[2])
-  else redis.call('DEL', KEYS[2]) end
-end
-return {redis.call('HGET', KEYS[1], 'helpful') or '0', redis.call('HGET', KEYS[1], 'clarify') or '0'}
-`;
-
-export function countKey(slug: string) { return `engagement:article:${slug}:counts`; }
-export function voteKey(slug: string, visitor: string) { return `engagement:article:${slug}:reader:${visitor}`; }
-export function counts(values: (string | null)[]) {
-  return { helpful: Number(values[0] || 0), clarify: Number(values[1] || 0) };
 }
