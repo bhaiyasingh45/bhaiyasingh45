@@ -33,7 +33,7 @@ const split = (page) => page.getByRole("slider").getAttribute("aria-valuenow").t
 
 try {
   for (let i = 0; i < 100; i++) { try { if ((await fetch(base)).ok) break; } catch { /* starting */ } await new Promise((done) => setTimeout(done, 100)); }
-  browser = await chromium.launch({ headless: true, executablePath: process.env.TEST_CHROME_EXECUTABLE, args: ["--use-angle=metal", "--ignore-gpu-blocklist"] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.TEST_CHROME_EXECUTABLE, args: ["--use-angle=metal", "--ignore-gpu-blocklist", "--autoplay-policy=document-user-activation-required"] });
 
   const desktop = async () => {
     const { context, page, errors, requests } = await open({ viewport: { width: 1440, height: 900 } }, () => {
@@ -93,23 +93,27 @@ try {
     await page.getByRole("link", { name: "Next: Retail" }).click(); await page.waitForURL(/\/retail$/); await atTop("the next-industry link");
     await page.getByRole("link", { name: "All nine workplaces" }).click(); await page.waitForURL(`${base}/next-shift`); await atTop("the all-workplaces link");
 
-    // The voice never starts by itself; then captions, divider and pause follow it.
-    await page.goto(`${base}/next-shift/farming`); await ready(page); await page.waitForTimeout(500);
-    assert.ok(!requests.some((url) => url.includes("/voice/")), "no sound before a visitor asks");
-    const sound = () => page.evaluate(() => { const [node] = window.testAudio; return { paused: node.paused, time: node.currentTime, src: node.src }; });
-    await page.getByRole("button", { name: "Listen" }).click();
+    // The voice starts by itself after a click on this site; captions, divider and pause follow it.
+    await page.goto(`${base}/projects`); await page.locator('.main-nav a[href="/next-shift"]').click(); await page.waitForURL(`${base}/next-shift`);
+    const sound = () => page.evaluate(() => { const node = window.testAudio.at(-1); return { paused: node.paused, time: node.currentTime, src: node.src }; });
+    await page.waitForFunction(() => window.testAudio.at(-1)?.currentTime > 0.3, null, { timeout: 8000 });
+    await ready(page);
+    await page.getByRole("link", { name: "Next workplace: Warehouse" }).click(); await page.getByText("In a warehouse, people walk the aisles").waitFor({ timeout: 8000 });
+    await place.click(); await places.getByRole("link", { name: "Farming", exact: true }).click(); await ready(page);
     await page.getByText("On a farm, a farmer drives every pass").waitFor({ timeout: 8000 });
     await page.waitForFunction(() => Number(document.querySelector("#stage [role=slider]").getAttribute("aria-valuenow")) >= 68, null, { timeout: 6000 });
     await page.getByRole("button", { name: "Pause" }).click(); assert.ok((await sound()).paused);
-    await page.getByRole("button", { name: "Play", exact: true }).click(); await page.waitForFunction(() => !window.testAudio[0].paused);
+    await page.getByRole("button", { name: "Play", exact: true }).click(); await page.waitForFunction(() => !window.testAudio.at(-1).paused);
     await page.getByRole("button", { name: /^Task:/ }).click(); await page.getByRole("button", { name: "Till the soil", exact: true }).last().click();
     await page.getByText("The farmer sits in this seat").waitFor({ timeout: 8000 }); assert.match((await sound()).src, /farming-tractor\.mp3/);
     // A tour waits for the end of the words, then moves on.
     await page.getByRole("button", { name: "Play tour" }).click(); await page.waitForTimeout(1500);
     assert.match((await sound()).src, /farming-tractor/);
-    await page.evaluate(() => { const [node] = window.testAudio; node.currentTime = node.duration - 0.3; });
+    await page.evaluate(() => { const node = window.testAudio.at(-1); node.currentTime = node.duration - 0.3; });
     await page.getByText("A worker walks the rows with a tank").waitFor({ timeout: 8000 });
-    await page.getByRole("button", { name: "Stop voice" }).click(); assert.ok((await sound()).paused);
+    await page.getByRole("button", { name: "Turn the voice off" }).click(); assert.ok((await sound()).paused);
+    await page.getByRole("link", { name: /^Next workplace/ }).click(); await ready(page); await page.waitForTimeout(400);
+    assert.ok((await sound()).paused, "the voice stays off once turned off");
 
     // Leaving frees the renderer; coming back starts a new one.
     await page.locator('.main-nav a[href="/projects"]').click(); await page.waitForURL(`${base}/projects`);
@@ -138,6 +142,23 @@ try {
     assert.deepEqual(errors, []);
     await context.close(); console.log("PASS phone: stills first, 3D on request, no sideways scroll");
   };
+  const firstVisit = async () => {
+    // Arriving from another site: the browser holds the sound back until the first click.
+    const { context, page, errors } = await open({ viewport: { width: 1440, height: 900 } }, () => {
+      const Original = window.Audio; window.testAudio = [];
+      window.Audio = function (...rest) { const node = new Original(...rest); window.testAudio.push(node); return node; };
+    });
+    await page.goto(`${base}/next-shift`);
+    await page.waitForTimeout(2500); // Playwright's own queries count as a visitor's action, so let the page try first
+    await page.getByText("Click or tap anywhere to hear the voice").waitFor({ timeout: 8000 });
+    await page.getByText("Look around almost any workplace").waitFor({ timeout: 8000 });
+    assert.equal(await page.evaluate(() => window.testAudio[0].paused), true);
+    await ready(page); await page.waitForTimeout(1500);
+    await page.mouse.click(720, 300);
+    await page.waitForFunction(() => { const [node] = window.testAudio; return !node.paused && node.currentTime > 0 && node.currentTime < 3; }, null, { timeout: 5000 });
+    assert.equal(await page.getByText("Click or tap anywhere to hear the voice").count(), 0);
+    assert.deepEqual(errors, []); await context.close(); console.log("PASS first visit: captions start, first click brings the voice from its beginning");
+  };
   const fallbacks = async () => {
     const none = await open({ viewport: { width: 1280, height: 800 } }, () => {
       const original = HTMLCanvasElement.prototype.getContext;
@@ -158,7 +179,7 @@ try {
     assert.equal(await plain.page.getByRole("heading", { level: 3 }).filter({ hasText: "Lay blocks" }).count(), 1);
     await plain.context.close(); console.log("PASS no JavaScript: full task index");
   };
-  await desktop(); await phone(); await fallbacks();
+  await desktop(); await firstVisit(); await phone(); await fallbacks();
 } finally {
   await browser?.close(); server.kill("SIGTERM"); if (server.exitCode === null) await once(server, "exit");
 }
