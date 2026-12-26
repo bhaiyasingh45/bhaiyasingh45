@@ -26,7 +26,7 @@ Home, About, Projects, Certifications (badge cards with an issuer filter), YouTu
 
 ### The Next Shift (ADR 0028)
 
-`/next-shift` and `/next-shift/<industry>` show nine workplaces in 3D, each drawn twice: people on the day shift, robots on the next one. The stage (`app/next-shift/Stage.tsx`) sits in the route layout, so changing industry keeps the loaded models. A divider wipes between the shifts; one open task switches to side by side. The controls (`Picker.tsx` lists for workplace and task, Details, tour, pause) are one slim row over the scene, and a corner button opens full screen.
+`/next-shift` and `/next-shift/<industry>` show nine workplaces in 3D, each drawn twice: people on the day shift, robots on the next one. The stage (`app/next-shift/Stage.tsx`) sits in the route layout, so changing industry keeps the loaded models. A divider wipes between the shifts; one open task switches to side by side. The controls (`Picker.tsx` lists for workplace and task, Details, tour, pause) are one slim row over the scene, and a corner button opens full screen. Every page in this route starts with `PageTop`, so links land on the scene and not on the text below it.
 
 - **Content**: `app/lib/next-shift.ts`. Each task has a readiness label and sources; check a claim against its source before editing it (`../docs/next-shift-sources.md`). Task keys must match the `spots` in `engine/scenes-*.js`.
 - **Engine**: `app/next-shift/engine/`. `index.js` renders, `lighting.js` sets the mood, `scenes-*.js` hold the supplied workplaces. It loads only in the browser, through a dynamic import.

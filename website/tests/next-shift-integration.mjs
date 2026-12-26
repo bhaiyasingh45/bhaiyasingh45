@@ -81,6 +81,15 @@ try {
     await page.getByRole("button", { name: "Task: Carry totes" }).waitFor();
     await page.waitForFunction(() => window.scrollY < 80, null, { timeout: 5000 });
 
+    // Links from far down another page must land on the scene, not on the text below it.
+    const atTop = async (from) => { await ready(page); await page.waitForTimeout(1200); const y = await page.evaluate(() => scrollY); assert.ok(y <= 1, `${from} landed ${y} px down`); }; // after the smooth scroll
+    await page.goto(base); const teaser = page.getByRole("link", { name: "Explore the 3D workplaces" });
+    await teaser.scrollIntoViewIfNeeded(); assert.ok(await page.evaluate(() => scrollY > 300));
+    await teaser.click(); await page.waitForURL(`${base}/next-shift`); await atTop("the home teaser");
+    await page.goto(`${base}/next-shift/banking`); await ready(page);
+    await page.getByRole("link", { name: "Next: Retail" }).click(); await page.waitForURL(/\/retail$/); await atTop("the next-industry link");
+    await page.getByRole("link", { name: "All nine workplaces" }).click(); await page.waitForURL(`${base}/next-shift`); await atTop("the all-workplaces link");
+
     // Leaving frees the renderer; coming back starts a new one.
     await page.locator('.main-nav a[href="/projects"]').click(); await page.waitForURL(`${base}/projects`);
     assert.equal(await page.locator("#stage").count(), 0);
@@ -88,7 +97,7 @@ try {
     assert.equal(await page.locator("#stage canvas").count(), 1);
     assert.deepEqual(errors, []);
     assert.deepEqual(requests.filter((url) => /^https?:/.test(url) && !url.startsWith(base)), [], "no third-party requests");
-    await context.close(); console.log("PASS desktop: divider, fast switching, pickers, details, full screen, deep links, index links, leave and return, no third-party requests");
+    await context.close(); console.log("PASS desktop: divider, fast switching, pickers, details, full screen, deep links, index links, landing on the scene, leave and return, no third-party requests");
   };
   const phone = async () => {
     const { context, page, errors, requests } = await open({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });

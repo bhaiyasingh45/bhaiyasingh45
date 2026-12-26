@@ -45,6 +45,8 @@ Review of the supplied page, measured in headless Chrome at 1440×900:
 
 ## Consequences
 - New dependency `three@0.170.0`; `npm audit` reports nothing for it.
+- Next.js scrolls to a new page's own content after a link, which is below the layout's stage: visitors landed 762 px down, on
+  the table (fixed 2026-12-26). Every page in this route therefore starts with `PageTop`. Keep it when adding a page.
 - About 15 MB of models and 4.6 MB of stills in `public/next-shift/`, cached for a week. Rename a model file if its content changes.
 - Licence texts ship at `/next-shift/licenses.txt` and must stay with the models. No maker endorses the page.
 - Quality steps down on slow devices (ambient occlusion first, then glow and resolution) and tries once to recover when frames

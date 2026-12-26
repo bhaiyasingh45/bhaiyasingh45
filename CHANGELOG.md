@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26 — The Next Shift opens on the scene
+- Fix links that opened `/next-shift` part-way down, on the task table: Next.js scrolls to a page's own content, and the stage sits above it in the layout. Clicking through from a scrolled page, such as the home teaser, landed 762 px down. The browser test now covers it.
+
 ## 2026-12-25 — The Next Shift
 - Add `/next-shift`: nine workplaces in 3D, each shown twice, with people on the day shift and robots on the next one. A draggable divider wipes between them; opening one task shows both workers side by side. Nine industry pages, an index of all 29 tasks (12 in daily use, 13 at early sites, 4 our projection), a guided tour, and links to single tasks (ADR 0028).
 - Rebuild the renderer of the supplied page: day and evening lighting, real rooms and skies, glow, capped resolution, and no crash when switching industry quickly. The page wheel scrolls normally; Ctrl/⌘ + wheel zooms.
