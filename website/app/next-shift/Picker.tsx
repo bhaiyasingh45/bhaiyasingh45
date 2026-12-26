@@ -7,6 +7,7 @@ import styles from "./next-shift.module.css";
 export default function Picker({ label, value, children }: { label: string; value: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [below, setBelow] = useState(false);
+  const [room, setRoom] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const id = useId();
@@ -21,7 +22,9 @@ export default function Picker({ label, value, children }: { label: string; valu
   function toggle() {
     // The longest list is about 410 px tall and the sticky header takes another 69.
     const { top, bottom } = button.current!.getBoundingClientRect();
-    setBelow(top < 490 && window.innerHeight - bottom > top - 69);
+    const over = top - 69, under = window.innerHeight - bottom, opensBelow = top < 490 && under > over;
+    setBelow(opensBelow);
+    setRoom(Math.max(160, (opensBelow ? under : over) - 16)); // a longer list scrolls
     setOpen(!open);
   }
   function close() { setOpen(false); button.current?.focus({ preventScroll: true }); }
@@ -37,7 +40,7 @@ export default function Picker({ label, value, children }: { label: string; valu
         <span>{value}</span>
         <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m1 1.5 5 5 5-5" /></svg>
       </button>
-      <div className={styles.menu} id={id} data-below={below} hidden={!open} onClick={(event) => { if ((event.target as Element).closest("a, button")) close(); }}>{children}</div>
+      <div className={styles.menu} id={id} data-below={below} hidden={!open} style={{ maxHeight: room }} onClick={(event) => { if ((event.target as Element).closest("a, button")) close(); }}>{children}</div>
     </div>
   );
 }
