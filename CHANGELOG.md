@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — Likes and views on every page
+- Every page now shows its own view count and a Like button above the footer. The Next Shift also shows both in the control row under the scene. The site totals stay in the footer (ADR 0030).
+- On articles, "Helpful" is now "Like"; votes saved earlier count as likes. "Needs clarification" stays as a second choice.
+- Opening a page no longer sets the `bs-reader` cookie; only choosing a reaction does.
+- The owner dashboard lists every page with its views and likes in one table. `/api/reactions` takes `path` instead of `article`.
+- Tests: 34 unit tests; the Redis and browser tests cover likes, earlier votes, a failed save and the bar on every page. No package added; `npm audit`: 1 low (the existing dev-only `minimatch`).
+
 ## 2026-12-26 — The voice starts by itself
 - The narration on `/next-shift` starts on landing; the Listen button is gone. Browsers block sound before the first click or tap on a site, so for visitors arriving from elsewhere the captions and scene start silently, and their first click, tap or key press starts the voice from the beginning.
 - A small speaker button turns the voice off, and it stays off for the visit. The voice begins over the still images instead of waiting for the 3D scene.

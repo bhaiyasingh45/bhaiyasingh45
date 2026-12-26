@@ -1,6 +1,6 @@
-# Visitor engagement setup — reactions and view counters
+# Visitor engagement setup — likes and view counters
 
-The current release includes Helpful / Needs clarification reactions on native articles, anonymous eye-icon view counters (ADR 0021), an owner dashboard and verified project listings. The user chose to hide questions and messaging for now. There is no active website inbox or email delivery. Contact offers LinkedIn, GitHub, YouTube, Hugging Face and Medium links.
+The current release includes a Like and a view count on every page (ADR 0030), "Needs clarification" on native articles, anonymous eye-icon view counters (ADR 0021), an owner dashboard and verified project listings. The user chose to hide questions and messaging for now. There is no active website inbox or email delivery. Contact offers LinkedIn, GitHub, YouTube, Hugging Face and Medium links.
 
 ## Vercel configuration
 
@@ -18,11 +18,11 @@ Set variables for the intended Vercel environment. Use separate databases for pr
 
 ## Visitor and owner experience
 
-Readers can select Helpful or Needs clarification, switch reactions or select again to remove one. Both choices only record a reaction; no question form opens. Reaction updates are atomic. A first-party HttpOnly cookie and per-article preference last up to 180 days; production cookies are Secure and SameSite=Lax. Totals are lifetime reactions, not verified unique readers, and cookie deletion/devices/expiry can allow another reaction. No identities or messages are stored.
+Visitors can like any page and select again to remove the like. Articles also offer Needs clarification; a browser holds one of the two. Both only record a reaction; no question form opens. Reaction updates are atomic. Opening a page sets no cookie. The first reaction sets a first-party HttpOnly cookie; it and the preference for that page last up to 180 days; production cookies are Secure and SameSite=Lax. Totals are lifetime reactions, not verified unique readers, and cookie deletion/devices/expiry can allow another reaction. No identities or messages are stored.
 
-Open `/engagement` and enter the owner token for the owner dashboard: page views, approximate visitors, daily views for the last 30 days, views per page, Medium opens and saved article reactions. The field clears after each request and does not persist in browser storage. The API independently requires the token. The page is noindex, absent from navigation/sitemap and not counted. View analytics load separately from reactions, so a view-storage failure cannot hide reaction totals. Vercel Analytics stays installed as a separate dashboard; its production enablement has not been verified.
+Open `/engagement` and enter the owner token for the owner dashboard: page views, approximate visitors, daily views for the last 30 days, Medium opens, and one table with the views, likes and clarification requests of every page. The field clears after each request and does not persist in browser storage. The API independently requires the token. The page is noindex, absent from navigation/sitemap and not counted. View analytics load separately from reactions, so a view-storage failure cannot hide reaction totals. Vercel Analytics stays installed as a separate dashboard; its production enablement has not been verified.
 
-Reactions appear only on registered native articles, not Medium or the blog index. Article prose remains server rendered. Missing/incomplete Redis configuration produces an unavailable state, not invented counts. Shared IP-based limits apply to reads (120/minute) and writes (30/minute). Origin validation uses incoming HTTP Host and the URL scheme, retaining cross-origin rejection (ADR 0010).
+Likes appear on every page in `trackedPages`, not on Medium posts. Articles use `engagement:article:<slug>:counts` and `:reader:<id>`, other pages `engagement:page:<path>:…`; a like is stored as `helpful`, its earlier name. Article prose remains server rendered. Missing/incomplete Redis configuration hides the Like button instead of inventing counts; only `next dev` without Redis keeps likes in memory. Shared IP-based limits apply to reads (120/minute) and writes (30/minute). Origin validation uses incoming HTTP Host and the URL scheme, retaining cross-origin rejection (ADR 0010).
 
 ## View counters
 
