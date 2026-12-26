@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import LikeButton from "../components/LikeButton";
+import ViewCount from "../components/ViewCount";
 import { findIndustry, industries, industryPath, sceneId } from "../lib/next-shift";
 import type { StageHandle } from "./engine";
 import { ReadinessBadge, SourceLinks } from "./Evidence";
@@ -32,6 +34,7 @@ function startsAlone() {
 export default function Stage() {
   const params = useParams<{ industry?: string }>();
   const router = useRouter();
+  const pathname = usePathname();
   const onHub = !params.industry;
   const industry = findIndustry(params.industry) ?? industries[0];
   const { slug } = industry;
@@ -287,6 +290,10 @@ export default function Stage() {
             <button type="button" aria-pressed={!task} onClick={() => choose(null)}>All tasks</button>
             {industry.tasks.map((t) => <button type="button" key={t.key} aria-pressed={t.key === task?.key} onClick={() => choose(t.key)}>{t.title}</button>)}
           </Picker>
+          <div className={styles.reactions}>
+            <ViewCount path={pathname} className={styles.views} />
+            <LikeButton path={pathname} className={styles.like} />
+          </div>
           <div className={styles.controls}>
             <button type="button" className={styles.sound} data-sound="" aria-label={voice && !blocked ? "Turn the voice off" : "Turn the voice on"} title={voice && !blocked ? "Turn the voice off" : "Turn the voice on"} onClick={() => speak(!voice || blocked)}>
               <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={voice && !blocked ? "M1 5.5v5h3l4 3.5V2L4 5.5zM11.5 5.5a3.5 3.5 0 0 1 0 5M14 3a7 7 0 0 1 0 10" : "M1 5.5v5h3l4 3.5V2L4 5.5zM12 5.5l5 5M17 5.5l-5 5"} /></svg>
