@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — The Next Shift plays like a video
+- Fix the voice going silent after "Here are three jobs": each recording stopped at its end unless "Play tour" was pressed. The introduction now continues into every task, and the end says "finished" with **Watch again** and **Next** (ADR 0031). The main page continues into Manufacturing.
+- Add a timeline with one part per task: click, drag or use the arrow keys to move. Add the time, five speeds (0.75× to 2×, voice and scene together) and soft original background music with its own switch. "Play tour" is gone, because the story now always continues.
+- The speaker button turns off all sound while captions and scenes go on. If a recording does not load, its words still appear and the story moves on.
+- Fix the home page emptying in browsers without `IntersectionObserver`; it also made the navigation test fail now and then.
+- Tests: 35 unit tests; the browser test plays a whole workplace and covers the timeline, speed, music and a missing recording. No package added.
+
 ## 2026-12-26 — Likes and views on every page
 - Every page now shows its own view count and a Like button above the footer. The Next Shift also shows both in the control row under the scene. The site totals stay in the footer (ADR 0030).
 - On articles, "Helpful" is now "Like"; votes saved earlier count as likes. "Needs clarification" stays as a second choice.
