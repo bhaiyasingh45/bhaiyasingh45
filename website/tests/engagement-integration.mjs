@@ -104,43 +104,56 @@ try {
   let ready = false;
   for (let i = 0; i < 100; i++) {
     if (child.exitCode !== null) throw new Error('Local Next server exited before tests');
-    try { ready = (await fetch(`${base}/api/reactions?article=not-an-article`)).status === 404; } catch { /* still starting */ }
+    try { ready = (await fetch(`${base}/api/reactions?path=/not-a-page`)).status === 404; } catch { /* still starting */ }
     if (ready) break;
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
   assert.ok(ready, 'Local Next server did not start');
-  const read = async (cookie) => {
-    const response = await fetch(`${base}/api/reactions?article=${slug}`, { headers: cookie ? { cookie } : {} });
+  const read = async (cookie, page = `/writing/${slug}`) => {
+    const response = await fetch(`${base}/api/reactions?path=${page}`, { headers: cookie ? { cookie } : {} });
     assert.equal(response.status, 200);
-    return { body: await response.json(), cookie: response.headers.get('set-cookie')?.split(';')[0] || cookie };
-  };
-  const vote = async (cookie, reaction) => {
-    const response = await fetch(`${base}/api/reactions`, { method: 'POST', headers: { origin: base, cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ article: slug, reaction }) });
-    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('set-cookie'), null, 'reading a page sets no cookie');
     return response.json();
   };
-  const first = await read();
-  assert.deepEqual(first.body, { counts: { helpful: 0, clarify: 0 }, selection: null });
-  assert.ok(first.cookie);
-  assert.deepEqual((await vote(first.cookie, 'helpful')).counts, { helpful: 1, clarify: 0 });
-  assert.deepEqual((await vote(first.cookie, 'helpful')).counts, { helpful: 1, clarify: 0 });
-  assert.deepEqual((await vote(first.cookie, 'clarify')).counts, { helpful: 0, clarify: 1 });
-  assert.deepEqual((await vote(first.cookie, null)).counts, { helpful: 0, clarify: 0 });
-  assert.deepEqual((await vote(first.cookie, null)).counts, { helpful: 0, clarify: 0 });
-  const concurrent = await Promise.all(Array.from({ length: 16 }, () => vote(first.cookie, 'helpful')));
-  for (const result of concurrent) assert.deepEqual(result.counts, { helpful: 1, clarify: 0 });
-  const second = await read();
+  const vote = async (cookie, reaction, page = `/writing/${slug}`) => {
+    const response = await fetch(`${base}/api/reactions`, { method: 'POST', headers: { origin: base, 'Content-Type': 'application/json', ...(cookie && { cookie }) }, body: JSON.stringify({ path: page, reaction }) });
+    assert.equal(response.status, 200);
+    return { ...(await response.json()), cookie: response.headers.get('set-cookie')?.split(';')[0] || cookie };
+  };
+  // A vote saved by the earlier release: the page must show it as a like.
+  const early = '22222222-2222-4222-8222-222222222222';
+  await command(['HSET', `engagement:article:${slug}:counts`, 'helpful', 1]);
+  await command(['SET', `engagement:article:${slug}:reader:${early}`, 'helpful', 'EX', 600]);
+  assert.deepEqual(await read(), { counts: { like: 1, clarify: 0 }, selection: null });
+  assert.deepEqual(await read(`bs-reader=${early}`), { counts: { like: 1, clarify: 0 }, selection: 'like' });
+  assert.deepEqual((await vote(`bs-reader=${early}`, null)).counts, { like: 0, clarify: 0 });
+
+  const first = await vote(null, 'like');
+  assert.match(first.cookie, /^bs-reader=/);
+  assert.deepEqual(first.counts, { like: 1, clarify: 0 });
+  assert.deepEqual((await vote(first.cookie, 'like')).counts, { like: 1, clarify: 0 });
+  assert.deepEqual((await vote(first.cookie, 'clarify')).counts, { like: 0, clarify: 1 });
+  assert.deepEqual((await vote(first.cookie, null)).counts, { like: 0, clarify: 0 });
+  assert.deepEqual((await vote(first.cookie, null)).counts, { like: 0, clarify: 0 });
+  const concurrent = await Promise.all(Array.from({ length: 16 }, () => vote(first.cookie, 'like')));
+  for (const result of concurrent) assert.deepEqual(result.counts, { like: 1, clarify: 0 });
+  const second = await vote(null, 'like');
   assert.notEqual(second.cookie, first.cookie);
-  assert.deepEqual((await vote(second.cookie, 'helpful')).counts, { helpful: 2, clarify: 0 });
-  assert.deepEqual((await read(first.cookie)).body, { counts: { helpful: 2, clarify: 0 }, selection: 'helpful' });
+  assert.deepEqual(second.counts, { like: 2, clarify: 0 });
+  assert.deepEqual(await read(first.cookie), { counts: { like: 2, clarify: 0 }, selection: 'like' });
+  // Each page has its own count; one browser can like many pages.
+  assert.deepEqual((await vote(first.cookie, 'like', '/next-shift/banking')).counts, { like: 1, clarify: 0 });
+  assert.deepEqual(await read(first.cookie, '/next-shift'), { counts: { like: 0, clarify: 0 }, selection: null });
   const unauthenticated = await fetch(`${base}/api/engagement`);
   assert.equal(unauthenticated.status, 401);
   const summary = await fetch(`${base}/api/engagement`, { headers: { Authorization: `Bearer ${ownerToken}` } });
   assert.equal(summary.status, 200);
-  const row = (await summary.json()).articles.find((article) => article.url === `/writing/${slug}`);
-  assert.equal(row.helpful, 2);
-  assert.equal(row.clarify, 0);
-  console.log('PASS: actual Redis Lua — retry, switch/remove, 16 concurrent duplicate writes, independent browsers, reload persistence and protected owner totals');
+  const { pages: ownerPages } = await summary.json();
+  const row = (page) => ownerPages.find(({ path: p }) => p === page);
+  assert.equal(row(`/writing/${slug}`).like, 2);
+  assert.equal(row(`/writing/${slug}`).clarify, 0);
+  assert.equal(row('/next-shift/banking').like, 1);
+  console.log('PASS: actual Redis Lua — retry, switch/remove, 16 concurrent duplicate writes, independent browsers, likes per page, votes from the earlier release, no cookie on reading and protected owner totals');
 
   // Anonymous view counters against the real Lua scripts (ADR 0021).
   const chrome = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
@@ -157,7 +170,7 @@ try {
   const ownerViews = (await (await fetch(`${base}/api/engagement`, { headers: { Authorization: `Bearer ${ownerToken}` } })).json()).views;
   assert.equal(ownerViews.total, 2);
   assert.equal(ownerViews.visitors, 2);
-  assert.deepEqual(ownerViews.pages, [{ path: '/about', title: null, count: 2 }]);
+  assert.deepEqual(ownerViews.pages, [{ path: '/about', title: 'About', count: 2 }]);
   assert.equal(ownerViews.daily.at(-1)[1], 2);
   console.log('PASS: view counters — real Lua dedupe, visitor HyperLogLog, bot exclusion, batched reads and owner totals');
 
@@ -171,19 +184,38 @@ try {
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     await page.goto(`${base}/writing/${slug}`);
-    const feedback = page.getByRole('region', { name: 'Was this useful?' });
-    const helpful = feedback.getByRole('button', { name: /Helpful/ });
-    await helpful.waitFor();
-    await helpful.click();
-    await page.getByRole('status').filter({ hasText: 'Thanks, your feedback is saved.' }).waitFor();
-    assert.equal(await helpful.getAttribute('aria-pressed'), 'true');
+    const bar = page.getByRole('complementary', { name: 'Views and likes for this page' });
+    const like = bar.locator('[data-like]');
+    await page.waitForFunction(() => document.querySelector('.page-reactions [data-like]')?.disabled === false);
+    assert.equal(await like.innerText().then((text) => text.replace(/\s+/g, ' ')), 'Like 2');
+    assert.deepEqual(await context.cookies(), [], 'opening a page sets no cookie');
+    await like.click();
+    await page.getByRole('status').filter({ hasText: 'Thank you, your choice is saved.' }).waitFor();
+    assert.equal(await like.getAttribute('aria-pressed'), 'true');
     await page.reload();
-    await page.waitForFunction(() => document.querySelector('[aria-labelledby="reader-feedback-title"] button')?.getAttribute('aria-pressed') === 'true');
-    await feedback.getByRole('button', { name: /Needs clarification/ }).click();
-    await page.waitForFunction(() => document.querySelectorAll('[aria-labelledby="reader-feedback-title"] button')[1]?.getAttribute('aria-pressed') === 'true');
+    await page.waitForFunction(() => document.querySelector('.page-reactions [data-like]')?.getAttribute('aria-pressed') === 'true');
+    await bar.getByRole('button', { name: /Needs clarification/ }).click();
+    await page.waitForFunction(() => document.querySelector('.page-reactions .clarify-button')?.getAttribute('aria-pressed') === 'true' && document.querySelector('.page-reactions [data-like]').getAttribute('aria-pressed') === 'false');
+    // The Next Shift shows the same like beside the scene and at the end of the page.
+    await page.goto(`${base}/next-shift/banking`);
+    await page.waitForFunction(() => document.querySelector('#stage [data-like]')?.disabled === false);
+    await page.locator('#stage [data-like]').click();
+    await page.waitForFunction(() => { const all = [...document.querySelectorAll('[data-like]')]; return all.length === 2 && all.every((node) => node.getAttribute('aria-pressed') === 'true' && /Liked\s*2/.test(node.innerText)); });
+    // A like that cannot be saved is taken back and says so.
+    await page.route('**/api/reactions', (route) => route.fulfill({ status: 503, body: '{}' }));
+    await page.locator('.page-reactions [data-like]').click();
+    await page.getByRole('status').filter({ hasText: 'That was not saved.' }).waitFor();
+    assert.equal(await page.locator('.page-reactions [data-like]').getAttribute('aria-pressed'), 'true');
+    await page.unroute('**/api/reactions');
+    // Every page has one bar; the owner dashboard and unknown pages have none.
+    for (const [url, bars] of [['/', 1], ['/about', 1], ['/projects', 1], ['/certifications', 1], ['/youtube', 1], ['/writing', 1], ['/lab', 1], ['/contact', 1], ['/engagement', 0], ['/not-a-page', 0]]) {
+      await page.goto(`${base}${url}`);
+      assert.equal(await page.locator('.page-reactions').count(), bars, url);
+    }
+    await page.goto(`${base}/writing/${slug}`);
     assert.equal(await page.getByRole('button', { name: 'Message Bhaiya' }).count(), 0);
     assert.equal(await page.locator('form').count(), 0);
-    assert.equal(await feedback.locator('details').count(), 0);
+    assert.equal(await bar.locator('details').count(), 0);
     await page.goto(`${base}/contact`);
     assert.equal(await page.locator('form').count(), 0);
     assert.equal(await page.getByRole('link', { name: /Connect on LinkedIn/ }).count(), 1);
@@ -192,7 +224,7 @@ try {
     await page.goto(`${base}/engagement`);
     await page.getByLabel('Owner access token').fill(ownerToken);
     await page.getByRole('button', { name: 'View dashboard' }).click();
-    await page.getByRole('table', { name: 'Saved article reactions' }).waitFor();
+    await page.getByRole('table', { name: 'Views and likes by page' }).waitFor();
     assert.equal(await page.getByLabel('Owner access token').inputValue(), '');
 
     const mobile = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
@@ -200,7 +232,7 @@ try {
     const phone = await mobile.newPage();
     phone.on('pageerror', (error) => pageErrors.push(error.message));
     await phone.goto(`${base}/writing/six-pillars-of-ai-engineering`);
-    await phone.getByRole('heading', { name: 'Was this useful?' }).scrollIntoViewIfNeeded();
+    await phone.getByText('Did you like this article?').scrollIntoViewIfNeeded();
     assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Article must not overflow the mobile viewport');
     assert.equal(await phone.getByRole('button', { name: 'Message Bhaiya' }).count(), 0);
     assert.equal(await phone.locator('form').count(), 0);
@@ -210,7 +242,7 @@ try {
     assert.equal(await page.locator('.project-card').count(), 6);
     await page.screenshot({ path: '/tmp/bhaiya-engagement-qa/screenshots/desktop-projects.png', fullPage: true, animations: 'disabled' });
     assert.deepEqual(pageErrors, [], 'No browser runtime errors');
-    console.log('PASS: isolated Chrome — real reactions/reload, clarification voting, hidden message/question forms, disabled contact API, external contact links, owner access, six projects and 375px mobile layout');
+    console.log('PASS: isolated Chrome — real likes/reload, clarification voting, both Next Shift buttons, a failed save, one bar on every page, hidden message/question forms, disabled contact API, external contact links, owner access, six projects and 375px mobile layout');
   }
 } finally {
   await browser?.close();

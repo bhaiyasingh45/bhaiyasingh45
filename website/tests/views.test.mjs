@@ -138,7 +138,7 @@ test('next dev without storage counts in memory and de-duplicates repeat views',
   assert.deepEqual(counts, { pages: { '/about': 2, '/contact': 0 }, opens: {}, total: 2, visitors: 2 });
 });
 
-test('owner summary adds view analytics without changing reaction rows', async () => {
+test('owner summary adds view analytics beside the likes of every page', async () => {
   process.env.ENGAGEMENT_ADMIN_TOKEN = 'test-only-owner-token-at-least-32-characters';
   configureStorage();
   const commands = [];
@@ -157,7 +157,7 @@ test('owner summary adds view analytics without changing reaction rows', async (
   const response = await route.GET(new Request('https://example.test/api/engagement', { headers: { Authorization: `Bearer ${process.env.ENGAGEMENT_ADMIN_TOKEN}` } }));
   assert.equal(response.status, 200);
   const data = await response.json();
-  assert.deepEqual(Object.keys(data.articles[0]).sort(), ['clarify', 'helpful', 'title', 'url']);
+  assert.deepEqual(data.pages.find((page) => page.path === '/about'), { path: '/about', title: 'About', like: 2, clarify: 1 });
   assert.equal(data.views.total, 13);
   assert.equal(data.views.visitors, 6);
   assert.equal(data.views.daily.length, 30);
